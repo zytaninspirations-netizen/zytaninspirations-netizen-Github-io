@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAYTAN Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#07070d;--panel:rgba(18,16,32,.80);--line:rgba(139,92,246,.38);--violet:#8b5cf6;--lime:#c6ff3d;--text:#ece9fb;--dim:#8f8aab;--danger:#ff5d7a;--amber:#ffb84d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 20% 0%,#15102b 0%,var(--bg) 60%);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:17px;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(139,92,246,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%);pointer-events:none}
+body::after{content:"";position:fixed;left:0;right:0;height:140px;top:-140px;background:linear-gradient(transparent,rgba(198,255,61,.07),transparent);animation:scan 8s linear infinite;pointer-events:none;z-index:50}
+@keyframes scan{to{transform:translateY(125vh)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+h1,h2,h3,.orb{font-family:'Orbitron',sans-serif;letter-spacing:.08em}
+.dim{color:var(--dim)}
+button,input,textarea,select{font:inherit;color:inherit}
+
+/* shell */
+#app{position:relative;z-index:2;display:grid;grid-template-columns:220px 1fr;grid-template-rows:68px 1fr;height:100vh}
+#top{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);background:rgba(10,9,20,.7);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:34px;height:34px;border:2px solid var(--violet);border-radius:8px;display:grid;place-items:center;font-family:'Orbitron';font-weight:900;color:var(--lime);box-shadow:0 0 14px rgba(139,92,246,.6),inset 0 0 10px rgba(139,92,246,.3)}
+.brand h1{font-size:17px}
+.brand small{display:block;color:var(--dim);letter-spacing:.2em;font-size:11px}
+.topr{display:flex;align-items:center;gap:20px}
+#clock{font-family:'Orbitron';font-size:22px;color:var(--lime);text-shadow:0 0 12px rgba(198,255,61,.6)}
+#date{font-size:13px;color:var(--dim);text-align:right}
+#side{padding:18px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;background:rgba(10,9,20,.45)}
+#side button{background:none;border:1px solid transparent;text-align:left;padding:11px 14px;border-radius:8px;cursor:pointer;letter-spacing:.12em;text-transform:uppercase;font-weight:600;font-size:14px;color:var(--dim);transition:.2s}
+#side button:hover{color:var(--text);border-color:var(--line)}
+#side button.on{color:var(--lime);border-color:var(--lime);background:rgba(198,255,61,.07);box-shadow:0 0 16px rgba(198,255,61,.15)}
+#side .sp{flex:1}
+#view{overflow-y:auto;padding:26px 30px 60px}
+#view>*{animation:rise .45s ease both}
+
+/* panels */
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin-bottom:18px}
+.panel::before,.panel::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--lime);opacity:.85}
+.panel::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.panel::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.panel h3{font-size:13px;color:var(--violet);margin-bottom:12px;text-transform:uppercase}
+.vh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.vh h2{font-size:22px;color:var(--text)}
+.vh span{color:var(--dim)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1.1fr 1fr}
+.g3{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{border:1px solid var(--line);border-radius:6px;padding:14px;background:rgba(139,92,246,.07);text-align:center}
+.stat b{display:block;font-family:'Orbitron';font-size:30px;color:var(--lime);text-shadow:0 0 12px rgba(198,255,61,.45)}
+.stat span{font-size:12px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+
+/* reactor */
+.reactor{width:100%;max-width:300px;display:block;margin:0 auto;filter:drop-shadow(0 0 14px rgba(139,92,246,.55))}
+.reactor circle{fill:none}
+.r1{stroke:var(--violet);stroke-width:1.5;stroke-dasharray:3 9;transform-origin:120px 120px;animation:spin 40s linear infinite}
+.r2{stroke:var(--lime);stroke-width:1;stroke-dasharray:30 14;opacity:.6;transform-origin:120px 120px;animation:spinr 28s linear infinite}
+.r3{stroke:rgba(139,92,246,.22);stroke-width:10}
+.r4{stroke:var(--lime);stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--lime));transition:stroke-dashoffset 1.2s ease}
+.r5{stroke:var(--violet);stroke-width:1;stroke-dasharray:2 6;transform-origin:120px 120px;animation:spin 18s linear infinite}
+.rt{fill:var(--text);font-family:'Orbitron';font-size:34px;font-weight:700;text-anchor:middle}
+.rs{fill:var(--dim);font-family:'Rajdhani';font-size:12px;letter-spacing:.25em;text-anchor:middle;text-transform:uppercase}
+.greet{font-family:'Orbitron';font-size:15px;color:var(--dim);text-align:center;margin-top:12px;letter-spacing:.12em}
+.greet b{color:var(--lime)}
+
+/* feed */
+.feed{list-style:none;max-height:300px;overflow:hidden}
+.feed li{padding:9px 0;border-bottom:1px dashed rgba(139,92,246,.25);display:flex;gap:10px;align-items:flex-start}
+.feed li i{width:8px;height:8px;border-radius:50%;background:var(--lime);margin-top:8px;flex:none;box-shadow:0 0 8px var(--lime)}
+.feed small{display:block;color:var(--dim);font-size:13px}
+.empty{color:var(--dim);padding:8px 0}
+
+/* forms */
+input,textarea,select{width:100%;background:rgba(7,7,13,.8);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:10px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--lime);box-shadow:0 0 10px rgba(198,255,61,.25)}
+textarea{resize:vertical}
+label.chk{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--dim);cursor:pointer}
+label.chk input{width:auto;margin:0}
+.btn{background:linear-gradient(135deg,var(--violet),#5b34c9);border:1px solid var(--violet);padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;transition:.2s}
+.btn:hover{box-shadow:0 0 18px rgba(139,92,246,.7);transform:translateY(-1px)}
+.btn.lime{background:rgba(198,255,61,.12);border-color:var(--lime);color:var(--lime)}
+.btn.ghost{background:none;border-color:var(--line);color:var(--dim)}
+.btn.red{background:none;border-color:var(--danger);color:var(--danger)}
+.btn.sm{padding:6px 12px;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* items */
+.ann h4,.task h4{font-size:19px;margin-bottom:4px}
+.ann p,.task p{white-space:pre-wrap;color:#cfcae8;margin:6px 0 10px}
+.meta{font-size:13px;color:var(--dim);letter-spacing:.05em}
+.cm{border-left:2px solid var(--violet);padding:4px 12px;margin:8px 0;background:rgba(139,92,246,.06)}
+.cform{display:flex;gap:8px;margin-top:10px}.cform input{margin:0}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);color:var(--dim)}
+.tag.lime{border-color:var(--lime);color:var(--lime)}
+.tag.amber{border-color:var(--amber);color:var(--amber)}
+.tag.violet{border-color:var(--violet);color:#c4b0ff}
+.claim{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:10px;background:rgba(7,7,13,.5)}
+.claim textarea{margin-top:8px}
+
+/* ai cards */
+.ai{position:relative;border:1px solid var(--line);border-radius:6px;padding:16px;background:rgba(139,92,246,.06)}
+.ai .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.badge{font-family:'Orbitron';font-size:11px;padding:3px 9px;border-radius:4px;background:var(--lime);color:#0a0a10;font-weight:900;letter-spacing:.15em}
+.ai h4{font-size:19px}
+.ai .role{color:var(--lime);font-weight:600;letter-spacing:.06em}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.dot.online{background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 1.8s infinite}
+.dot.standby{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.dot.offline{background:#555}
+.grp{font-family:'Orbitron';font-size:13px;color:var(--violet);margin:22px 0 12px;letter-spacing:.2em;text-transform:uppercase}
+
+/* login + boot */
+#login,#boot{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse at center,#15102b,var(--bg))}
+#boot{z-index:30;align-content:center;justify-items:start;padding-left:max(24px,calc(50% - 280px));font-family:'Orbitron';font-size:14px;color:var(--lime);gap:10px}
+#boot div{opacity:0;animation:rise .4s forwards}
+.lbox{width:min(420px,92vw);text-align:center}
+.lbox .logo{width:64px;height:64px;font-size:30px;margin:0 auto 18px}
+.lbox h1{font-size:22px;margin-bottom:4px}
+.lbox p{color:var(--dim);margin-bottom:22px;letter-spacing:.2em;font-size:12px}
+.err{color:var(--danger);min-height:22px;margin-top:10px}
+
+/* modal + toast */
+#modal{position:fixed;inset:0;z-index:40;background:rgba(3,3,8,.8);display:grid;place-items:center;padding:16px}
+.mbox{width:min(520px,100%);max-height:92vh;overflow:auto}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;background:#150f2b;border:1px solid var(--lime);color:var(--lime);padding:10px 20px;border-radius:6px;opacity:0;pointer-events:none;transition:.3s}
+#toast.show{opacity:1}
+
+/* TV mode */
+body.tv{font-size:22px}
+body.tv #side,body.tv .composer,body.tv .admin-only,body.tv .cform{display:none}
+body.tv #app{grid-template-columns:1fr}
+body.tv #top{grid-column:1}
+body.tv #view{padding:30px 48px}
+
+@media(max-width:860px){
+ #app{grid-template-columns:1fr;grid-template-rows:68px 52px 1fr}
+ #top{grid-column:1;padding:0 14px}
+ #side{flex-direction:row;overflow-x:auto;padding:6px;border-right:0;border-bottom:1px solid var(--line)}
+ #side .sp{display:none}
+ #side button{white-space:nowrap;padding:8px 12px}
+ .g2{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ #view{padding:18px 14px 60px}
+ #date{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="login" class="hidden">
+  <form class="lbox panel" id="lform">
+    <div class="logo">Z</div>
+    <h1 class="orb">ZAYTAN COMMAND</h1>
+    <p>AUTHORIZED PERSONNEL ONLY</p>
+    <input id="l-email" type="email" placeholder="Email" autocomplete="username" required>
+    <input id="l-pass" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn" style="width:100%" type="submit">Authenticate</button>
+    <div class="err" id="l-err"></div>
+  </form>
+</div>
+
+<div id="boot" class="hidden"></div>
+
+<div id="app" class="hidden">
+  <header id="top">
+    <div class="brand"><div class="logo">Z</div><div><h1 class="orb">ZAYTAN COMMAND CENTER</h1><small>INSPIRATIONS · TEAM CONTROL</small></div></div>
+    <div class="topr">
+      <div><div id="clock">--:--:--</div><div id="date"></div></div>
+      <button class="btn ghost sm" data-act="tv">TV mode</button>
+    </div>
+  </header>
+  <nav id="side"></nav>
+  <main id="view"></main>
+</div>
+
+<div id="modal" class="hidden"><div class="mbox panel" id="mbody"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ============ 1. PASTE YOUR TWO SUPABASE VALUES HERE ============ */
+const CFG = {
+  url: 'https://wcmtlhqsbrebsvnwkwih.supabase.co',
+  key: 'sb_publishable_41DAcW2wBkJK_JM9rVu_eQ_nzMnJnWC'
+};
+/* ================================================================= */
+
+const sb = supabase.createClient(CFG.url, CFG.key);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => d ? new Date(d).toLocaleString([], {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}) : '';
+const state = {user:null, profile:null, view:'command', profiles:[], announcements:[], comments:[], tasks:[], claims:[], ai:[], suggestions:[], activity:[]};
+const isAdmin = () => state.profile && state.profile.role === 'admin';
+const nameOf = id => { const p = state.profiles.find(x => x.id === id); return (p && p.full_name) || 'Member'; };
+const NAV = [['command','Command'],['announcements','Announcements'],['tasks','Missions'],['ai','AI Team'],['team','Team'],['suggestions','Suggestions']];
+
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),2600); }
+function openModal(html){ $('#mbody').innerHTML = html; $('#modal').classList.remove('hidden'); }
+function closeModal(){ $('#modal').classList.add('hidden'); }
+const val = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+
+/* ---------- clock ---------- */
+function tick(){
+  const d = new Date();
+  $('#clock').textContent = d.toLocaleTimeString([], {hour12:false});
+  $('#date').textContent = d.toLocaleDateString([], {weekday:'long', month:'long', day:'numeric', year:'numeric'}).toUpperCase();
+}
+setInterval(tick, 1000); tick();
+
+/* ---------- auth ---------- */
+async function start(){
+  if (CFG.url.startsWith('PASTE')) { document.body.innerHTML = '<div style="padding:40px;color:#ff5d7a;font-family:sans-serif">Open index.html and paste your Supabase URL and anon key at the top of the script (see README).</div>'; return; }
+  const { data:{ session } } = await sb.auth.getSession();
+  if (session) await enter(session.user); else $('#login').classList.remove('hidden');
+}
+$('#lform').addEventListener('submit', async e => {
+  e.preventDefault(); $('#l-err').textContent = '';
+  const { data, error } = await sb.auth.signInWithPassword({ email: val('l-email'), password: $('#l-pass').value });
+  if (error) { $('#l-err').textContent = 'Access denied: ' + error.message; return; }
+  $('#login').classList.add('hidden'); await enter(data.user);
+});
+
+async function bootSequence(){
+  const lines = ['INITIALIZING ZAYTAN CORE...','LINKING DATABASE... OK','VERIFYING CLEARANCE... OK','LOADING AI TEAM ROSTER... OK','SYSTEMS ONLINE'];
+  const b = $('#boot'); b.innerHTML = ''; b.classList.remove('hidden');
+  for (const l of lines){ const d = document.createElement('div'); d.textContent = '> ' + l; b.appendChild(d); await new Promise(r => setTimeout(r, 380)); }
+  await new Promise(r => setTimeout(r, 350)); b.classList.add('hidden');
+}
+
+async function enter(user){
+  state.user = user;
+  const { data:p } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+  state.profile = p || { id:user.id, role:'member', full_name:(user.email||'').split('@')[0] };
+  await bootSequence();
+  $('#side').innerHTML = NAV.filter(n => n[0] !== 'suggestions' || isAdmin()).map(n => `<button data-act="nav" data-v="${n[0]}">${n[1]}</button>`).join('') + '<div class="sp"></div><button data-act="logout">Log out</button>';
+  await refresh(true);
+  $('#app').classList.remove('hidden');
+  nav('command');
+  sb.channel('live').on('postgres_changes', {event:'*', schema:'public'}, debounced).subscribe();
+  setInterval(() => refresh(), 60000);
+}
+
+/* ---------- data ---------- */
+const sel = (t, col, asc) => sb.from(t).select('*').order(col, {ascending: !!asc});
+async function refresh(force){
+  const [p,a,c,t,cl,ai,ac] = await Promise.all([
+    sel('profiles','created_at',true), sel('announcements','created_at'), sel('comments','created_at',true),
+    sel('tasks','created_at'), sel('task_claims','claimed_at'), sel('ai_team','sort',true),
+    sb.from('activity').select('*').order('created_at',{ascending:false}).limit(30)
+  ]);
+  state.profiles = p.data||[]; state.announcements = a.data||[]; state.comments = c.data||[];
+  state.tasks = t.data||[]; state.claims = cl.data||[]; state.ai = ai.data||[]; state.activity = ac.data||[];
+  const me = state.profiles.find(x => x.id === state.user.id); if (me) state.profile = me;
+  if (isAdmin()){ const s = await sel('suggestions','created_at'); state.suggestions = s.data||[]; }
+  if (!force) softRender();
+}
+let dt; function debounced(){ clearTimeout(dt); dt = setTimeout(() => refresh(), 600); }
+function softRender(){
+  const a = document.activeElement;
+  if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && $('#view').contains(a)) return; // don't wipe what someone is typing
+  render();
+}
+
+/* ---------- views ---------- */
+function nav(v){
+  state.view = v;
+  document.querySelectorAll('#side button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  render();
+}
+function render(){ const f = VIEWS[state.view] || VIEWS.command; $('#view').innerHTML = f(); }
+
+function reactor(pct, label){
+  const r = 92, c = 2*Math.PI*r, off = c*(1 - pct/100);
+  return `<svg viewBox="0 0 240 240" class="reactor">
+    <circle cx="120" cy="120" r="112" class="r1"/><circle cx="120" cy="120" r="102" class="r2"/>
+    <circle cx="120" cy="120" r="${r}" class="r3"/>
+    <circle cx="120" cy="120" r="${r}" class="r4" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 120 120)"/>
+    <circle cx="120" cy="120" r="72" class="r5"/>
+    <text x="120" y="124" class="rt">${pct}%</text><text x="120" y="148" class="rs">${esc(label)}</text></svg>`;
+}
+
+function vCommand(){
+  const first = (state.profile.full_name || 'Commander').split(' ')[0];
+  const h = new Date().getHours();
+  const hello = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  const total = state.claims.length, done = state.claims.filter(c => c.status === 'approved').length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  const openT = state.tasks.filter(t => t.status !== 'closed').length;
+  const waiting = state.claims.filter(c => c.status === 'submitted').length;
+  const online = state.ai.filter(a => a.status === 'online').length;
+  const a = state.announcements[0];
+  const feed = state.activity.length ? state.activity.slice(0,8).map(x => `<li><i></i><div>${esc(x.message)}<small>${fmt(x.created_at)}</small></div></li>`).join('') : '<li class="empty">No activity yet. It will appear here as your team works.</li>';
+  return `
+  <div class="vh"><h2>COMMAND OVERVIEW</h2><span>${state.profiles.length} team accounts · ${state.ai.length} AI units</span></div>
+  <div class="stats">
+    <div class="stat"><b>${openT}</b><span>Open missions</span></div>
+    <div class="stat"><b>${waiting}</b><span>Awaiting review</span></div>
+    <div class="stat"><b>${done}</b><span>Completed</span></div>
+    <div class="stat"><b>${online}/${state.ai.length}</b><span>AI units online</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="panel"><h3>Mission completion</h3>${reactor(pct,'complete')}<div class="greet">${hello}, <b>${esc(first)}</b>. All systems nominal.</div></div>
+    <div>
+      <div class="panel"><h3>Latest broadcast</h3>${a ? `<h4 style="font-size:20px">${esc(a.title)}</h4><p style="white-space:pre-wrap;color:#cfcae8;margin-top:6px">${esc(a.body)}</p><div class="meta">${fmt(a.created_at)}</div>` : '<div class="empty">No announcements yet.</div>'}</div>
+      <div class="panel"><h3>Live activity</h3><ul class="feed">${feed}</ul></div>
+    </div>
+  </div>`;
+}
+
+function vAnn(){
+  const composer = isAdmin() ? `<div class="panel composer"><h3>New announcement</h3>
+    <input id="an-title" placeholder="Title"><textarea id="an-body" rows="3" placeholder="Message to the team"></textarea>
+    <label class="chk"><input type="checkbox" id="an-com"> Allow comments on this announcement</label>
+    <button class="btn" data-act="postAnn">Broadcast</button></div>` : '';
+  const list = state.announcements.map(a => {
+    const cs = state.comments.filter(c => c.announcement_id === a.id);
+    const cm = cs.map(c => `<div class="cm"><b>${esc(nameOf(c.user_id))}</b> <span class="dim">${fmt(c.created_at)}</span><div>${esc(c.body)}</div></div>`).join('');
+    const form = a.comments_enabled ? `<div class="cform"><input id="cm-${a.id}" placeholder="Write a comment"><button class="btn sm" data-act="comment" data-id="${a.id}">Send</button></div>` : '';
+    const admin = isAdmin() ? `<div class="row admin-only" style="margin-top:10px"><button class="btn sm lime" data-act="toggleCom" data-id="${a.id}">${a.comments_enabled ? 'Turn comments OFF' : 'Turn comments ON'}</button><button class="btn sm red" data-act="delAnn" data-id="${a.id}">Delete</button></div>` : '';
+    return `<div class="panel ann"><div class="row" style="justify-content:space-between"><h4>${esc(a.title)}</h4><span class="tag ${a.comments_enabled ? 'lime' : ''}">${a.comments_enabled ? 'comments on' : 'comments off'}</span></div>
+      <div class="meta">${fmt(a.created_at)}</div><p>${esc(a.body)}</p>${cm}${form}${admin}</div>`;
+  }).join('') || '<div class="panel empty">No announcements yet.</div>';
+  return `<div class="vh"><h2>ANNOUNCEMENTS</h2></div>${composer}${list}`;
+}
+
+function vTasks(){
+  const composer = isAdmin() ? `<div class="panel composer"><h3>Post a mission</h3>
+    <input id="tk-title" placeholder="Mission title"><textarea id="tk-desc" rows="3" placeholder="What needs to be done?"></textarea>
+    <input id="tk-due" type="date"><button class="btn" data-act="postTask">Launch mission</button></div>` : '';
+  const me = state.user.id;
+  const list = state.tasks.map(t => {
+    const cl = state.claims.filter(c => c.task_id === t.id);
+    const mine = cl.find(c => c.user_id === me);
+    const claims = cl.map(c => {
+      const own = c.user_id === me;
+      const st = c.status === 'approved' ? 'lime' : c.status === 'submitted' ? 'amber' : 'violet';
+      let body = c.submission ? `<div style="white-space:pre-wrap;margin-top:6px">${esc(c.submission)}</div>` : '';
+      let act = '';
+      if (own && c.status !== 'approved') act = `<textarea id="sub-${c.id}" rows="2" placeholder="Describe or link your finished work">${esc(c.submission||'')}</textarea><button class="btn sm lime" data-act="submit" data-id="${c.id}">${c.status === 'submitted' ? 'Update submission' : 'Submit work'}</button>`;
+      if (isAdmin() && c.status === 'submitted') act += `<button class="btn sm lime admin-only" data-act="approve" data-id="${c.id}">Approve</button>`;
+      return `<div class="claim"><div class="row" style="justify-content:space-between"><b>${esc(nameOf(c.user_id))}</b><span class="tag ${st}">${c.status}</span></div>${body}${act}</div>`;
+    }).join('');
+    const take = !mine ? `<button class="btn sm" data-act="claim" data-id="${t.id}">Take this mission</button>` : '';
+    const del = isAdmin() ? `<button class="btn sm red admin-only" data-act="delTask" data-id="${t.id}">Delete</button>` : '';
+    return `<div class="panel task"><div class="row" style="justify-content:space-between"><h4>${esc(t.title)}</h4>${t.due_date ? `<span class="tag amber">due ${esc(t.due_date)}</span>` : ''}</div>
+      <p>${esc(t.description)}</p><div class="row">${take}${del}</div>${claims}</div>`;
+  }).join('') || '<div class="panel empty">No missions yet.</div>';
+  return `<div class="vh"><h2>MISSIONS</h2><span>Pick your mission, do it, submit it.</span></div>${composer}${list}`;
+}
+
+function vAI(){
+  const groups = [['manager','Managers'],['cfo_helper','CFO helpers'],['other','Other units']];
+  const add = isAdmin() ? `<button class="btn lime sm admin-only" data-act="aiEdit" data-id="">+ Add AI unit</button>` : '';
+  const out = groups.map(([k,label]) => {
+    const items = state.ai.filter(a => a.kind === k);
+    if (!items.length) return '';
+    return `<div class="grp">${label} · ${items.length}</div><div class="grid g3">${items.map(a => `
+      <div class="ai"><div class="top"><span class="badge">AI</span><span><span class="dot ${a.status}"></span>${a.status}</span></div>
+      <h4>${esc(a.name)}</h4><div class="role">${esc(a.role)}</div>
+      <div class="meta" style="margin:6px 0">${a.handle ? '@' + esc(a.handle) + ' · ' : ''}<span class="tag violet">${esc(a.model || 'model not set')}</span></div>
+      ${a.note ? `<div class="dim">${esc(a.note)}</div>` : ''}
+      ${isAdmin() ? `<div class="row admin-only" style="margin-top:10px"><button class="btn sm ghost" data-act="aiEdit" data-id="${a.id}">Edit</button></div>` : ''}</div>`).join('')}</div>`;
+  }).join('');
+  return `<div class="vh"><h2>AI TEAM</h2><span>${add}</span></div>${out || '<div class="panel empty">No AI units yet.</div>'}`;
+}
+
+function vTeam(){
+  const cards = state.profiles.map(p => `<div class="ai"><div class="top"><span class="tag ${p.role === 'admin' ? 'lime' : 'violet'}">${p.role}</span></div>
+    <h4>${esc(p.full_name)}</h4><div class="role">${esc(p.title || 'No title set')}</div>
+    ${isAdmin() ? `<div class="row admin-only" style="margin-top:10px"><button class="btn sm ghost" data-act="profEdit" data-id="${p.id}">Edit</button></div>` : ''}</div>`).join('');
+  return `<div class="vh"><h2>TEAM</h2><span>${state.profiles.length} accounts</span></div><div class="grid g3">${cards}</div>
+    ${isAdmin() ? '<div class="panel admin-only" style="margin-top:18px"><h3>Add a member or admin</h3><div class="dim">Create the account in Supabase (Authentication → Users → Add user). It appears here automatically. Then press Edit on it to set the name, title, or promote it to admin.</div></div>' : ''}`;
+}
+
+function vSug(){
+  if (!isAdmin()) return '<div class="panel empty">Restricted.</div>';
+  const list = state.suggestions.map(s => `<div class="panel"><div class="row" style="justify-content:space-between"><span class="tag violet">${esc(s.area || 'general')}</span><button class="btn sm red" data-act="sugDel" data-id="${s.id}">Dismiss</button></div><p style="margin-top:8px">${esc(s.text)}</p><div class="meta">${fmt(s.created_at)}</div></div>`).join('') || '<div class="panel empty">Nothing new.</div>';
+  return `<div class="vh"><h2>SUGGESTIONS</h2><span>Visible to admins only</span></div>
+    <div class="panel"><h3>Add a note</h3><input id="sg-area" placeholder="Area (e.g. CMO)"><textarea id="sg-text" rows="2" placeholder="Suggestion or reminder"></textarea><button class="btn" data-act="sugAdd">Save</button></div>${list}`;
+}
+const VIEWS = {command:vCommand, announcements:vAnn, tasks:vTasks, ai:vAI, team:vTeam, suggestions:vSug};
+
+/* ---------- actions ---------- */
+async function run(p, ok){ const { error } = await p; if (error) { toast('Error: ' + error.message); return false; } if (ok) toast(ok); await refresh(); render(); return true; }
+
+const ACT = {
+  nav: b => nav(b.dataset.v),
+  logout: async () => { await sb.auth.signOut(); location.reload(); },
+  tv: () => toggleTV(),
+  closeModal: () => closeModal(),
+
+  postAnn: async () => { if (!val('an-title')) return toast('Add a title first'); await run(sb.from('announcements').insert({ title: val('an-title'), body: val('an-body'), comments_enabled: $('#an-com').checked }), 'Broadcast sent'); },
+  toggleCom: async b => { const a = state.announcements.find(x => x.id === b.dataset.id); await run(sb.from('announcements').update({ comments_enabled: !a.comments_enabled }).eq('id', a.id), a.comments_enabled ? 'Comments off' : 'Comments on'); },
+  delAnn: async b => { if (confirm('Delete this announcement?')) await run(sb.from('announcements').delete().eq('id', b.dataset.id), 'Deleted'); },
+  comment: async b => { const t = val('cm-' + b.dataset.id); if (!t) return; await run(sb.from('comments').insert({ announcement_id: b.dataset.id, body: t }), 'Comment posted'); },
+
+  postTask: async () => { if (!val('tk-title')) return toast('Add a title first'); await run(sb.from('tasks').insert({ title: val('tk-title'), description: val('tk-desc'), due_date: val('tk-due') || null }), 'Mission launched'); },
+  delTask: async b => { if (confirm('Delete this mission and its submissions?')) await run(sb.from('tasks').delete().eq('id', b.dataset.id), 'Deleted'); },
+  claim: async b => { await run(sb.from('task_claims').insert({ task_id: b.dataset.id }), 'Mission accepted'); },
+  submit: async b => { const t = val('sub-' + b.dataset.id); if (!t) return toast('Write your submission first'); await run(sb.from('task_claims').update({ submission: t, status: 'submitted', submitted_at: new Date().toISOString() }).eq('id', b.dataset.id), 'Work submitted'); },
+  approve: async b => { await run(sb.from('task_claims').update({ status: 'approved' }).eq('id', b.dataset.id), 'Approved'); },
+
+  aiEdit: b => {
+    const a = state.ai.find(x => x.id === b.dataset.id) || {kind:'manager', status:'standby', sort: state.ai.length + 1};
+    const o = (v, cur, l) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${l || v}</option>`;
+    openModal(`<h3>${a.id ? 'Edit' : 'Add'} AI unit</h3>
+      <input id="ai-name" placeholder="Name" value="${esc(a.name)}"><input id="ai-role" placeholder="Role (e.g. CFO helper)" value="${esc(a.role)}">
+      <input id="ai-handle" placeholder="Telegram username (no @)" value="${esc(a.handle)}"><input id="ai-model" placeholder="AI model (Claude, GPT, Gemini...)" value="${esc(a.model)}">
+      <select id="ai-kind">${o('manager',a.kind,'Manager')}${o('cfo_helper',a.kind,'CFO helper')}${o('other',a.kind,'Other')}</select>
+      <select id="ai-status">${o('online',a.status)}${o('standby',a.status)}${o('offline',a.status)}</select>
+      <input id="ai-note" placeholder="Note (optional)" value="${esc(a.note)}"><input id="ai-sort" type="number" placeholder="Order" value="${esc(a.sort)}">
+      <div class="row"><button class="btn" data-act="aiSave" data-id="${a.id || ''}">Save</button><button class="btn ghost" data-act="closeModal">Cancel</button>${a.id ? `<button class="btn red" data-act="aiDel" data-id="${a.id}">Delete</button>` : ''}</div>`);
+  },
+  aiSave: async b => {
+    const row = { name: val('ai-name'), role: val('ai-role'), handle: val('ai-handle').replace(/^@/, ''), model: val('ai-model'), kind: val('ai-kind'), status: val('ai-status'), note: val('ai-note'), sort: parseInt(val('ai-sort')) || 0 };
+    if (!row.name) return toast('Name is required');
+    const q = b.dataset.id ? sb.from('ai_team').update(row).eq('id', b.dataset.id) : sb.from('ai_team').insert(row);
+    if (await run(q, 'Saved')) closeModal();
+  },
+  aiDel: async b => { if (confirm('Remove this AI unit?') && await run(sb.from('ai_team').delete().eq('id', b.dataset.id), 'Removed')) closeModal(); },
+
+  profEdit: b => {
+    const p = state.profiles.find(x => x.id === b.dataset.id);
+    openModal(`<h3>Edit team member</h3><input id="pf-name" placeholder="Full name" value="${esc(p.full_name)}"><input id="pf-title" placeholder="Title (e.g. CCO)" value="${esc(p.title)}">
+      <select id="pf-role"><option value="member" ${p.role === 'member' ? 'selected' : ''}>Member</option><option value="admin" ${p.role === 'admin' ? 'selected' : ''}>Admin</option></select>
+      <div class="row"><button class="btn" data-act="profSave" data-id="${p.id}">Save</button><button class="btn ghost" data-act="closeModal">Cancel</button></div>`);
+  },
+  profSave: async b => { if (await run(sb.from('profiles').update({ full_name: val('pf-name'), title: val('pf-title'), role: val('pf-role') }).eq('id', b.dataset.id), 'Saved')) closeModal(); },
+
+  sugAdd: async () => { if (!val('sg-text')) return; await run(sb.from('suggestions').insert({ area: val('sg-area'), text: val('sg-text') }), 'Saved'); },
+  sugDel: async b => { await run(sb.from('suggestions').delete().eq('id', b.dataset.id), 'Dismissed'); }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (b && ACT[b.dataset.act]) ACT[b.dataset.act](b);
+  if (e.target.id === 'modal') closeModal();
+});
+
+/* ---------- TV mode: rotates screens, keeps the display awake ---------- */
+let tvTimer = null, wake = null;
+async function toggleTV(){
+  const on = !document.body.classList.contains('tv');
+  document.body.classList.toggle('tv', on);
+  if (on){
+    const order = ['command','announcements','tasks','ai']; let i = 0; nav(order[0]);
+    tvTimer = setInterval(() => { i = (i + 1) % order.length; nav(order[i]); }, 20000);
+    try { wake = await navigator.wakeLock.request('screen'); } catch(e){}
+    try { await document.documentElement.requestFullscreen(); } catch(e){}
+    toast('TV mode on. Press Esc to exit.');
+  } else {
+    clearInterval(tvTimer); try { wake && wake.release(); } catch(e){} if (document.fullscreenElement) document.exitFullscreen();
+  }
+}
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('tv')) toggleTV(); });
+document.addEventListener('visibilitychange', async () => { if (document.body.classList.contains('tv') && document.visibilityState === 'visible') { try { wake = await navigator.wakeLock.request('screen'); } catch(e){} } });
+
+start();
+</script>
+</body>
+</html>
