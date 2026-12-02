@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Portfolio</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --text:#f2f3f5; --muted:#9aa0ab; --accent:#e8b04a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Noto Sans Ethiopic","Segoe UI",system-ui,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { text-align:center; padding:48px 16px 24px; }
+  header h1 { font-size:clamp(1.8rem,6vw,2.8rem); letter-spacing:.5px; }
+  header p { color:var(--muted); margin-top:8px; }
+  header .bar { width:64px; height:4px; background:var(--accent); border-radius:2px; margin:16px auto 0; }
+  main { max-width:960px; margin:0 auto; padding:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--card); border-radius:16px; overflow:hidden; cursor:pointer; border:1px solid #242833; transition:transform .2s, border-color .2s; }
+  .card:hover { transform:translateY(-4px); border-color:var(--accent); }
+  .card img { width:100%; display:block; aspect-ratio:4/3; object-fit:cover; background:#222733; }
+  .card .info { padding:12px 14px; }
+  .card h3 { font-size:1rem; }
+  .card span { color:var(--muted); font-size:.85rem; }
+  .lightbox { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; align-items:center; justify-content:center; padding:16px; z-index:10; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-width:100%; max-height:90vh; border-radius:12px; }
+  .lightbox button { position:absolute; top:16px; right:16px; background:var(--accent); color:#111; border:0; border-radius:50%; width:40px; height:40px; font-size:1.3rem; cursor:pointer; }
+  .fallback { display:none; padding:40px 16px; text-align:center; color:var(--muted); }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:32px 16px 40px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Portfolio</h1>
+  <p>Selected work</p>
+  <div class="bar"></div>
+</header>
+
+<main>
+  <div class="grid" id="grid">
+    <article class="card" onclick="openBox()">
+      <img id="work1"
+           src="https://cdn4.telesco.pe/file/XdGDtLtO6srnDBlA-DcvvuaERfCLHUe5yyiSTKo_TSNh5aUXYT8OI7tGHINE0Aj_d7qzvO6URaIBmDbqYpe4GoysJBILcbXX_MOt9hApsJe8dVB8Pkz4yTdL6WLPVPPWdTqwMwEoXClfC7YFiPaOx0fOBPDR6ZN-eOrzKzRAJeQw6_jiPa4Y4tvD4UV5dkvgAA9oEz-LDMRcxU4nC48BedudIky-rMn-PfDNpd0fz20uaNHEM3WKg80Rn3WJ5MOlQ2Q1SpTHlbM0BQuUU9zpC2gYbY9U6FJsmpktv4mnJ2TIROLDpz6HOjUApr1mhuivFrQ7qyutS1vsjNBJv7fO-g.jpg"
+           alt="Portfolio work 1" loading="lazy" referrerpolicy="no-referrer">
+      <div class="info">
+        <h3>Work 01</h3>
+        <span>Tap to view full size</span>
+      </div>
+    </article>
+  </div>
+  <p class="fallback" id="fallback">
+    The image could not load. Telegram image links can expire, so try opening the
+    <a href="https://t.me/wezlebmiraf/209" style="color:var(--accent)">original post</a>,
+    or save the image and put it next to this file as <b>work1.jpg</b>.
+  </p>
+</main>
+
+<div class="lightbox" id="box" onclick="closeBox()">
+  <button aria-label="Close">&times;</button>
+  <img id="boxImg" alt="Portfolio work 1 full size">
+</div>
+
+<footer>&copy; <span id="yr"></span> My Portfolio</footer>
+
+<script>
+  var img = document.getElementById('work1');
+  var triedLocal = false;
+  img.addEventListener('error', function () {
+    if (!triedLocal) { triedLocal = true; img.src = 'work1.jpg'; return; }
+    document.getElementById('grid').style.display = 'none';
+    document.getElementById('fallback').style.display = 'block';
+  });
+  function openBox() {
+    document.getElementById('boxImg').src = img.src;
+    document.getElementById('box').classList.add('open');
+  }
+  function closeBox() { document.getElementById('box').classList.remove('open'); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBox(); });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
