@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaitan Cafe | ዛይታን ካፌ</title>
+<meta name="theme-color" content="#2f3b1f">
+<meta name="description" content="Zaitan Cafe digital menu. Scan, browse and order.">
+<style>
+[hidden]{display:none!important}
+:root{--olive:#2f3b1f;--olive2:#4a5a2e;--cream:#f7f2e6;--card:#fffdf8;--gold:#c8962e;--gold2:#e6b955;--ink:#241f17;--mut:#7a7366;--line:#e6dfcc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Ethiopic","Nyala","Abyssinica SIL",sans-serif;-webkit-text-size-adjust:100%;padding-bottom:84px;line-height:1.35}
+.am{font-family:"Noto Sans Ethiopic","Nyala","Abyssinica SIL","Segoe UI",sans-serif}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 50% 0%,#4a5a2e 0%,#2f3b1f 60%,#232c17 100%);color:#fff;text-align:center;padding:0 16px 26px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--cream);border-radius:14px 14px 0 0}
+.demo{background:var(--gold);color:#241f17;font-size:12px;font-weight:700;padding:6px 10px;margin:0 -16px 20px;letter-spacing:.2px}
+.logo{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;border:2px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-family:Georgia,"Times New Roman",serif;font-size:38px;color:var(--gold2);background:rgba(255,255,255,.06);overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.hero h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:32px;letter-spacing:.5px;font-weight:700}
+.hero .sub{font-size:20px;color:var(--gold2);margin-top:2px}
+.tag{margin:10px 0 18px;font-size:14px;color:#e8e2cf}
+.heroBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--olive);color:#fff;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.btn.gold{background:var(--gold);color:#241f17}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:#fff}
+.btn.dark{background:var(--olive);color:#fff}
+.btn.line{background:transparent;border:1.5px solid var(--olive);color:var(--olive)}
+
+/* sticky */
+.stick{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 4px 10px rgba(36,31,23,.05)}
+.search{padding:10px 16px 6px;max-width:720px;margin:0 auto}
+.search input{width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 14px;font-size:16px;color:var(--ink);outline:none}
+.search input:focus{border-color:var(--olive2)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;max-width:720px;margin:0 auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;line-height:1.2;text-align:center}
+.tab small{display:block;font-size:11px;font-weight:500;color:var(--mut)}
+.tab.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.tab.on small{color:var(--gold2)}
+
+/* menu */
+.status{font-size:12px;color:var(--mut);margin:12px 0 0;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#bbb;display:inline-block}
+.dot.live{background:#3aa655}
+.cat{font-family:Georgia,"Times New Roman",serif;font-size:22px;margin:22px 0 10px;color:var(--olive);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cat span{font-size:16px;color:var(--gold);font-family:"Noto Sans Ethiopic","Nyala","Abyssinica SIL",sans-serif}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+.card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(36,31,23,.04)}
+.card:active{transform:scale(.99)}
+.ph{flex:0 0 84px;height:84px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:34px;color:rgba(255,255,255,.9);overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph i{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-style:normal;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.6px;color:rgba(255,255,255,.75)}
+.c0{background:linear-gradient(135deg,#6b7d3f,#3d4a24)}
+.c1{background:linear-gradient(135deg,#c8962e,#8c5f14)}
+.c2{background:linear-gradient(135deg,#7a4a2b,#3f2414)}
+.c3{background:linear-gradient(135deg,#5b7a73,#2f4a44)}
+.bd{flex:1;min-width:0;display:flex;flex-direction:column}
+.nm{font-weight:700;font-size:16px}
+.nm.am{font-size:14px;color:var(--olive2);font-weight:600;margin-top:1px}
+.ds{font-size:12.5px;color:var(--mut);margin:4px 0 6px;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pr{font-weight:800;font-size:17px;color:var(--olive)}
+.pr small{font-size:11px;font-weight:600;color:var(--mut)}
+.add{border:0;background:var(--olive);color:#fff;font-weight:700;border-radius:999px;padding:8px 14px;font-size:14px;min-height:36px;cursor:pointer}
+.ctl{display:inline-flex;align-items:center;gap:2px;background:#efe8d4;border-radius:999px;padding:2px}
+.ctl b{min-width:26px;text-align:center;font-size:15px}
+.st{width:34px;height:34px;border-radius:50%;border:0;background:var(--olive);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.empty{text-align:center;color:var(--mut);padding:36px 0}
+
+/* info */
+.info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:26px 0 0}
+.info h2{margin:0 0 10px;font-family:Georgia,serif;color:var(--olive);font-size:22px}
+.info h2 span{font-size:16px;color:var(--gold)}
+.ir{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.ir:first-of-type{border-top:0}
+.ir b{flex:0 0 92px;color:var(--olive2);font-size:13px;text-transform:uppercase;letter-spacing:.4px;padding-top:2px}
+.ir div{flex:1;min-width:0;word-wrap:break-word}
+
+/* zaytan ad */
+.ad{margin:30px -16px 0;background:linear-gradient(135deg,#1c1c1c,#2b2b2b);color:#fff;padding:26px 18px 22px;text-align:center;border-top:5px solid var(--gold)}
+.ad .big{font-size:25px;line-height:1.2;font-weight:900;margin:0 0 6px;color:#fff}
+.ad .big em{font-style:normal;color:#111;background:var(--gold2);padding:1px 8px;border-radius:6px;white-space:nowrap}
+.ad .big2{font-size:17px;font-weight:800;color:var(--gold2);margin:8px 0 16px}
+.contact{background:#fff;color:#1c1c1c;border-radius:16px;padding:6px 16px;max-width:420px;margin:0 auto;text-align:left}
+.cr{display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #eee;font-size:15px}
+.cr:first-child{border-top:0}
+.cr b{flex:0 0 112px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#777}
+.cr a{font-weight:800;color:#1c1c1c;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;word-break:break-all}
+.cr .wa{display:inline-block;margin-left:6px;background:#25d366;color:#fff;text-decoration:none;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.dev{margin:16px 0 0;font-size:13px;color:#bdbdbd}
+
+/* order bar & sheet */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(247,242,230,1) 70%,rgba(247,242,230,0))}
+.bar button{display:flex;width:100%;max-width:720px;margin:0 auto;min-height:52px;border:0;border-radius:16px;background:var(--olive);color:#fff;font-size:16px;font-weight:700;align-items:center;justify-content:space-between;padding:0 18px;cursor:pointer;box-shadow:0 6px 16px rgba(47,59,31,.35)}
+.bar button span:last-child{color:var(--gold2)}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(20,18,12,.55);display:flex;align-items:flex-end;justify-content:center}
+.panel{background:var(--cream);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.panel.mid{border-radius:22px;margin:16px;max-height:86vh;text-align:center}
+.pt{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.pt b{font-family:Georgia,serif;font-size:20px;color:var(--olive)}
+.x{width:38px;height:38px;border-radius:50%;border:0;background:#e9e2cd;font-size:18px;cursor:pointer}
+.ol{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.ol .t{flex:1;min-width:0}
+.ol .t b{display:block;font-size:15px}
+.ol .t small{color:var(--mut)}
+.ol .lt{font-weight:800;min-width:64px;text-align:right}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;border-top:2px solid var(--olive);margin-top:6px;padding:12px 0;color:var(--olive)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts .btn{width:100%;font-size:14px;padding:10px 8px}
+.acts .full{grid-column:1/-1}
+.qrbox{display:flex;justify-content:center;margin:10px 0}
+.qrbox img,.qrbox canvas{max-width:100%;height:auto;border:10px solid #fff;border-radius:6px;background:#fff}
+.qrbox{min-height:60px}
+.qrnote{font-size:13px;color:var(--mut);word-break:break-all;margin:6px 0 12px}
+.qfail{background:#fff;border:1.5px dashed var(--gold);border-radius:12px;padding:14px;font-size:14px;word-break:break-all}
+
+/* poster */
+#posterWrap{position:fixed;inset:0;z-index:80;background:#cfc9b8;overflow:auto;padding:12px}
+.ptools{max-width:420px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ptools .btn{min-height:40px;padding:8px 14px;font-size:14px}
+.ptools .btn.on{background:var(--gold);color:#241f17}
+#poster{--ps:1;max-width:420px;width:100%;margin:0 auto;background:var(--cream);text-align:center;padding:calc(30px*var(--ps)) calc(24px*var(--ps));border:calc(10px*var(--ps)) solid var(--olive);outline:calc(2px*var(--ps)) solid var(--gold);outline-offset:calc(-18px*var(--ps));box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:560px}
+#poster .pl{width:calc(70px*var(--ps));height:calc(70px*var(--ps));border-radius:50%;background:var(--olive);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:calc(36px*var(--ps));margin-bottom:calc(12px*var(--ps));overflow:hidden}
+#poster .pl img{width:100%;height:100%;object-fit:cover}
+#poster h1{margin:0;font-family:Georgia,serif;font-size:calc(34px*var(--ps));color:var(--olive)}
+#poster .pa{font-size:calc(22px*var(--ps));color:var(--gold);margin-top:2px}
+#poster .pq{width:calc(210px*var(--ps));margin:calc(22px*var(--ps)) 0 calc(14px*var(--ps));background:#fff;padding:calc(10px*var(--ps));border-radius:calc(8px*var(--ps));border:calc(3px*var(--ps)) solid var(--olive)}
+#poster .pq img,#poster .pq canvas{width:100%!important;height:auto!important;display:block}
+#poster .ps{font-size:calc(26px*var(--ps));font-weight:800;color:var(--olive);margin:0}
+#poster .psa{font-size:calc(18px*var(--ps));color:var(--olive2);margin:calc(2px*var(--ps)) 0 0}
+#poster .pu{font-size:calc(11px*var(--ps));color:var(--mut);word-break:break-all;margin-top:calc(14px*var(--ps));max-width:90%}
+#poster .pp{font-size:calc(15px*var(--ps));font-weight:700;color:var(--olive);margin-top:calc(8px*var(--ps))}
+#poster .pz{font-size:calc(10px*var(--ps));color:var(--mut);margin-top:calc(18px*var(--ps))}
+
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:38px}.ad{margin-left:0;margin-right:0;border-radius:20px}}
+
+@media print{
+  body>*:not(#posterWrap){display:none!important}
+  html,body{background:#fff!important;padding:0!important;margin:0!important}
+  #posterWrap{position:static!important;background:#fff!important;padding:0!important;overflow:visible!important;display:block!important}
+  .ptools{display:none!important}
+  #poster{max-width:none!important;width:100%!important;min-height:0!important;height:100vh;margin:0!important;box-shadow:none!important;box-sizing:border-box;page-break-inside:avoid}
+  #poster.a4{--ps:1.85}
+  #poster.a5{--ps:1.3}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="demo" id="demo" hidden>SAMPLE MENU &middot; items and prices are examples only</div>
+  <div class="logo" id="logo">Z</div>
+  <h1 id="hName">Zaitan Cafe</h1>
+  <div class="sub am" id="hNameAm">ዛይታን ካፌ</div>
+  <p class="tag">Fresh food, warm coffee<br><span class="am">ትኩስ ምግብ፣ ሞቅ ያለ ቡና</span></p>
+  <div class="heroBtns">
+    <a class="btn gold" id="callTop" href="#">Call to Order &middot; ይደውሉ</a>
+    <button class="btn ghost" id="qrBtn" type="button">Get QR</button>
+  </div>
+</header>
+
+<div class="stick">
+  <div class="search"><input id="q" type="search" placeholder="Search menu · ምናሌ ይፈልጉ" autocomplete="off" aria-label="Search menu"></div>
+  <nav class="tabs" id="tabs" aria-label="Categories"></nav>
+</div>
+
+<main class="wrap">
+  <div class="status"><span class="dot" id="dot"></span><span id="stat">Loading menu...</span></div>
+  <div id="menu"></div>
+
+  <section class="info" id="info">
+    <h2>Visit Us <span class="am">ይጎብኙን</span></h2>
+    <div class="ir"><b>Address</b><div id="iAddr"></div></div>
+    <div class="ir"><b>Hours</b><div id="iHours"></div></div>
+    <div class="ir"><b>Phone</b><div><a id="iPhone" href="#"></a></div></div>
+    <div class="ir" id="iMapRow"><b>Map</b><div><a id="iMap" href="#" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+  </section>
+
+  <!-- ZAYTAN AD: always keep at the bottom -->
+  <section class="ad" id="zaytanAd">
+    <p class="big">Want your own QR menu like this? <em>Get 73% OFF.</em> Order today!</p>
+    <div class="contact">
+      <div class="cr"><b>Website</b><a href="https://zaytan.site" target="_blank" rel="noopener">https://zaytan.site</a></div>
+      <div class="cr"><b>Telegram</b><a href="https://t.me/ZAYTANS" target="_blank" rel="noopener">@ZAYTANS</a></div>
+      <div class="cr"><b>WhatsApp / Phone</b><span><a href="tel:+251923231497">+251923231497</a><a class="wa" href="https://wa.me/251923231497" target="_blank" rel="noopener">WhatsApp</a></span></div>
+    </div>
+    <p class="dev">Developed by Zaytan Inspirations</p>
+  </section>
+</main>
+
+<div class="bar" id="bar" hidden><button id="barBtn" type="button"><span id="barL">View order</span><span id="barR"></span></button></div>
+
+<!-- order sheet -->
+<div class="overlay" id="sheet" hidden>
+  <div class="panel">
+    <div class="pt"><b>Your Order &middot; <span class="am">ትዕዛዝዎ</span></b><button class="x" id="sheetX" type="button" aria-label="Close">&#10005;</button></div>
+    <div id="ol"></div>
+    <div class="tot"><span>Total &middot; ድምር</span><span id="tot">0 birr</span></div>
+    <div class="acts">
+      <a class="btn gold full" id="callBtn" href="#">Call to Order</a>
+      <a class="btn dark" id="tgBtn" href="#" target="_blank" rel="noopener">Send on Telegram</a>
+      <a class="btn dark" id="waBtn" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button class="btn line full" id="clr" type="button">Clear order</button>
+    </div>
+  </div>
+</div>
+
+<!-- QR modal -->
+<div class="overlay" id="qrModal" hidden>
+  <div class="panel mid">
+    <div class="pt"><b>Menu QR Code</b><button class="x" id="qrX" type="button" aria-label="Close">&#10005;</button></div>
+    <div class="qrbox" id="qrBox"></div>
+    <div class="qrnote" id="qrLink"></div>
+    <div class="acts">
+      <button class="btn dark" id="qrCopy" type="button">Copy link</button>
+      <button class="btn gold" id="qrPoster" type="button">Poster view</button>
+    </div>
+  </div>
+</div>
+
+<!-- printable poster -->
+<div id="posterWrap" hidden>
+  <div class="ptools">
+    <button class="btn" id="pA4" type="button">A4</button>
+    <button class="btn" id="pA5" type="button">A5</button>
+    <button class="btn gold" id="pPrint" type="button">Print / Save as PDF</button>
+    <button class="btn line" id="pClose" type="button">Close</button>
+  </div>
+  <div id="poster" class="a4">
+    <div class="pl" id="pLogo">Z</div>
+    <h1 id="pName">Zaitan Cafe</h1>
+    <div class="pa am" id="pNameAm">ዛይታን ካፌ</div>
+    <div class="pq" id="posterQR"></div>
+    <p class="ps">Scan to see the menu</p>
+    <p class="psa am">ምናሌውን ለማየት ስካን ያድርጉ</p>
+    <div class="pu" id="pUrl"></div>
+    <div class="pp" id="pPhone"></div>
+    <div class="pz">Menu by Zaytan Inspirations &middot; zaytan.site</div>
+  </div>
+</div>
+
+<script>
+/* ===================== SETTINGS (edit these) ===================== */
+var MENU_URL  = "";   // the live link of this menu, e.g. "https://yourname.github.io/zaitan-cafe/". Empty = use this page's own address.
+var SHEET_URL = "";   // Google Sheet "Publish to web" CSV link. Empty = show the built-in sample items.
+var CAFE_NAME = "Zaitan Cafe";
+var CAFE_NAME_AM = "ዛይታን ካፌ";
+var LOGO_URL  = "";   // optional logo image link. Empty = letter logo.
+var PHONE     = "+251923231497";   // number for "Call to Order"
+var TELEGRAM  = "ZAYTANS";         // cafe Telegram username without @ (empty = hide button)
+var WHATSAPP  = "251923231497";    // digits only, with country code (empty = hide button)
+var ADDRESS   = "Addis Ababa, Ethiopia";
+var HOURS     = "Every day, 7:00 AM - 11:00 PM";
+var MAP_URL   = "https://www.google.com/maps/search/?api=1&query=Addis+Ababa";
+var DEMO      = true;              // true shows the "sample menu" strip
+var CUR       = "birr";
+/* ================================================================== */
+
+var SAMPLE_ROWS = [["Breakfast", "ቁርስ", "Firfir", "ፍርፍር", "Shredded injera tossed in spiced berbere sauce", 180], ["Breakfast", "ቁርስ", "Chechebsa", "ጨጨብሳ", "Flaky flatbread with spiced butter and berbere", 160], ["Breakfast", "ቁርስ", "Ful", "ፉል", "Slow-cooked fava beans with oil, onion and tomato", 140], ["Breakfast", "ቁርስ", "Egg Firfir", "እንቁላል ፍርፍር", "Injera with scrambled eggs, onion and green pepper", 170], ["Breakfast", "ቁርስ", "Genfo", "ገንፎ", "Warm barley porridge with butter and berbere", 150], ["Breakfast", "ቁርስ", "Kinche", "ቅንጬ", "Cracked wheat cooked with spiced butter", 120], ["Breakfast", "ቁርስ", "Pancakes", "ፓንኬክ", "Fluffy pancakes with honey", 170], ["Breakfast", "ቁርስ", "Omelette", "ኦምሌት", "Three-egg omelette with vegetables and toast", 150], ["Breakfast", "ቁርስ", "Bread with Honey", "ዳቦ በማር", "Fresh bread with butter and honey", 110], ["Breakfast", "ቁርስ", "Fruit Plate", "የፍራፍሬ ሳህን", "Seasonal fresh fruit", 160], ["Lunch", "ምሳ", "Shiro", "ሽሮ", "Chickpea stew served with injera", 200], ["Lunch", "ምሳ", "Beyaynetu", "በያይነቱ", "Fasting platter of assorted vegetable stews", 260], ["Lunch", "ምሳ", "Tibs", "ጥብስ", "Sauteed beef with onion, pepper and rosemary", 380], ["Lunch", "ምሳ", "Doro Wat", "ዶሮ ወጥ", "Spicy chicken stew with a boiled egg", 420], ["Lunch", "ምሳ", "Kitfo", "ክትፎ", "Minced beef with spiced butter and mitmita", 450], ["Lunch", "ምሳ", "Dulet", "ዱለት", "Finely chopped tripe and liver with spices", 300], ["Lunch", "ምሳ", "Pasta with Tomato Sauce", "ፓስታ በቲማቲም", "Pasta in a rich homemade tomato sauce", 220], ["Lunch", "ምሳ", "Rice with Vegetables", "ሩዝ በአትክልት", "Steamed rice with sauteed seasonal vegetables", 210], ["Lunch", "ምሳ", "Chicken Burger", "ቺክን በርገር", "Crispy chicken, lettuce and sauce with fries", 350], ["Lunch", "ምሳ", "Club Sandwich", "ክለብ ሳንድዊች", "Triple-layer sandwich with chicken, egg and salad", 300], ["Dinner", "እራት", "Pizza Margherita", "ፒዛ ማርጋሪታ", "Tomato, mozzarella and fresh basil", 450], ["Dinner", "እራት", "Spaghetti Bolognese", "ስፓጌቲ ቦሎኔዝ", "Spaghetti with slow-cooked meat sauce", 280], ["Dinner", "እራት", "Fish Goulash", "አሳ ጉላሽ", "Pan-fried fish pieces in spiced tomato sauce", 380], ["Dinner", "እራት", "Grilled Chicken", "የተጠበሰ ዶሮ", "Grilled chicken with rice and vegetables", 400], ["Dinner", "እራት", "Beef Burger", "በርገር", "Juicy beef patty with cheese and fries", 330], ["Dinner", "እራት", "Soup of the Day", "የቀኑ ሾርባ", "Ask us what is cooking tonight", 150], ["Dinner", "እራት", "French Fries", "ድንች ጥብስ", "Crispy golden fries with ketchup", 130], ["Dinner", "እራት", "Green Salad", "የአትክልት ሰላጣ", "Fresh greens, tomato, cucumber and lemon dressing", 140], ["Dinner", "እራት", "Sambusa (3 pcs)", "ሳምቡሳ (3)", "Crispy pastry filled with lentils or beef", 90], ["Dinner", "እራት", "Chicken Wrap", "ቺክን ራፕ", "Grilled chicken, vegetables and sauce in a warm wrap", 280]];
+
+var items = [], cats = [], active = "all", query = "", cart = {}, src = "sample", stamp = "";
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function safeSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function menuLink(){ return MENU_URL || (location.href.split("#")[0]); }
+
+/* ---------- data ---------- */
+function sampleItems(){
+  var out = [], i;
+  for(i = 0; i < SAMPLE_ROWS.length; i++){
+    var r = SAMPLE_ROWS[i];
+    out.push({cat:r[0], catAm:r[1], en:r[2], am:r[3], desc:r[4], price:Number(r[5]) || 0, img:""});
+  }
+  return out;
+}
+function parseCSV(text){
+  var rows = [], row = [], cur = "", inQ = false, i, c;
+  text = String(text).replace(/^﻿/, "");
+  for(i = 0; i < text.length; i++){
+    c = text.charAt(i);
+    if(inQ){
+      if(c === '"'){ if(text.charAt(i+1) === '"'){ cur += '"'; i++; } else inQ = false; }
+      else cur += c;
+    } else if(c === '"'){ inQ = true; }
+    else if(c === ","){ row.push(cur); cur = ""; }
+    else if(c === "\n" || c === "\r"){
+      if(c === "\r" && text.charAt(i+1) === "\n") i++;
+      row.push(cur); cur = "";
+      if(row.join("").replace(/\s/g, "") !== "") rows.push(row);
+      row = [];
+    } else cur += c;
+  }
+  row.push(cur);
+  if(row.join("").replace(/\s/g, "") !== "") rows.push(row);
+  return rows;
+}
+function rowsToItems(rows){
+  if(rows.length < 2) return [];
+  var head = rows[0].map(function(h){ return String(h).toLowerCase().replace(/[^a-z_]/g, ""); });
+  function col(name){ return head.indexOf(name); }
+  var iC = col("category"), iCA = col("category_am"), iE = col("name_en"), iA = col("name_am"),
+      iD = col("description"), iP = col("price"), iV = col("available"), iI = col("image");
+  if(iE < 0 || iP < 0) return [];
+  var out = [], r, k;
+  for(k = 1; k < rows.length; k++){
+    r = rows[k];
+    var en = (r[iE] || "").trim();
+    if(!en) continue;
+    var av = ((iV >= 0 ? r[iV] : "yes") || "yes").trim().toLowerCase();
+    if(av === "no" || av === "n" || av === "false" || av === "0" || av === "x" || av === "የለም") continue;
+    var pr = parseFloat(String(r[iP] || "").replace(/[^\d.]/g, ""));
+    out.push({
+      cat: (iC >= 0 && (r[iC] || "").trim()) || "Menu",
+      catAm: iCA >= 0 ? (r[iCA] || "").trim() : "",
+      en: en,
+      am: iA >= 0 ? (r[iA] || "").trim() : "",
+      desc: iD >= 0 ? (r[iD] || "").trim() : "",
+      price: isNaN(pr) ? 0 : pr,
+      img: iI >= 0 ? (r[iI] || "").trim() : ""
+    });
+  }
+  return out;
+}
+function itemsToCache(list){ safeSet("zc_menu", JSON.stringify(list)); }
+
+function load(){
+  if(!SHEET_URL){ setItems(sampleItems(), "sample"); return; }
+  var url = SHEET_URL + (SHEET_URL.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now();
+  fetch(url, {cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("bad");
+    return r.text();
+  }).then(function(t){
+    var list = rowsToItems(parseCSV(t));
+    if(!list.length) throw new Error("empty");
+    itemsToCache(list);
+    setItems(list, "live");
+  }).catch(function(){
+    var c = null;
+    try{ c = JSON.parse(safeGet("zc_menu") || "null"); }catch(e){}
+    if(c && c.length) setItems(c, "cached"); else setItems(sampleItems(), "sample");
+  });
+}
+
+function setItems(list, source){
+  items = list; src = source;
+  var d = new Date();
+  stamp = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  cats = [];
+  var seen = {}, i;
+  for(i = 0; i < items.length; i++){
+    if(!seen[items[i].cat]){ seen[items[i].cat] = 1; cats.push({en:items[i].cat, am:items[i].catAm}); }
+  }
+  if(active !== "all" && !seen[active]) active = "all";
+  renderTabs(); renderMenu(); updateBar();
+  if(!$("sheet").hidden) renderOrder();
+  var dot = $("dot"), st = $("stat");
+  dot.className = "dot" + (source === "live" ? " live" : "");
+  st.textContent = source === "live" ? "Live menu · updated " + stamp
+                  : source === "cached" ? "Offline copy of the menu"
+                  : "Showing sample items";
+}
+
+/* ---------- render menu ---------- */
+function catIndex(name){ for(var i = 0; i < cats.length; i++) if(cats[i].en === name) return i; return 0; }
+function renderTabs(){
+  var h = '<button class="tab' + (active === "all" ? " on" : "") + '" data-tab="all" type="button">All<small class="am">ሁሉም</small></button>', i;
+  for(i = 0; i < cats.length; i++){
+    h += '<button class="tab' + (active === cats[i].en ? " on" : "") + '" data-tab="' + i + '" type="button">' + esc(cats[i].en) + (cats[i].am ? '<small class="am">' + esc(cats[i].am) + '</small>' : "") + "</button>";
+  }
+  $("tabs").innerHTML = h;
+}
+function cardHTML(it, idx){
+  var q = cart[key(it)] || 0, ci = catIndex(it.cat) % 4;
+  var photo = it.img
+    ? '<div class="ph c' + ci + '"><img loading="lazy" alt="" src="' + esc(it.img) + '" onerror="this.parentNode.removeChild(this)"></div>'
+    : '<div class="ph c' + ci + '">' + esc(it.en.charAt(0).toUpperCase()) + "<i>PHOTO</i></div>";
+  var ctl = q > 0
+    ? '<span class="ctl"><button class="st" data-dec="' + idx + '" type="button" aria-label="Remove one">&minus;</button><b>' + q + '</b><button class="st" data-inc="' + idx + '" type="button" aria-label="Add one">+</button></span>'
+    : '<button class="add" data-inc="' + idx + '" type="button">+ Add</button>';
+  return '<div class="card" data-card="' + idx + '">' + photo + '<div class="bd"><div class="nm">' + esc(it.en) + "</div>" +
+    (it.am ? '<div class="nm am">' + esc(it.am) + "</div>" : "") +
+    (it.desc ? '<div class="ds">' + esc(it.desc) + "</div>" : '<div class="ds"></div>') +
+    '<div class="row"><span class="pr">' + fmt(it.price) + " <small>" + CUR + "</small></span>" + ctl + "</div></div></div>";
+}
+function renderMenu(){
+  var q = query.trim().toLowerCase(), h = "", c, i, any = false, list;
+  for(c = 0; c < cats.length; c++){
+    if(!q && active !== "all" && cats[c].en !== active) continue;
+    list = "";
+    for(i = 0; i < items.length; i++){
+      var it = items[i];
+      if(it.cat !== cats[c].en) continue;
+      if(q && (it.en + " " + it.am + " " + it.desc + " " + it.cat).toLowerCase().indexOf(q) < 0) continue;
+      list += cardHTML(it, i);
+    }
+    if(list){
+      any = true;
+      h += '<div class="cat">' + esc(cats[c].en) + (cats[c].am ? " <span>" + esc(cats[c].am) + "</span>" : "") + '</div><div class="grid">' + list + "</div>";
+    }
+  }
+  $("menu").innerHTML = any ? h : '<div class="empty">No items found.<br><span class="am">ምንም አልተገኘም</span></div>';
+}
+
+/* ---------- order ---------- */
+function key(it){ return it.cat + "|" + it.en; }
+function change(idx, d){
+  var it = items[idx]; if(!it) return;
+  var k = key(it), n = (cart[k] || 0) + d;
+  if(n <= 0) delete cart[k]; else cart[k] = Math.min(n, 99);
+  renderMenu(); updateBar();
+  if(!$("sheet").hidden) renderOrder();
+}
+function lines(){
+  var out = [], i, total = 0, count = 0;
+  for(i = 0; i < items.length; i++){
+    var q = cart[key(items[i])] || 0;
+    if(q > 0){ out.push({i:i, it:items[i], q:q, sum:q * items[i].price}); total += q * items[i].price; count += q; }
+  }
+  return {list:out, total:total, count:count};
+}
+function updateBar(){
+  var o = lines();
+  $("bar").hidden = o.count === 0;
+  $("barL").textContent = "View order · " + o.count + (o.count === 1 ? " item" : " items");
+  $("barR").textContent = fmt(o.total) + " " + CUR;
+}
+function orderText(o){
+  var t = "Hello " + CAFE_NAME + ", I would like to order:\n", i;
+  for(i = 0; i < o.list.length; i++){
+    t += "- " + o.list[i].q + " x " + o.list[i].it.en + " = " + fmt(o.list[i].sum) + " " + CUR + "\n";
+  }
+  return t + "Total: " + fmt(o.total) + " " + CUR;
+}
+function renderOrder(){
+  var o = lines(), h = "", i;
+  if(!o.count) h = '<div class="empty">No items yet. Tap an item to add it.<br><span class="am">ምንም አልተመረጠም</span></div>';
+  for(i = 0; i < o.list.length; i++){
+    var L = o.list[i];
+    h += '<div class="ol"><div class="t"><b>' + esc(L.it.en) + '</b><small>' + fmt(L.it.price) + " " + CUR + ' each</small></div>' +
+      '<span class="ctl"><button class="st" data-dec="' + L.i + '" type="button" aria-label="Remove one">&minus;</button><b>' + L.q + '</b><button class="st" data-inc="' + L.i + '" type="button" aria-label="Add one">+</button></span>' +
+      '<span class="lt">' + fmt(L.sum) + "</span></div>";
+  }
+  $("ol").innerHTML = h;
+  $("tot").textContent = fmt(o.total) + " " + CUR;
+  var enc = encodeURIComponent(o.count ? orderText(o) : "Hello " + CAFE_NAME);
+  $("callBtn").href = "tel:" + PHONE;
+  $("tgBtn").hidden = !TELEGRAM; $("waBtn").hidden = !WHATSAPP;
+  if(TELEGRAM) $("tgBtn").href = "https://t.me/" + TELEGRAM + "?text=" + enc;
+  if(WHATSAPP) $("waBtn").href = "https://wa.me/" + WHATSAPP + "?text=" + enc;
+}
+
+/* ---------- QR ---------- */
+var qrState = 0, qrWait = [];
+function flushQR(ok){ var w = qrWait.slice(); qrWait = []; for(var i = 0; i < w.length; i++) w[i](ok); }
+function loadQR(cb){
+  if(window.QRCode){ cb(true); return; }
+  if(qrState === 2){ cb(false); return; }
+  qrWait.push(cb);
+  if(qrState === 1) return;
+  qrState = 1;
+  var s = document.createElement("script");
+  s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+  s.onload = function(){ if(window.QRCode){ qrState = 3; flushQR(true); } else { qrState = 2; flushQR(false); } };
+  s.onerror = function(){ qrState = 2; flushQR(false); };
+  document.head.appendChild(s);
+  setTimeout(function(){ if(qrState === 1){ qrState = 2; flushQR(false); } }, 7000);
+}
+function qrFallback(box, url){
+  box.innerHTML = "";
+  var img = new Image();
+  img.alt = "QR code for the menu";
+  img.width = 300; img.height = 300;
+  img.onerror = function(){
+    box.innerHTML = '<div class="qfail">The QR image could not load (no internet?).<br>Menu link:<br><b>' + esc(url) + "</b></div>";
+  };
+  img.src = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=8&data=" + encodeURIComponent(url);
+  box.appendChild(img);
+}
+function drawQR(box, url, size){
+  box.innerHTML = '<span style="color:#7a7366;font-size:13px">Making QR...</span>';
+  loadQR(function(ok){
+    if(!ok){ qrFallback(box, url); return; }
+    try{
+      box.innerHTML = "";
+      new QRCode(box, {text:url, width:size, height:size, colorDark:"#1d2613", colorLight:"#ffffff", correctLevel:QRCode.CorrectLevel.M});
+    }catch(e){ qrFallback(box, url); }
+  });
+}
+function openQR(){
+  var u = menuLink();
+  $("qrLink").textContent = u;
+  $("qrModal").hidden = false;
+  drawQR($("qrBox"), u, 260);
+}
+function openPoster(){
+  var u = menuLink();
+  $("pUrl").textContent = u;
+  $("pPhone").textContent = PHONE ? "Order: " + PHONE : "";
+  $("qrModal").hidden = true;
+  $("posterWrap").hidden = false;
+  drawQR($("posterQR"), u, 512);
+  setSize("a4");
+}
+function setSize(s){
+  $("poster").className = s;
+  $("pA4").className = "btn" + (s === "a4" ? " gold" : "");
+  $("pA5").className = "btn" + (s === "a5" ? " gold" : "");
+}
+function printPoster(){
+  var st = $("pageStyle");
+  if(!st){ st = document.createElement("style"); st.id = "pageStyle"; document.head.appendChild(st); }
+  st.textContent = "@page{size:" + ($("poster").className.indexOf("a5") > -1 ? "A5" : "A4") + ";margin:0}";
+  window.print();
+}
+function copyLink(){
+  var u = menuLink();
+  function fail(){ window.prompt("Copy this link:", u); }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(u).then(function(){ $("qrCopy").textContent = "Copied!"; setTimeout(function(){ $("qrCopy").textContent = "Copy link"; }, 1600); }, fail);
+      return;
+    }
+  }catch(e){}
+  fail();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", function(e){
+  var t = e.target, b;
+  if((b = t.closest("[data-inc]"))){ e.stopPropagation(); change(+b.getAttribute("data-inc"), 1); return; }
+  if((b = t.closest("[data-dec]"))){ e.stopPropagation(); change(+b.getAttribute("data-dec"), -1); return; }
+  if((b = t.closest("[data-tab]"))){
+    var v = b.getAttribute("data-tab");
+    active = v === "all" ? "all" : cats[+v].en;
+    $("q").value = ""; query = "";
+    renderTabs(); renderMenu();
+    var top = $("menu").getBoundingClientRect().top + window.pageYOffset - 130;
+    window.scrollTo(0, Math.max(0, Math.min(top, window.pageYOffset > top ? top : window.pageYOffset)));
+    return;
+  }
+  if((b = t.closest("[data-card]"))){ change(+b.getAttribute("data-card"), 1); }
+});
+$("q").addEventListener("input", function(){ query = this.value; renderMenu(); });
+$("barBtn").addEventListener("click", function(){ renderOrder(); $("sheet").hidden = false; });
+$("sheetX").addEventListener("click", function(){ $("sheet").hidden = true; });
+$("sheet").addEventListener("click", function(e){ if(e.target === this) this.hidden = true; });
+$("clr").addEventListener("click", function(){ cart = {}; renderMenu(); updateBar(); renderOrder(); });
+$("qrBtn").addEventListener("click", openQR);
+$("qrX").addEventListener("click", function(){ $("qrModal").hidden = true; });
+$("qrModal").addEventListener("click", function(e){ if(e.target === this) this.hidden = true; });
+$("qrCopy").addEventListener("click", copyLink);
+$("qrPoster").addEventListener("click", openPoster);
+$("pA4").addEventListener("click", function(){ setSize("a4"); });
+$("pA5").addEventListener("click", function(){ setSize("a5"); });
+$("pPrint").addEventListener("click", printPoster);
+$("pClose").addEventListener("click", function(){ $("posterWrap").hidden = true; });
+
+/* ---------- init ---------- */
+(function init(){
+  document.title = CAFE_NAME + " | " + CAFE_NAME_AM;
+  $("hName").textContent = CAFE_NAME; $("hNameAm").textContent = CAFE_NAME_AM;
+  $("pName").textContent = CAFE_NAME; $("pNameAm").textContent = CAFE_NAME_AM;
+  if(LOGO_URL){
+    var li = '<img alt="" src="' + esc(LOGO_URL) + '">';
+    $("logo").innerHTML = li; $("pLogo").innerHTML = li;
+  }
+  $("demo").hidden = !DEMO;
+  $("callTop").href = "tel:" + PHONE;
+  $("iAddr").textContent = ADDRESS;
+  $("iHours").textContent = HOURS;
+  $("iPhone").textContent = PHONE; $("iPhone").href = "tel:" + PHONE;
+  if(MAP_URL) $("iMap").href = MAP_URL; else $("iMapRow").hidden = true;
+  load();
+  if(SHEET_URL){
+    setInterval(load, 60000);
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) load(); });
+  }
+})();
+</script>
+</body>
+</html>
