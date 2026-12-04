@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f2a1c">
+<title>Food Land Cafe &amp; Restaurant | Menu</title>
+<style>
+:root{--bg:#fbf7ef;--ink:#1f2a1c;--green:#2f5d2a;--green2:#1f3f1c;--amber:#f2a30f;--orange:#e4572e;--card:#fff;--mut:#6b7566;--line:#eadfc9}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans Ethiopic","Nyala","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px;line-height:1.4}
+button{font-family:inherit;cursor:pointer;border:0}
+a{color:inherit}
+header{background:linear-gradient(160deg,var(--green2),var(--green) 70%);color:#fff;padding:26px 16px 30px;text-align:center;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:rgba(242,163,15,.25)}
+header:after{content:"";position:absolute;left:-40px;bottom:-70px;width:160px;height:160px;border-radius:50%;background:rgba(228,87,46,.22)}
+.logo{width:76px;height:76px;border-radius:22px;margin:0 auto 10px;background:var(--amber);color:var(--green2);display:flex;align-items:center;justify-content:center;font-size:38px;border:3px dashed rgba(31,63,28,.5);position:relative;z-index:1}
+h1{font-size:26px;letter-spacing:.3px;position:relative;z-index:1}
+.sub{font-size:13px;opacity:.9;margin-top:2px;position:relative;z-index:1}
+.tag{margin-top:8px;font-size:14px;color:var(--amber);font-weight:600;position:relative;z-index:1}
+.hbtns{display:flex;gap:8px;justify-content:center;margin-top:16px;position:relative;z-index:1;flex-wrap:wrap}
+.btn{padding:11px 16px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.b-amber{background:var(--amber);color:var(--green2)}
+.b-ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.b-green{background:var(--green);color:#fff}
+.b-wa{background:#25d366;color:#073b1a}
+.b-tg{background:#2aabee;color:#fff}
+.sticky{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 12px 6px;box-shadow:0 4px 10px -8px rgba(0,0,0,.4)}
+.search{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:15px;background:#fff;font-family:inherit;outline:none}
+.search:focus{border-color:var(--green)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.tab.on{background:var(--green);color:#fff;border-color:var(--green)}
+main{padding:6px 12px}
+.cat h2{font-size:19px;margin:18px 4px 10px;display:flex;align-items:baseline;gap:8px}
+.cat h2 small{font-size:13px;color:var(--mut);font-weight:500}
+.grid{display:grid;gap:10px}
+.item{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:10px;border:1px solid var(--line);box-shadow:0 3px 10px -8px rgba(0,0,0,.4);position:relative}
+.ph{flex:0 0 84px;height:84px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:34px;background-size:cover;background-position:center}
+.info{flex:1;min-width:0;display:flex;flex-direction:column}
+.nm{font-weight:700;font-size:15px}
+.am{font-size:13.5px;color:var(--green);font-weight:600}
+.ds{font-size:12px;color:var(--mut);margin-top:3px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.pr{font-weight:800;color:var(--orange);font-size:15px}
+.add{background:var(--amber);color:var(--green2);font-weight:800;border-radius:999px;padding:7px 14px;font-size:13px}
+.qty{display:flex;align-items:center;gap:4px;background:var(--green);color:#fff;border-radius:999px}
+.qty button{background:none;color:#fff;font-size:18px;width:30px;height:30px;font-weight:700}
+.qty span{min-width:18px;text-align:center;font-weight:700;font-size:14px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;display:none}
+.bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:30;background:var(--green2);color:#fff;border-radius:18px;display:none;align-items:center;justify-content:space-between;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);width:calc(100% - 20px);font-size:15px;font-weight:700;text-align:left}
+.bar.show{display:flex}
+.bar b{color:var(--amber)}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px 22px}
+.sheet h3{font-size:19px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.x{background:#eee;border-radius:50%;width:32px;height:32px;font-size:18px}
+.ol{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ol .t{flex:1;font-size:14px;font-weight:600}
+.ol .t small{display:block;color:var(--mut);font-weight:500}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:14px 0}
+.tot span:last-child{color:var(--orange)}
+.acts{display:grid;gap:8px}
+.info-sec{background:#fff;margin:22px 12px 0;border-radius:18px;padding:18px;border:1px solid var(--line)}
+.info-sec h3{margin-bottom:10px}
+.info-sec p{font-size:14px;margin:6px 0}
+.ad{margin:22px 12px 0;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#e4572e,#f2a30f);color:#1b1200;text-align:center;box-shadow:0 10px 26px -12px rgba(228,87,46,.8)}
+.ad .top{padding:22px 16px 14px}
+.ad .big{font-size:23px;font-weight:900;line-height:1.2;text-transform:uppercase}
+.ad .big em{font-style:normal;background:#1b1200;color:#ffd24a;padding:0 8px;border-radius:8px;display:inline-block;transform:rotate(-2deg)}
+.ad .cta{font-size:15px;font-weight:700;margin-top:8px}
+.contact{background:#1b1200;color:#fff;padding:16px;display:grid;gap:9px;text-align:left}
+.contact a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;background:rgba(255,255,255,.08);padding:11px 14px;border-radius:12px;font-size:14px;font-weight:600}
+.contact a span:first-child{color:#ffd24a}
+.dev{background:#1b1200;color:#bfb08a;text-align:center;font-size:12px;padding:0 16px 16px}
+.footspace{height:14px}
+.qrbox{display:flex;justify-content:center;margin:14px 0}
+.qrbox>div{background:#fff;padding:12px;border-radius:14px;border:1px solid var(--line)}
+.qrfb{font-size:13px;word-break:break-all;background:#f4efe2;padding:10px;border-radius:10px;text-align:center}
+#poster{display:none}
+.pwrap{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:8px 0 12px}
+.poster{aspect-ratio:210/297;background:linear-gradient(170deg,#1f3f1c,#2f5d2a 65%,#e4572e);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6% 8%;gap:2.5%;width:100%}
+.poster .pl{width:18%;aspect-ratio:1;border-radius:24%;background:#f2a30f;color:#1f3f1c;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,9vw,48px)}
+.poster h2{font-size:clamp(22px,8vw,46px);line-height:1.1}
+.poster .sc{font-size:clamp(14px,4.6vw,26px);font-weight:700;color:#f2a30f}
+.poster .am2{font-size:clamp(12px,4vw,22px)}
+.poster .pq{background:#fff;padding:3.5%;border-radius:18px;line-height:0}
+.poster .pq canvas,.poster .pq img{width:100%!important;height:auto!important;max-width:100%}
+.poster .ph2{font-size:clamp(12px,4vw,22px);font-weight:700}
+.poster .qfb{color:#1b1200;font-size:12px;line-height:1.3;word-break:break-all;padding:10px;width:220px}
+@page{size:A4;margin:0}
+@media print{
+ body.printing{padding:0;background:#fff}
+ body.printing>*:not(#posterPrint){display:none!important}
+ body.printing #posterPrint{display:block!important;position:static}
+ body.printing .poster{width:210mm;height:297mm;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#posterPrint{display:none}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo" title="Logo placeholder">🍽️</div>
+ <h1>Food Land</h1>
+ <div class="sub">Cafe &amp; Restaurant · ካፌ እና ሬስቶራንት</div>
+ <div class="tag">Fresh. Tasty. Made with love. · ትኩስ፣ ጣፋጭ፣ በፍቅር የተሰራ</div>
+ <div class="hbtns">
+  <a class="btn b-amber" href="tel:+251923231497">📞 Call to Order</a>
+  <button class="btn b-ghost" id="btnQR">🔳 Get QR</button>
+ </div>
+</header>
+
+<div class="sticky">
+ <input class="search" id="q" type="search" placeholder="Search · ፈልግ (e.g. Tibs, ጥብስ, Juice)" autocomplete="off">
+ <div class="tabs" id="tabs"></div>
+</div>
+
+<main id="menu"></main>
+<div class="empty" id="empty">No items found · ምንም አልተገኘም 🔍</div>
+
+<section class="info-sec">
+ <h3>📍 Cafe Info · መረጃ</h3>
+ <p><b>Address · አድራሻ:</b> Addis Ababa, Ethiopia · አዲስ አበባ</p>
+ <p><b>Hours · ሰዓት:</b> Daily 6:00 AM – 10:00 PM · በየቀኑ ከጠዋቱ 12:00 – ምሽቱ 4:00 (ሰዓት በኢትዮጵያ አቆጣጠር)</p>
+ <p><b>Phone · ስልክ:</b> <a href="tel:+251923231497">0923 231 497</a></p>
+</section>
+
+<section class="ad" aria-label="Zaytan Inspirations">
+ <div class="top">
+  <div class="big">Want your own QR menu like this?<br><em>Get 73% OFF.</em></div>
+  <div class="cta">Order today! 🚀</div>
+ </div>
+ <div class="contact">
+  <a href="https://zaytan.site" target="_blank" rel="noopener"><span>🌐 Website</span><span>zaytan.site</span></a>
+  <a href="https://t.me/ZAYTANS" target="_blank" rel="noopener"><span>✈️ Telegram</span><span>@ZAYTANS</span></a>
+  <a href="https://wa.me/251923231497" target="_blank" rel="noopener"><span>💬 WhatsApp</span><span>+251923231497</span></a>
+  <a href="tel:+251923231497"><span>📞 Phone</span><span>+251923231497</span></a>
+ </div>
+ <div class="dev">Developed by Zaytan Inspirations</div>
+</section>
+<div class="footspace"></div>
+
+<button class="bar" id="bar" type="button"><span id="barCount">0 items</span><span>View order · <b id="barTotal">0 birr</b></span></button>
+
+<!-- Order sheet -->
+<div class="sheet-bg" id="orderBg">
+ <div class="sheet">
+  <h3>🧾 Your Order · ትዕዛዝዎ <button class="x" data-close="orderBg" type="button">×</button></h3>
+  <div id="orderList"></div>
+  <div class="tot"><span>Total · ጠቅላላ</span><span id="orderTotal">0 birr</span></div>
+  <div class="acts">
+   <a class="btn b-amber" href="tel:+251923231497">📞 Call to Order</a>
+   <a class="btn b-wa" id="sendWA" href="#" target="_blank" rel="noopener">💬 Send order on WhatsApp</a>
+   <a class="btn b-tg" id="sendTG" href="#" target="_blank" rel="noopener">✈️ Send order on Telegram</a>
+   <button class="btn b-ghost" id="clearOrder" type="button" style="color:#444;border-color:#ccc;background:#f3f3f3">Clear order</button>
+  </div>
+ </div>
+</div>
+
+<!-- QR sheet -->
+<div class="sheet-bg" id="qrBg">
+ <div class="sheet">
+  <h3>🔳 Menu QR Code <button class="x" data-close="qrBg" type="button">×</button></h3>
+  <div class="qrbox"><div id="qrTarget"></div></div>
+  <div class="qrfb" id="qrLink"></div>
+  <div class="acts" style="margin-top:12px">
+   <button class="btn b-green" id="openPoster" type="button">🖨️ Printable poster</button>
+  </div>
+ </div>
+</div>
+
+<!-- Poster sheet -->
+<div class="sheet-bg" id="posterBg">
+ <div class="sheet">
+  <h3>🖨️ Poster (A4 / A5) <button class="x" data-close="posterBg" type="button">×</button></h3>
+  <div class="pwrap" id="posterPreview"></div>
+  <div class="acts"><button class="btn b-amber" id="printBtn" type="button">Print / Save as PDF</button></div>
+ </div>
+</div>
+<div id="posterPrint"></div>
+
+<script>
+/* ====== SETTINGS ====== */
+var MENU_URL = "https://YOUR-MENU-LINK-HERE"; // put the final online link of this menu here
+var CAFE_NAME = "Food Land Cafe & Restaurant";
+var PHONE_INTL = "251923231497";
+var PHONE_SHOW = "0923231497";
+var QR_LIBS = ["https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js","https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"];
+
+/* ====== MENU DATA: [cat, English, Amharic, description, price] ====== */
+var CATS = [
+ {id:"breakfast",en:"Breakfast",am:"ቁርስ",ic:"🍳",bg:"linear-gradient(135deg,#ffe29a,#f2a30f)"},
+ {id:"lunch",en:"Lunch & Dinner",am:"ምሳ እና እራት",ic:"🍖",bg:"linear-gradient(135deg,#f6b49a,#e4572e)"},
+ {id:"fasting",en:"Fasting (Tsom)",am:"የጾም ምግብ",ic:"🥗",bg:"linear-gradient(135deg,#bfe3a8,#4f8a3a)"},
+ {id:"fast",en:"Fast Food",am:"ፈጣን ምግብ",ic:"🍔",bg:"linear-gradient(135deg,#ffd0a0,#d9732b)"},
+ {id:"juice",en:"Juice & Drinks",am:"ጁስ እና መጠጦች",ic:"🥤",bg:"linear-gradient(135deg,#ffc2d4,#e0577f)"},
+ {id:"hot",en:"Hot Drinks",am:"ትኩስ መጠጦች",ic:"☕",bg:"linear-gradient(135deg,#d9bfa3,#7a4e2d)"}
+];
+var ITEMS = [
+ ["breakfast","Ful","ፉል","Mashed fava beans, oil, onion, tomato, chili, bread",140],
+ ["breakfast","Special Ful","ልዩ ፉል","Ful with egg, cheese and fresh bread",190],
+ ["breakfast","Firfir","ፍርፍር","Shredded injera in spicy berbere sauce",150],
+ ["breakfast","Egg Firfir","እንቁላል ፍርፍር","Firfir topped with a fried egg",170],
+ ["breakfast","Chechebsa","ጨጨብሳ","Pan-fried flatbread with butter and berbere",160],
+ ["breakfast","Omelette","ኦምሌት","Three-egg omelette with onion and tomato",130],
+ ["breakfast","Scrambled Eggs","ስክራምብል እንቁላል","Soft scrambled eggs with toast",130],
+ ["breakfast","Pancakes","ፓንኬክ","Fluffy pancakes with honey",150],
+ ["breakfast","Genfo","ገንፎ","Traditional porridge with butter and berbere",140],
+ ["breakfast","Kinche","ቅንጬ","Cracked wheat with spiced butter",90],
+ ["lunch","Doro Wot","ዶሮ ወጥ","Spicy chicken stew with egg and injera",380],
+ ["lunch","Beef Tibs","ጥብስ","Sauteed beef cubes with onion and pepper",320],
+ ["lunch","Special Kitfo","ልዩ ክትፎ","Minced beef with mitmita and spiced butter",400],
+ ["lunch","Gored Gored","ጉረድ ጉረድ","Tender cubed beef with awaze dip",420],
+ ["lunch","Dulet","ዱለት","Minced tripe and liver with spices",280],
+ ["lunch","Siga Wot","ስጋ ወጥ","Rich beef stew with injera",300],
+ ["lunch","Lasagna","ላዛኛ","Baked pasta, beef sauce and cheese",280],
+ ["lunch","Spaghetti Bolognese","ስፓጌቲ","Spaghetti with meat tomato sauce",220],
+ ["lunch","Grilled Chicken & Rice","የተጠበሰ ዶሮ በሩዝ","Half grilled chicken with seasoned rice",300],
+ ["lunch","Fish Goulash","ዓሳ ጉላሽ","Chunks of fish in tomato sauce",280],
+ ["fasting","Shiro","ሽሮ","Chickpea stew served with injera",120],
+ ["fasting","Shiro Tegabino","ሽሮ ተጋቢኖ","Bubbling hot shiro with berbere",140],
+ ["fasting","Beyaynetu","በያይነቱ","Mixed fasting platter on injera",200],
+ ["fasting","Misir Wot","ምስር ወጥ","Spicy red lentil stew",130],
+ ["fasting","Atkilt Wot","አትክልት ወጥ","Cabbage, carrot and potato stew",130],
+ ["fasting","Tsom Firfir","የጾም ፍርፍር","Fasting-style firfir with onion and pepper",130],
+ ["fasting","Veggie Pasta","ፓስታ በአትክልት","Pasta with fresh vegetable sauce",150],
+ ["fasting","Fresh Salad","ሰላጣ","Lettuce, tomato, cucumber, lemon dressing",110],
+ ["fast","Cheese Burger","ቺዝ በርገር","Beef patty, cheese, lettuce and fries",280],
+ ["fast","Chicken Burger","ቺክን በርገር","Crispy chicken fillet burger with fries",260],
+ ["fast","Club Sandwich","ክለብ ሳንድዊች","Triple-layer sandwich with chicken and egg",240],
+ ["fast","Chicken Shawarma","ሻዋርማ","Wrapped chicken, garlic sauce and veggies",250],
+ ["fast","Margherita Pizza","ማርጋሪታ ፒዛ","Tomato, mozzarella and basil",320],
+ ["fast","Special Pizza","ልዩ ፒዛ","Beef, peppers, onion and extra cheese",400],
+ ["fast","Chicken Wings","ዊንግስ","Crispy spicy wings, six pieces",280],
+ ["fast","French Fries","ጥብስ ድንች","Golden fries with ketchup",100],
+ ["juice","Avocado Juice","አቮካዶ ጁስ","Thick creamy avocado with lemon",90],
+ ["juice","Mango Juice","ማንጎ ጁስ","Fresh pressed mango",90],
+ ["juice","Papaya Juice","ፓፓያ ጁስ","Sweet fresh papaya",80],
+ ["juice","Orange Juice","ብርቱካን ጁስ","Freshly squeezed oranges",80],
+ ["juice","Mixed Spris","ስፕሪስ","Avocado, mango and papaya layers",100],
+ ["juice","Strawberry Smoothie","እንጆሪ ስሙዚ","Blended strawberry and yogurt",120],
+ ["juice","Banana Milkshake","ሙዝ ሚልክሼክ","Banana, milk and ice cream",110],
+ ["juice","Soft Drink","ለስላሳ መጠጥ","Coca-Cola, Fanta or Sprite",40],
+ ["hot","Buna (Coffee)","ቡና","Traditional Ethiopian coffee",35],
+ ["hot","Macchiato","ማኪያቶ","Espresso with steamed milk",50],
+ ["hot","Cappuccino","ካፑቺኖ","Espresso, milk and foam",70],
+ ["hot","Tea","ሻይ","Hot black or milk tea",30],
+ ["hot","Spiced Tea","ቅመም ሻይ","Tea with cinnamon and cloves",40],
+ ["hot","Hot Chocolate","ሆት ቸኮሌት","Rich warm chocolate",80]
+];
+
+/* ====== STATE ====== */
+var order = {}; // index -> qty
+var activeCat = "all";
+var $ = function(id){return document.getElementById(id);};
+function birr(n){return n.toLocaleString("en-US")+" birr";}
+function catOf(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i];}
+function menuLink(){return (MENU_URL && MENU_URL.indexOf("YOUR-MENU-LINK")<0)?MENU_URL:location.href;}
+
+/* ====== RENDER MENU ====== */
+function buildTabs(){
+ var h='<button class="tab on" data-cat="all" type="button">All · ሁሉም</button>';
+ CATS.forEach(function(c){h+='<button class="tab" data-cat="'+c.id+'" type="button">'+c.ic+' '+c.en+'</button>';});
+ $("tabs").innerHTML=h;
+}
+function render(){
+ var term=$("q").value.trim().toLowerCase(), html="", shown=0;
+ CATS.forEach(function(c){
+  if(activeCat!=="all" && activeCat!==c.id) return;
+  var cards="";
+  ITEMS.forEach(function(it,i){
+   if(it[0]!==c.id) return;
+   if(term && (it[1]+" "+it[2]+" "+it[3]).toLowerCase().indexOf(term)<0) return;
+   shown++;
+   var q=order[i]||0;
+   var ctl=q>0
+    ? '<div class="qty"><button type="button" data-dec="'+i+'">−</button><span>'+q+'</span><button type="button" data-inc="'+i+'">+</button></div>'
+    : '<button class="add" type="button" data-inc="'+i+'">+ Add</button>';
+   cards+='<div class="item" data-card="'+i+'"><div class="ph" style="background:'+c.bg+'" title="Photo placeholder">'+c.ic+'</div>'+
+    '<div class="info"><div class="nm">'+it[1]+'</div><div class="am">'+it[2]+'</div><div class="ds">'+it[3]+'</div>'+
+    '<div class="row"><div class="pr">'+birr(it[4])+'</div>'+ctl+'</div></div></div>';
+  });
+  if(cards) html+='<section class="cat" id="cat-'+c.id+'"><h2>'+c.ic+' '+c.en+' <small>'+c.am+'</small></h2><div class="grid">'+cards+'</div></section>';
+ });
+ $("menu").innerHTML=html;
+ $("empty").style.display=shown?"none":"block";
+}
+
+/* ====== ORDER ====== */
+function totals(){
+ var n=0,t=0;
+ for(var k in order){if(order[k]>0){n+=order[k];t+=order[k]*ITEMS[k][4];}}
+ return {n:n,t:t};
+}
+function updateBar(){
+ var s=totals();
+ $("bar").className="bar"+(s.n?" show":"");
+ $("barCount").textContent=s.n+(s.n===1?" item":" items");
+ $("barTotal").textContent=birr(s.t);
+}
+function renderOrder(){
+ var h="";
+ for(var k in order){
+  if(order[k]>0){
+   var it=ITEMS[k];
+   h+='<div class="ol"><div class="t">'+it[1]+'<small>'+it[2]+' · '+birr(it[4])+'</small></div>'+
+    '<div class="qty"><button type="button" data-dec="'+k+'">−</button><span>'+order[k]+'</span><button type="button" data-inc="'+k+'">+</button></div>'+
+    '<div style="min-width:70px;text-align:right;font-weight:700">'+birr(it[4]*order[k])+'</div></div>';
+  }
+ }
+ $("orderList").innerHTML=h||'<p style="padding:14px 0;color:#777">No items yet · ምንም አልተመረጠም</p>';
+ var s=totals();
+ $("orderTotal").textContent=birr(s.t);
+ var txt="Hello "+CAFE_NAME+", I would like to order:\n";
+ for(var k2 in order){if(order[k2]>0){txt+="- "+order[k2]+" x "+ITEMS[k2][1]+" ("+birr(ITEMS[k2][4]*order[k2])+")\n";}}
+ txt+="Total: "+birr(s.t);
+ $("sendWA").href="https://wa.me/"+PHONE_INTL+"?text="+encodeURIComponent(txt);
+ $("sendTG").href="https://t.me/share/url?url="+encodeURIComponent(menuLink())+"&text="+encodeURIComponent(txt);
+}
+function change(i,d){
+ i=String(i);
+ order[i]=Math.max(0,(order[i]||0)+d);
+ if(!order[i]) delete order[i];
+ updateBar();
+ render();
+ if($("orderBg").classList.contains("open")) renderOrder();
+}
+
+/* ====== EVENTS ====== */
+document.addEventListener("click",function(e){
+ var t=e.target;
+ var inc=t.closest("[data-inc]"),dec=t.closest("[data-dec]"),tab=t.closest("[data-cat]"),cl=t.closest("[data-close]");
+ if(inc){change(inc.getAttribute("data-inc"),1);return;}
+ if(dec){change(dec.getAttribute("data-dec"),-1);return;}
+ if(tab){
+  activeCat=tab.getAttribute("data-cat");
+  var all=document.querySelectorAll(".tab");
+  for(var i=0;i<all.length;i++)all[i].classList.toggle("on",all[i]===tab);
+  render();
+  window.scrollTo({top:document.querySelector(".sticky").offsetTop>0?document.querySelector(".sticky").offsetTop:0,behavior:"smooth"});
+  return;
+ }
+ if(cl){$(cl.getAttribute("data-close")).classList.remove("open");return;}
+ if(t.classList.contains("sheet-bg")){t.classList.remove("open");return;}
+ var card=t.closest("[data-card]");
+ if(card && !t.closest("button")){change(card.getAttribute("data-card"),1);}
+});
+$("q").addEventListener("input",render);
+$("bar").addEventListener("click",function(){renderOrder();$("orderBg").classList.add("open");});
+$("clearOrder").addEventListener("click",function(){order={};updateBar();render();renderOrder();});
+
+/* ====== QR ====== */
+var qrReady=false,qrTried=false;
+function loadQR(cb){
+ if(window.QRCode){cb(true);return;}
+ var idx=0;
+ function next(){
+  if(idx>=QR_LIBS.length){cb(false);return;}
+  var s=document.createElement("script");
+  s.src=QR_LIBS[idx++];
+  s.onload=function(){cb(!!window.QRCode);};
+  s.onerror=next;
+  document.head.appendChild(s);
+ }
+ next();
+}
+function drawQR(target,size){
+ target.innerHTML="";
+ try{
+  new QRCode(target,{text:menuLink(),width:size,height:size,colorDark:"#1f3f1c",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+  return true;
+ }catch(err){return false;}
+}
+function qrFallback(target){
+ target.innerHTML='<div class="qfb">QR could not load (no internet).<br>Open the menu here:<br><b>'+menuLink()+'</b></div>';
+}
+function showQR(){
+ $("qrBg").classList.add("open");
+ $("qrLink").textContent=menuLink();
+ var tgt=$("qrTarget");
+ tgt.innerHTML="Loading…";
+ loadQR(function(ok){
+  if(!ok||!drawQR(tgt,220)) qrFallback(tgt);
+ });
+}
+$("btnQR").addEventListener("click",showQR);
+
+/* ====== POSTER ====== */
+function posterHTML(id){
+ return '<div class="poster"><div class="pl">🍽️</div><h2>Food Land</h2>'+
+  '<div class="am2">Cafe &amp; Restaurant · ካፌ እና ሬስቶራንት</div>'+
+  '<div class="pq" id="'+id+'"></div>'+
+  '<div class="sc">Scan to see the menu</div><div class="am2">ሜኑውን ለማየት ስካን ያድርጉ</div>'+
+  '<div class="ph2">📞 '+PHONE_SHOW+'</div></div>';
+}
+function openPoster(){
+ $("qrBg").classList.remove("open");
+ $("posterBg").classList.add("open");
+ $("posterPreview").innerHTML=posterHTML("pqPrev");
+ loadQR(function(ok){
+  var t=$("pqPrev");
+  if(!ok||!drawQR(t,300)) qrFallback(t);
+ });
+}
+$("openPoster").addEventListener("click",openPoster);
+$("printBtn").addEventListener("click",function(){
+ $("posterPrint").innerHTML=posterHTML("pqPrint");
+ var t=$("pqPrint");
+ function go(){
+  document.body.classList.add("printing");
+  setTimeout(function(){window.print();},250);
+ }
+ loadQR(function(ok){
+  if(!ok||!drawQR(t,600)) qrFallback(t);
+  go();
+ });
+});
+window.addEventListener("afterprint",function(){document.body.classList.remove("printing");});
+
+/* ====== INIT ====== */
+buildTabs();
+render();
+updateBar();
+</script>
+</body>
+</html>
