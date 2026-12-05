@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a0d10">
+<title>አፋጀሽኝ ቁርጥና ክትፎ | Menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@700;900&family=Noto+Sans+Ethiopic:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--forest:#4a0d10;--leaf:#8c2323;--mist:#f6e7d3;--cream:#fff8ec;--clay:#b3261e;--gold:#ffc247;--ink:#25130f;--muted:#6d564c;--line:#ecdcc4;
+--head:'Noto Serif Ethiopic','Noto Sans Ethiopic',Georgia,serif;--body:'Noto Sans Ethiopic',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.45;overflow-x:hidden}
+body.hasBar{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body.lock{overflow:hidden}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button:active,.btn:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px}
+
+header{background:radial-gradient(circle at 80% 10%,#a8341f 0,transparent 55%),linear-gradient(165deg,#1c0405,var(--forest) 60%,#6e1517);color:#fff;border-radius:0 0 34px 34px;padding:16px 0 20px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo svg{width:48px;height:48px;flex:none}
+.logo b{font:800 1.05rem/1.15 var(--head);display:block}
+.logo small{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.qrBtn{flex:none;min-height:44px;padding:0 15px;border-radius:30px;background:var(--gold);color:#2a1d05;font-weight:800;font-size:.85rem}
+.heroText{margin-top:24px;text-align:center}
+.heroText h1{font:800 clamp(1.9rem,8.5vw,3.2rem)/1.08 var(--head)}
+.heroText h1 em{color:var(--gold);font-style:normal}
+.heroText p{margin-top:8px;color:#ffe3c2;font-size:.95rem}
+.stage{display:block;width:100%;max-width:520px;height:auto;margin:14px auto 0}
+.fig{animation:float 5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.f2{animation-delay:-1.4s;animation-duration:6s}
+.f3{animation-delay:-2.8s;animation-duration:5.5s}
+.f4{animation-delay:-3.6s;animation-duration:4.5s}
+.steam{animation:steam 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes steam{0%,100%{opacity:.25;transform:translateY(3px)}50%{opacity:.8;transform:translateY(-4px)}}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.97);border-bottom:1px solid var(--line);padding:10px 0}
+.search,.msg{width:100%;border:2px solid var(--line);border-radius:16px;background:#fff;font-size:16px}
+.search{min-height:48px;padding:0 16px}
+.msg{min-height:84px;padding:12px 14px;resize:vertical;margin:6px 0 12px}
+.label{display:block;font-weight:800;font-size:.9rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-top:9px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;padding:0 17px;border-radius:30px;background:var(--mist);font-weight:800;font-size:.85rem}
+.tab.on{background:var(--forest);color:#fff}
+
+.surprise{margin-top:18px;border-radius:26px;padding:20px 16px;background:linear-gradient(135deg,#a8462a,#7e2f1c);color:#fff;box-shadow:0 14px 30px -14px #7e2f1c}
+.surprise h2{font:800 1.45rem var(--head)}
+.surprise p{font-size:.9rem;margin-top:4px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-weight:600;font-size:.9rem}
+.chk input{width:22px;height:22px;accent-color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:10px 16px;border-radius:15px;font-weight:800;text-decoration:none;text-align:center;border:0;cursor:pointer}
+.gold{background:var(--gold);color:#2a1d05}
+.dark{background:var(--forest);color:#fff}
+.soft{background:var(--mist);color:var(--forest)}
+.wa{background:#0f7a45;color:#fff}
+.tg{background:#17679c;color:#fff}
+.pick{margin-top:12px;background:#fff;color:var(--ink);border-radius:18px;padding:14px}
+.pick li{display:flex;justify-content:space-between;gap:10px;list-style:none;padding:5px 0;font-size:.9rem}
+.pick li b{white-space:nowrap}
+.pick .sum{border-top:2px dashed var(--line);margin:5px 0 10px;padding-top:9px;font-weight:800}
+.pick .btn+.btn{margin-top:8px}
+
+h2.cat{font:800 1.55rem var(--head);color:var(--forest);margin:28px 0 12px}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px 24px 24px 8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 24px -18px #4a0d10;transition:border-color .2s,transform .15s}
+.card.in{border-color:var(--leaf);box-shadow:0 0 0 2px var(--leaf)}
+.photo{height:128px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo svg{width:96px;height:96px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.2))}
+.info{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.info h3{font:600 1.15rem/1.25 var(--head);cursor:pointer}
+.info p{font-size:.87rem;color:var(--muted);flex:1;cursor:pointer}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.price{font-weight:800;color:var(--clay);font-size:1.08rem}
+.add{min-height:46px;padding:0 22px;border-radius:30px;background:var(--forest);color:#fff;font-weight:800}
+.step{display:flex;align-items:center;gap:4px;background:var(--mist);border-radius:30px;padding:3px}
+.step button{width:44px;height:44px;border-radius:50%;background:var(--forest);color:#fff;font-size:1.4rem;line-height:1}
+.step span{min-width:30px;text-align:center;font-weight:800}
+.none{text-align:center;padding:40px 10px;color:var(--muted)}
+
+.cafe{margin-top:34px;background:var(--mist);border-radius:26px;padding:20px 16px}
+.cafe h2{font:800 1.4rem var(--head);color:var(--forest);margin-bottom:10px}
+.cafe p{margin-bottom:8px;overflow-wrap:anywhere}
+.cafe .btn{margin-top:9px}
+
+.ad{margin-top:26px;border-radius:26px;padding:24px 16px;text-align:center;color:#fff;background:linear-gradient(145deg,#141414,#2b2623);border:3px solid #ff8a1f}
+.ad h2{font:800 1.4rem/1.3 var(--head)}
+.ad h2 span{color:#ff9d3d}
+.ad ul{list-style:none;margin:16px 0}
+.ad li a{display:block;min-height:46px;padding:12px;margin-top:8px;border-radius:13px;background:#fff;color:#161616;font-weight:800;text-decoration:none;font-size:.88rem;overflow-wrap:anywhere}
+.dev{font-size:.85rem;color:#ddd}
+.coded{display:inline-block;margin-top:10px;padding:12px 22px;border-radius:30px;background:#ff8a1f;color:#161616;font-weight:800;text-decoration:underline}
+footer{height:26px}
+
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:10px 12px 10px 18px;border-radius:22px;background:var(--forest);color:#fff;box-shadow:0 14px 30px -8px rgba(0,0,0,.5);text-align:left}
+.bar small{display:block;color:#ffdcb8}
+.bar b{font-size:1.15rem}
+.bar .go{background:var(--gold);color:#2a1d05;border-radius:15px;padding:12px 15px;font-weight:800;white-space:nowrap}
+
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(25,5,3,.65);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--cream);border-radius:28px 28px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.head h2{font:800 1.45rem var(--head)}
+.x{width:46px;height:46px;border-radius:50%;background:var(--mist);font-size:1.5rem}
+.line{background:#fff;border:1px solid var(--line);border-radius:17px;padding:12px;margin-bottom:10px}
+.line .nm{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.line .nm span:last-child{white-space:nowrap}
+.line small{display:block;color:var(--muted);margin:2px 0 8px}
+.remove{min-height:44px;padding:0 14px;border-radius:12px;color:#9b2c16;background:#fbe9e4;font-weight:800;font-size:.78rem}
+.total{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:1.3rem;padding:12px 2px}
+.actions{display:grid;gap:9px}
+.clear{color:#9b2c16;background:#fbe9e4}
+.confirm{z-index:60;align-items:center;padding:20px}
+.box{width:100%;max-width:340px;background:#fff;border-radius:22px;padding:20px;text-align:center}
+.box p{font-weight:800;margin-bottom:14px}
+.box .btn+.btn{margin-top:9px}
+.toast{position:fixed;left:16px;right:16px;top:16px;z-index:80;max-width:420px;margin:0 auto;background:var(--ink);color:#fff;padding:13px;border-radius:14px;text-align:center;font-weight:600;pointer-events:none}
+
+#posterWrap{position:fixed;inset:0;z-index:50;overflow:auto;background:rgba(25,5,3,.94);padding:16px}
+.tools{max-width:420px;margin:0 auto 12px;display:grid;gap:8px}
+.note{color:#ffe2a8;font-size:.82rem;text-align:center}
+#poster{--u:min(calc((100vw - 32px)/100),4.2px);width:calc(var(--u)*100);margin:0 auto;text-align:center;background:var(--forest);color:#fff;padding:calc(var(--u)*7) calc(var(--u)*6);border-radius:22px}
+#poster svg.mark{width:calc(var(--u)*18);height:calc(var(--u)*18)}
+#poster h2{font:800 calc(var(--u)*8)/1.15 var(--head);margin-top:calc(var(--u)*2)}
+#poster .tag{color:var(--gold);font-size:calc(var(--u)*3.8);margin-top:calc(var(--u)*2)}
+.qrCard{width:calc(var(--u)*60);min-height:calc(var(--u)*60);margin:calc(var(--u)*5) auto;background:#fff;color:var(--ink);padding:calc(var(--u)*4);border-radius:calc(var(--u)*5);display:flex;align-items:center;justify-content:center;flex-direction:column;border:calc(var(--u)*1.4) solid var(--gold)}
+#qr{width:100%;font-size:13px;overflow-wrap:anywhere}
+#qr img,#qr canvas{max-width:100%;width:100%;height:auto!important;margin:0 auto}
+#poster .scan{font:800 calc(var(--u)*6.4) var(--head)}
+#poster .addr{font-size:calc(var(--u)*3.4);margin-top:calc(var(--u)*2.5)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@page{size:auto;margin:8mm}
+@media print{
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body,body.lock,body.hasBar{background:#fff;padding:0;overflow:visible}
+body>*:not(#posterWrap){display:none!important}
+#posterWrap,#posterWrap[hidden]{display:block!important;position:static;background:none;padding:0;overflow:visible}
+.tools{display:none!important}
+#poster{--u:0.9vw;break-inside:avoid;border-radius:5vw}
+}
+
+.tibeb{height:12px;background:repeating-linear-gradient(90deg,#ffc247 0 12px,#1f6b3a 12px 24px,#fff8ec 24px 30px,#b3261e 30px 42px)}
+header{padding-top:0}header .top{padding-top:14px}
+.heroText h1{text-shadow:0 4px 0 #1c0405}
+.ember{animation:ember 3.5s ease-in infinite}.ember:nth-child(2n){animation-delay:-1.7s}.ember:nth-child(3n){animation-delay:-.8s}
+@keyframes ember{0%{transform:translateY(20px);opacity:0}30%{opacity:1}100%{transform:translateY(-60px);opacity:0}}
+.card h3 .en{display:block;font:600 .9rem var(--body);color:var(--muted);margin-top:2px}
+.badge{align-self:flex-start;background:#e2f1e4;color:#175a2d;border-radius:20px;padding:2px 10px;font-size:.75rem;font-weight:800}
+.fast{width:100%;min-height:44px;margin-top:8px;border-radius:14px;border:2px solid #1f6b3a;color:#175a2d;font-weight:800;font-size:.9rem}
+.fast.on{background:#1f6b3a;color:#fff}
+.people{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-weight:800}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.mode{min-height:52px;border-radius:13px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:.8rem}
+.mode.on{background:#fff;color:#4a0d10}
+.surprise .step{background:rgba(255,255,255,.16)}
+.entrance{width:100%;border-radius:18px;margin-bottom:12px;display:block}
+.photo{height:150px}.photo svg{width:122px;height:122px}
+.qrBtn{line-height:1.2}.tab{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="tibeb"></div>
+ <div class="wrap">
+  <div class="top">
+   <div class="logo"><span id="logoSlot"></span><div><b>አፋጀሽኝ</b><small>ቁርጥና ክትፎ</small></div></div>
+   <button class="qrBtn" id="qrBtn" type="button">QR ኮድ<br>Get QR</button>
+  </div>
+  <div class="heroText">
+   <h1>አፋጀሽኝ<br><em>ቁርጥና ክትፎ</em></h1>
+   <p><b>Afajeshign Kurt &amp; Kitfo</b></p>
+   <p id="tagline"></p>
+  </div>
+  <svg class="stage" viewBox="0 0 360 240" aria-hidden="true">
+   <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d89a55"/><stop offset="1" stop-color="#6b3815"/></linearGradient>
+    <radialGradient id="meat" cx=".35" cy=".3" r=".8"><stop stop-color="#f4685a"/><stop offset=".6" stop-color="#bd1f22"/><stop offset="1" stop-color="#6c090d"/></radialGradient>
+    <linearGradient id="clay" x1="0" x2="1"><stop stop-color="#5a3a2e"/><stop offset=".35" stop-color="#8a5a43"/><stop offset="1" stop-color="#25120d"/></linearGradient>
+    <linearGradient id="tej" x1="0" x2="1"><stop stop-color="#ffe27a"/><stop offset="1" stop-color="#e07b00"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#8f9aa3"/></linearGradient>
+   </defs>
+   <g fill="#000" opacity=".35"><ellipse cx="180" cy="222" rx="105" ry="10"/><ellipse cx="55" cy="214" rx="45" ry="6"/><ellipse cx="312" cy="214" rx="34" ry="6"/></g>
+   <g fill="#ffb02e"><circle class="ember" cx="105" cy="80" r="3"/><circle class="ember" cx="140" cy="55" r="2"/><circle class="ember" cx="225" cy="65" r="3.5"/><circle class="ember" cx="262" cy="95" r="2"/><circle class="ember" cx="190" cy="40" r="2.5"/></g>
+   <g class="fig">
+    <path d="M78 166q0-34 102-34t102 34v14q-8 34-102 34T78 180z" fill="#52290e"/>
+    <ellipse cx="180" cy="166" rx="102" ry="34" fill="url(#wood)"/>
+    <g fill="url(#meat)"><path d="M112 164q-8-50 30-56q38-4 40 34q2 30-30 34q-34 4-40-12z"/><path d="M168 170q-4-38 30-42q36 0 36 28q-4 24-34 26q-28 2-32-12z"/><path d="M142 184q0-26 26-26t28 20q-6 16-28 16t-26-10z"/></g>
+    <g fill="none" stroke="#ffe9dc" stroke-width="3.5" stroke-linecap="round" opacity=".85"><path d="M124 140q14-22 36-20M132 156q16-8 34-24M184 152q14-18 34-10M156 180q10-12 28-8"/></g>
+    <path d="M214 184l56-54q10 4 4 18l-40 44z" fill="url(#steel)"/><path d="M214 184l20 8-22 22q-12 0-12-10z" fill="#2a1208"/>
+    <circle cx="106" cy="178" r="13" fill="#e8d9b8"/><circle cx="106" cy="176" r="9" fill="#c4301c"/>
+    <path d="M244 172q20-22 30-16q-6 22-30 16z" fill="#3f9142"/>
+   </g>
+   <g class="fig f2">
+    <path d="M12 150h88q-2 52-44 54t-44-54z" fill="url(#clay)"/>
+    <ellipse cx="56" cy="150" rx="44" ry="14" fill="#2a140d"/>
+    <path d="M22 150q10-30 34-28t34 28q-34 14-68 0z" fill="#a52a17"/>
+    <g fill="#ffd9a0"><circle cx="42" cy="140" r="3"/><circle cx="60" cy="132" r="2.5"/><circle cx="70" cy="144" r="3"/></g>
+    <path d="M66 128q18-24 32-14q-8 22-32 14z" fill="#3f9142"/>
+   </g>
+   <g class="fig f3">
+    <path d="M302 66h20v50q30 14 30 46q0 40-40 40t-40-40q0-32 30-46z" fill="#fff" opacity=".28"/>
+    <path d="M280 148h64q10 52-32 52t-32-52z" fill="url(#tej)"/>
+    <ellipse cx="312" cy="148" rx="32" ry="7" fill="#fff0ad"/><ellipse cx="312" cy="66" rx="12" ry="4" fill="#fff"/>
+    <path d="M286 152q-4 22 8 36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+   </g>
+   <g class="fig f4">
+    <path d="M44 62q32-28 50 4q-28 10-50-4z" fill="#d7261e"/><path d="M92 66q10-4 10-16" fill="none" stroke="#4c9a3f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M262 36q24 12 6 44q-18-18-6-44z" fill="#4caf50"/>
+   </g>
+  </svg>
+ </div>
+ <div class="tibeb"></div>
+</header>
+
+<nav class="nav" id="nav">
+ <div class="wrap">
+  <input class="search" id="search" type="search" placeholder="ፈልግ · Search the menu…" aria-label="Search the menu" autocomplete="off">
+  <div class="tabs" id="tabs"></div>
+  <button class="fast" id="fast" type="button" aria-pressed="false">🌿 የጾም ምግብ ብቻ · Fasting only</button>
+ </div>
+</nav>
+
+<main class="wrap">
+ <section class="surprise">
+  <h2>🔥 ድግስ አዘጋጅ · Build My Feast</h2>
+  <p>ስንት ሰው ናችሁ? How many of you? We set the table.</p>
+  <div class="people"><span>ሰዎች · People</span><div class="step"><button type="button" id="less" aria-label="Fewer people">−</button><span id="people">4</span><button type="button" id="more" aria-label="More people">+</button></div></div>
+  <div class="modes" id="modes"></div>
+  <button class="btn gold" id="spin" type="button">ድግሱን አሳየኝ · Show my feast</button>
+  <div class="pick" id="pick" hidden></div>
+ </section>
+ <div id="menu"></div>
+ <section class="cafe">
+  <h2>ይጎብኙን · Visit us</h2>
+  <img class="entrance" id="entrance" alt="መግቢያ · Our entrance" hidden>
+  <p>📍 <span id="address"></span></p>
+  <p>🕖 <span id="hours"></span></p>
+  <p>📞 <a id="phoneText"></a></p>
+  <a class="btn dark" id="callCafe">ይደውሉ · Call us</a>
+  <a class="btn soft" id="mapLink" target="_blank" rel="noopener">ካርታ · Open in Maps</a>
+ </section>
+ <section class="ad">
+  <h2>Want your own QR menu like this? <span>Get 73% OFF.</span> Order today!</h2>
+  <ul>
+   <li><a href="https://zaytan.site" target="_blank" rel="noopener">🌐 Website: https://zaytan.site</a></li>
+   <li><a href="https://t.me/ZAYTANS" target="_blank" rel="noopener">✈️ Telegram: @ZAYTANS</a></li>
+   <li><a href="https://wa.me/251923231497" target="_blank" rel="noopener">💬 WhatsApp: +251923231497</a></li>
+   <li><a href="tel:+251923231497">📞 Phone: +251923231497</a></li>
+  </ul>
+  <p class="dev">Developed by Zaytan Inspirations</p>
+  <a class="coded" href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Coded by Zeki</a>
+ </section>
+ <footer></footer>
+</main>
+
+<button class="bar" id="bar" type="button" hidden>
+ <span><small id="barCount"></small><b id="barTotal"></b></span>
+ <span class="go">ትዕዛዝ · View →</span>
+</button>
+
+<div class="overlay" id="orderWrap" hidden>
+ <div class="sheet" role="dialog" aria-modal="true" aria-label="ትዕዛዝዎ · Your order">
+  <div class="head"><h2>ትዕዛዝዎ · Your order</h2><button class="x" id="closeOrder" type="button" aria-label="ዝጋ Close">×</button></div>
+  <div id="lines"></div>
+  <div id="orderFoot">
+   <div class="total"><span>ጠቅላላ · Total</span><span id="grand"></span></div>
+   <label class="label" for="message">መልዕክት · Your message (optional)</label>
+   <textarea class="msg" id="message" maxlength="300" placeholder="ለምሳሌ፦ በደንብ ይብሰል · Table 4"></textarea>
+   <div class="actions">
+    <a class="btn dark" id="callOrder">📞 ደውለው ይዘዙ · Call to Order</a>
+    <button class="btn wa" id="sendWa" type="button">በWhatsApp ይላኩ · Send</button>
+    <button class="btn tg" id="sendTg" type="button">በTelegram ይላኩ · Send</button>
+    <button class="btn clear" id="clearAll" type="button">ሁሉን አጥፋ · Clear all</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="overlay confirm" id="confirmWrap" hidden>
+ <div class="box" role="alertdialog" aria-modal="true">
+  <p>ሙሉ ትዕዛዙ ይጥፋ? Clear your whole order?</p>
+  <button class="btn clear" id="yesClear" type="button">አዎ፣ አጥፋ · Yes, clear</button>
+  <button class="btn soft" id="noClear" type="button">አይ፣ ይቆይ · Keep it</button>
+ </div>
+</div>
+
+<div id="posterWrap" hidden>
+ <div class="tools">
+  <button class="btn gold" id="printBtn" type="button">🖨️ አትም · Print / Save as PDF</button>
+  <button class="btn soft" id="copyBtn" type="button">ሊንኩን ቅዳ · Copy menu link</button>
+  <button class="btn soft" id="closePoster" type="button">ዝጋ · Close</button>
+  <p class="note" id="qrNote" hidden>የሙከራ ሊንክ · Sample link in use. Set MENU_URL before printing.</p>
+ </div>
+ <div id="poster">
+  <span id="posterLogo"></span>
+  <h2 id="posterName"></h2>
+  <p class="tag" id="posterTag"></p>
+  <div class="qrCard"><div id="qr">በመጫን ላይ · Loading QR…</div></div>
+  <p class="scan">ሜኑውን ለማየት ስካን ያድርጉ<br>Scan to see the menu</p>
+  <p class="addr" id="posterAddr"></p>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* =========================================================
+   EDIT YOUR DETAILS AND MENU HERE
+   ========================================================= */
+var MENU_URL = "https://example.com/afajeshign"; // PLACEHOLDER: replace with the real menu link
+
+var CAFE = {
+  name: "አፋጀሽኝ ቁርጥና ክትፎ",
+  tagline: "ትኩስ ስጋ፣ እውነተኛ ጣዕም · Fresh meat, true flavour", // SAMPLE tagline
+  phoneDisplay: "0943 819 282",
+  phone: "+251943819282",
+  whatsapp: "251943819282", // CONFIRM that this number has WhatsApp
+  telegram: "", // PLACEHOLDER: username without @. Empty = customer chooses the chat
+  address: "አያት 49፣ አዲስ አበባ · Ayat 49, Addis Ababa",
+  hours: "የስራ ሰዓት በቅርቡ · Opening hours: to be confirmed", // PLACEHOLDER
+  map: "https://www.google.com/maps/search/?api=1&query=Ayat+49+Addis+Ababa", // PLACEHOLDER: use the exact pin
+  entrance: "images/entrance.jpg", // photo from Telegram post 230; hidden if the file is missing
+  logoImage: "",
+  currency: "ብር"
+};
+
+// ALL ITEMS AND PRICES BELOW ARE SAMPLES. Confirm them with the owner.
+// Each item: [English, Amharic, English description, Amharic description, price, picture, fasting 1/0, optional photo path]
+// Photos: put files in an "images" folder beside this file. If a photo is missing, the drawing shows instead.
+var MENU = [
+ {id:"kurt", name:"ቁርጥ · Kurt", items:[
+  ["Kurt 1/4 kg","ቁርጥ ሩብ ኪሎ","Fresh raw beef with awaze and mitmita","ትኩስ ስጋ ከአዋዜና ሚጥሚጣ ጋር",550,"kurt",0,"images/food-1.jpg"],
+  ["Kurt 1/2 kg","ቁርጥ ግማሽ ኪሎ","Half kilo, cut at your table","ግማሽ ኪሎ ትኩስ ቁርጥ",1050,"kurt",0],
+  ["Kurt 1 kg","ቁርጥ አንድ ኪሎ","A full kilo for sharing","ለጋራ የሚበቃ አንድ ኪሎ",2000,"kurt",0],
+  ["Shekla Kurt Mix 1/2 kg","ቁርጥና ጥብስ ግማሽ ኪሎ","Half raw, half sizzling on clay","ግማሹ ጥሬ ግማሹ በሸክላ",1150,"platter",0],
+  ["Gored Gored","ጎረድ ጎረድ","Beef cubes in spiced butter and awaze","በቅቤና አዋዜ የታሸ ስጋ",700,"kurt",0]
+ ]},
+ {id:"kitfo", name:"ክትፎ · Kitfo", items:[
+  ["Normal Kitfo","ክትፎ","Minced beef with spiced butter and mitmita","በቅቤና ሚጥሚጣ የተከተፈ",650,"kitfo",0,"images/food-2.jpg"],
+  ["Special Kitfo","ስፔሻል ክትፎ","With ayib, gomen and kocho","ከአይብ፣ ጎመንና ቆጮ ጋር",850,"kitfo",0],
+  ["Leb Leb Kitfo","ለብ ለብ ክትፎ","Lightly warmed kitfo","በትንሹ የሞቀ ክትፎ",680,"kitfo",0],
+  ["Yebesele Kitfo","የበሰለ ክትፎ","Fully cooked kitfo","በደንብ የበሰለ ክትፎ",680,"kitfo",0],
+  ["Family Kitfo Platter","የቤተሰብ ክትፎ","Large platter with ayib, gomen and kocho, serves 4","ለአራት ሰው ከሙሉ ማባያ ጋር",3000,"platter",0]
+ ]},
+ {id:"tibs", name:"ጥብስ · Tibs", items:[
+  ["Shekla Tibs","ሸክላ ጥብስ","Sizzling beef on a clay stove","በከሰል ሸክላ የሚንጨሰጨስ",750,"tibs",0,"images/food-3.jpg"],
+  ["Derek Tibs","ደረቅ ጥብስ","Crispy dry fried beef","በደንብ የደረቀ ጥብስ",700,"tibs",0],
+  ["Awaze Tibs","አዋዜ ጥብስ","Beef tossed in awaze sauce","በአዋዜ የተጠበሰ",720,"tibs",0],
+  ["Goden Tibs","ጎድን ጥብስ","Roasted beef ribs","የተጠበሰ የበሬ ጎድን",800,"tibs",0],
+  ["Lamb Tibs","የበግ ጥብስ","Tender lamb with rosemary","ከሮዝመሪ ጋር የበግ ስጋ",850,"tibs",0],
+  ["Mahberawi","ማህበራዊ","Mixed meat feast platter, serves 4","የተለያዩ ስጋዎች ለአራት ሰው",3200,"platter",0]
+ ]},
+ {id:"more", name:"ቁርስና ወጥ · More", items:[
+  ["Dulet","ዱለት","Spiced minced tripe, liver and beef","ጨጓራ፣ ጉበትና ስጋ በቅመም",480,"firfir",0],
+  ["Tibs Firfir","ጥብስ ፍርፍር","Injera tossed with tibs and berbere","እንጀራ ከጥብስ ጋር",420,"firfir",0],
+  ["Quanta Firfir","ቋንጣ ፍርፍር","Dried beef firfir","በቋንጣ የተሰራ ፍርፍር",450,"firfir",0],
+  ["Bozena Shiro","ቦዘና ሽሮ","Shiro with beef pieces","ሽሮ ከስጋ ጋር",380,"shiro",0],
+  ["Kikil","ቅቅል","Slow boiled beef and bone broth","የበሬ ቅቅል ከመረቅ ጋር",500,"soup",0]
+ ]},
+ {id:"fasting", name:"የጾም · Fasting", items:[
+  ["Tegabino Shiro","ተጋቢኖ ሽሮ","Thick bubbling shiro in a clay pot","በሸክላ የሚንተከተክ ሽሮ",300,"shiro",1],
+  ["Beyaynetu","በያይነቱ","Mixed vegetable stews on injera","የተለያዩ የጾም ወጦች",350,"veg",1],
+  ["Fasting Firfir","የጾም ፍርፍር","Injera in berbere sauce","እንጀራ በበርበሬ ወጥ",250,"firfir",1],
+  ["Gomen","ጎመን","Sauteed collard greens","የተጠበሰ ጎመን",220,"veg",1],
+  ["Timatim Salad","ቲማቲም ሰላጣ","Tomato, onion and green chili","ቲማቲም፣ ሽንኩርትና ቃሪያ",180,"veg",1]
+ ]},
+ {id:"sides", name:"ማባያ · Sides", items:[
+  ["Ayib","አይብ","Fresh Ethiopian cheese","ትኩስ አይብ",150,"ayib",0],
+  ["Kocho","ቆጮ","Traditional enset flatbread","ባህላዊ ቆጮ",100,"bread",1],
+  ["Extra Injera","ተጨማሪ እንጀራ","One teff injera","አንድ የጤፍ እንጀራ",40,"bread",1],
+  ["Awaze & Mitmita","አዋዜና ሚጥሚጣ","Extra spice set","ተጨማሪ ማባያ",60,"spice",1]
+ ]},
+ {id:"drinks", name:"መጠጥ · Drinks", items:[
+  ["Tej 1 Liter","ጠጅ 1 ሊትር","House honey wine","የቤት ጠጅ",400,"tej",0],
+  ["Tej Berele","ጠጅ በርሌ","One traditional flask","አንድ በርሌ",150,"tej",0],
+  ["Draft Beer","ድራፍት","Cold glass","ቀዝቃዛ ድራፍት",90,"beer",0],
+  ["Bottled Beer","ቢራ","Cold local beer","የሀገር ውስጥ ቢራ",120,"beer",0],
+  ["Soft Drink","ለስላሳ","Chilled bottle","ቀዝቃዛ ለስላሳ",60,"soda",1],
+  ["Ambo Water","አምቦ ውሃ","Sparkling mineral water","የማዕድን ውሃ",60,"water",1],
+  ["Bottled Water","የታሸገ ውሃ","Still water","ንጹህ ውሃ",40,"water",1],
+  ["Ethiopian Coffee","ቡና","Freshly brewed in a jebena","በጀበና የተፈላ",50,"coffee",1]
+ ]}
+];
+/* ================= END OF EDITABLE BLOCK ================= */
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(n){return n.toLocaleString("en-US")+" "+CAFE.currency;}
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-");}
+
+var ITEMS={}, ALL=[];
+MENU.forEach(function(c){c.list=c.items.map(function(a){
+ var it={id:slug(a[0]),en:a[0],am:a[1],name:a[1]+" · "+a[0],desc:a[2],descAm:a[3],price:a[4],art:a[5],fast:!!a[6],photo:a[7]||"",cat:c.id};
+ ITEMS[it.id]=it;ALL.push(it);return it;});});
+
+var LOGO='<svg class="mark" viewBox="0 0 64 64" role="img" aria-label="አፋጀሽኝ logo"><circle cx="32" cy="32" r="31" fill="#ffc247"/><circle cx="32" cy="32" r="26" fill="#8c1215"/><path d="M32 7q9 9 1 16q-9-5-1-16z" fill="#ff8a1f"/><text x="32" y="47" text-anchor="middle" font-size="28" font-weight="900" fill="#fff8ec" font-family="Noto Serif Ethiopic,Noto Sans Ethiopic,serif">አ</text></svg>';
+
+var ART={
+ kurt:'<ellipse cx="50" cy="68" rx="45" ry="20" fill="#8a5225"/><path d="M18 64q-4-34 22-34t24 24q-4 18-24 18T18 64zM52 68q0-26 20-24t14 22q-8 12-20 12t-14-10z" fill="#b81d22"/><path d="M27 52q8-16 24-12M60 60q6-10 18-6" fill="none" stroke="#ffe6da" stroke-width="3" stroke-linecap="round"/>',
+ kitfo:'<path d="M14 48h72q-2 40-36 40T14 48z" fill="#4a2a1e"/><ellipse cx="50" cy="48" rx="36" ry="13" fill="#1f0f0a"/><path d="M22 48q8-24 28-22t28 22q-28 12-56 0z" fill="#a8321a"/><circle cx="66" cy="42" r="9" fill="#fff6e0"/><path d="M26 46q6-16 20-8q-8 14-20 8z" fill="#3f8f3f"/>',
+ tibs:'<path d="M14 48h72q-2 40-36 40T14 48z" fill="#4a2a1e"/><ellipse cx="50" cy="48" rx="36" ry="13" fill="#1f0f0a"/><g fill="#8b3a17"><rect x="24" y="35" width="16" height="15" rx="4"/><rect x="43" y="30" width="17" height="16" rx="4"/><rect x="62" y="38" width="15" height="14" rx="4"/><rect x="40" y="45" width="16" height="12" rx="4"/></g><path d="M30 33q16-10 20 4M56 52q12-12 20-4" fill="none" stroke="#49a83f" stroke-width="4"/>',
+ platter:'<ellipse cx="50" cy="66" rx="45" ry="22" fill="#fff"/><ellipse cx="50" cy="64" rx="37" ry="16" fill="#e3cfa6"/><circle cx="34" cy="58" r="13" fill="#b81d22"/><circle cx="62" cy="55" r="13" fill="#8b3a17"/><circle cx="50" cy="71" r="10" fill="#fff6e0"/><circle cx="74" cy="68" r="8" fill="#3f8f3f"/><circle cx="25" cy="72" r="7" fill="#d7391c"/>',
+ firfir:'<ellipse cx="50" cy="66" rx="45" ry="22" fill="#fff"/><ellipse cx="50" cy="64" rx="37" ry="16" fill="#e3cfa6"/><g fill="#a9471d"><circle cx="36" cy="58" r="12"/><circle cx="54" cy="52" r="13"/><circle cx="66" cy="65" r="12"/><circle cx="46" cy="68" r="12"/></g><path d="M44 48l14-6M36 66l12 4" stroke="#4caf50" stroke-width="4"/>',
+ shiro:'<path d="M14 48h72q-2 40-36 40T14 48z" fill="#4a2a1e"/><ellipse cx="50" cy="48" rx="36" ry="13" fill="#1f0f0a"/><ellipse cx="50" cy="48" rx="31" ry="10" fill="#d9752a"/><g fill="#f2a64d"><circle cx="38" cy="46" r="4"/><circle cx="58" cy="50" r="5"/></g><path d="M40 34q-8-8 0-18M60 34q8-8 0-18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+ veg:'<ellipse cx="50" cy="66" rx="45" ry="22" fill="#fff"/><ellipse cx="50" cy="64" rx="37" ry="16" fill="#e3cfa6"/><circle cx="33" cy="58" r="12" fill="#3f8f3f"/><circle cx="55" cy="53" r="12" fill="#d7391c"/><circle cx="69" cy="67" r="11" fill="#e9a825"/><circle cx="46" cy="72" r="10" fill="#b45a1e"/>',
+ soup:'<path d="M14 48h72q-2 40-36 40T14 48z" fill="#4a2a1e"/><ellipse cx="50" cy="48" rx="36" ry="13" fill="#1f0f0a"/><ellipse cx="50" cy="48" rx="31" ry="10" fill="#d9a441"/><circle cx="42" cy="46" r="7" fill="#8b3a17"/><rect x="52" y="42" width="18" height="7" rx="3" fill="#fff0d0"/>',
+ ayib:'<path d="M14 48h72q-2 40-36 40T14 48z" fill="#4a2a1e"/><ellipse cx="50" cy="48" rx="36" ry="13" fill="#1f0f0a"/><path d="M24 48q4-20 14-18q6-12 18-4q18-2 20 22q-26 10-52 0z" fill="#fff8e8"/>',
+ bread:'<ellipse cx="50" cy="66" rx="45" ry="22" fill="#fff"/><ellipse cx="50" cy="64" rx="37" ry="16" fill="#e3cfa6"/><ellipse cx="50" cy="58" rx="30" ry="14" fill="#c9a66b"/><g fill="#8f6b3d"><circle cx="38" cy="55" r="2"/><circle cx="52" cy="62" r="2"/><circle cx="62" cy="53" r="2"/></g>',
+ spice:'<ellipse cx="50" cy="66" rx="45" ry="22" fill="#fff"/><ellipse cx="50" cy="64" rx="37" ry="16" fill="#e3cfa6"/><circle cx="35" cy="60" r="15" fill="#c4210f"/><circle cx="66" cy="62" r="15" fill="#e8710f"/>',
+ tej:'<path d="M42 8h16v26q24 10 24 32q0 26-32 26T18 66q0-22 24-32z" fill="#fff" opacity=".7"/><path d="M22 60h56q6 30-28 30T22 60z" fill="#f2a900"/>',
+ beer:'<path d="M70 36q22 0 18 22q-4 12-20 12v-8q14 0 13-14t-11-4z" fill="#fff"/><path d="M24 28h48v62H24z" fill="#f2a313"/><path d="M20 30q2-20 18-16q10-12 22 0q18-4 16 16z" fill="#fff"/>',
+ soda:'<path d="M42 8h16v18q12 10 12 24v42H30V50q0-14 12-24z" fill="#3a1408"/><rect x="30" y="52" width="40" height="20" fill="#d7261e"/>',
+ water:'<path d="M42 8h16v18q12 10 12 24v42H30V50q0-14 12-24z" fill="#2f8f5b"/><rect x="30" y="52" width="40" height="20" fill="#fff"/>',
+ coffee:'<path d="M42 10h14l-2 30q24 8 24 28q0 24-30 24T20 68q0-20 24-28z" fill="#33170c"/><path d="M26 56q-18-6-12-30" fill="none" stroke="#33170c" stroke-width="7"/><path d="M68 56l20-22" stroke="#33170c" stroke-width="7"/>'
+};
+var BG={kurt:"linear-gradient(135deg,#ffe0b0,#f29a4a)",kitfo:"linear-gradient(135deg,#ffd27a,#d9622b)",tibs:"linear-gradient(135deg,#f7b267,#a8341f)",more:"linear-gradient(135deg,#ffe3b3,#d8a05c)",fasting:"linear-gradient(135deg,#dff0c4,#7fb86a)",sides:"linear-gradient(135deg,#f6e7c8,#cfa873)",drinks:"linear-gradient(135deg,#ffeeb0,#e8a33d)"};
+
+/* Order state */
+var KEY="afajeshignOrder", MSGKEY="afajeshignMessage", cart={};
+function load(){
+ try{var d=JSON.parse(localStorage.getItem(KEY));
+  if(d&&typeof d==="object")Object.keys(d).forEach(function(id){
+   var q=Math.floor(Number(d[id]));
+   if(ITEMS.hasOwnProperty(id)&&q>0)cart[id]=Math.min(q,99);});
+ }catch(e){}
+ try{$("message").value=localStorage.getItem(MSGKEY)||"";}catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cart));}catch(e){}}
+function saveMessage(){try{localStorage.setItem(MSGKEY,$("message").value);}catch(e){}}
+function setQty(id,q){
+ if(!ITEMS.hasOwnProperty(id))return;
+ q=Math.max(0,Math.min(99,q));
+ if(q)cart[id]=q;else delete cart[id];
+ save();sync();
+}
+function ids(){return Object.keys(cart);}
+function count(){return ids().reduce(function(s,i){return s+cart[i];},0);}
+function total(){return ids().reduce(function(s,i){return s+cart[i]*ITEMS[i].price;},0);}
+
+function stepper(id){
+ var n=esc(ITEMS[id].name);
+ return '<div class="step"><button type="button" data-act="dec" data-id="'+id+'" aria-label="Decrease '+n+'">−</button><span>'+cart[id]+'</span><button type="button" data-act="inc" data-id="'+id+'" aria-label="Increase '+n+'">+</button></div>';
+}
+function control(id){
+ return cart[id]?stepper(id):'<button type="button" class="add" data-act="inc" data-id="'+id+'">ጨምር +</button>';
+}
+function card(it){
+ var art='<svg viewBox="0 0 100 100" aria-hidden="true">'+ART[it.art]+'</svg>';
+ var pic=art+(it.photo?'<img src="'+esc(it.photo)+'" alt="'+esc(it.name)+'" hidden onload="this.previousElementSibling.remove();this.hidden=false" onerror="this.remove()">':'');
+ var t=' data-act="tap" data-id="'+it.id+'"';
+ return '<article class="card'+(cart[it.id]?' in':'')+'" data-card="'+it.id+'"><div class="photo"'+t+' style="background:'+BG[it.cat]+'">'+pic+'</div><div class="info">'+(it.fast?'<span class="badge">🌿 የጾም · Fasting</span>':'')+'<h3'+t+'>'+esc(it.am)+'<span class="en">'+esc(it.en)+'</span></h3><p'+t+'>'+esc(it.descAm)+'<br>'+esc(it.desc)+'</p><div class="row"><span class="price">'+money(it.price)+'</span><div data-ctl="'+it.id+'">'+control(it.id)+'</div></div></div></article>';
+}
+
+var fastOnly=false;
+var activeCat="all";
+function renderTabs(){
+ $("tabs").innerHTML=[{id:"all",name:"ሁሉም · All"}].concat(MENU).map(function(c){
+  return '<button type="button" class="tab'+(c.id===activeCat?' on':'')+'" aria-pressed="'+(c.id===activeCat)+'" data-act="tab" data-id="'+c.id+'">'+esc(c.name)+'</button>';
+ }).join("");
+}
+function renderMenu(){
+ var q=$("search").value.trim().toLowerCase(), html="";
+ MENU.forEach(function(c){
+  if(activeCat!=="all"&&activeCat!==c.id)return;
+  var list=c.list.filter(function(i){return (!fastOnly||i.fast)&&(i.name+" "+i.desc+" "+i.descAm).toLowerCase().indexOf(q)>-1;});
+  if(list.length)html+='<h2 class="cat">'+esc(c.name)+'</h2><div class="grid">'+list.map(card).join("")+'</div>';
+ });
+ $("menu").innerHTML=html||'<p class="none">ምንም አልተገኘም · Nothing found. Try another word, tap “All” or turn off fasting.</p>';
+}
+function sync(){
+ ALL.forEach(function(it){
+  var el=document.querySelector('[data-ctl="'+it.id+'"]');
+  if(el){el.innerHTML=control(it.id);document.querySelector('[data-card="'+it.id+'"]').classList.toggle("in",!!cart[it.id]);}
+ });
+ var n=count(),t=total();
+ $("bar").hidden=!n;
+ document.body.classList.toggle("hasBar",!!n);
+ $("barCount").textContent=n+" እቃ · "+(n===1?"item":"items");
+ $("barTotal").textContent=money(t);
+ $("grand").textContent=money(t);
+ $("orderFoot").hidden=!n;
+ $("lines").innerHTML=n?ids().map(function(id){
+  var it=ITEMS[id];
+  return '<div class="line"><div class="nm"><span>'+esc(it.name)+'</span><span>'+money(it.price*cart[id])+'</span></div><small>'+cart[id]+' × '+money(it.price)+'</small><div class="row">'+stepper(id)+'<button type="button" class="remove" data-act="remove" data-id="'+id+'">አስወግድ · REMOVE</button></div></div>';
+ }).join(""):'<p class="none">ትዕዛዝዎ ባዶ ነው · Your order is empty.</p>';
+}
+
+/* Build My Feast: 1/4 kg kurt or one kitfo per person, plus one Ambo each */
+var people=4, mode="mix", feast={};
+var MODES=[["raw","🥩 ቁርጥ<br>Kurt"],["mix","🔥 ቅልቅል<br>Mix"],["kitfo","🥣 ክትፎ<br>Kitfo"]];
+function renderModes(){
+ $("people").textContent=people;
+ $("modes").innerHTML=MODES.map(function(m){return '<button type="button" class="mode'+(m[0]===mode?' on':'')+'" aria-pressed="'+(m[0]===mode)+'" data-act="mode" data-id="'+m[0]+'">'+m[1]+'</button>';}).join("");
+}
+function put(id,q){if(q>0)feast[id]=(feast[id]||0)+q;}
+function spin(){
+ feast={};
+ var quarters=mode==="raw"?people:mode==="mix"?Math.ceil(people/2):0;
+ var kitfos=mode==="kitfo"?people:mode==="mix"?Math.floor(people/2):0;
+ put("kurt-1-kg",Math.floor(quarters/4));
+ put("kurt-1-2-kg",Math.floor(quarters%4/2));
+ put("kurt-1-4-kg",quarters%2);
+ put("special-kitfo",kitfos);
+ put("ambo-water",people);
+ var sum=0, rows=Object.keys(feast).map(function(id){var v=feast[id]*ITEMS[id].price;sum+=v;return '<li><span>'+feast[id]+' × '+esc(ITEMS[id].name)+'</span><b>'+money(v)+'</b></li>';}).join("");
+ $("pick").innerHTML='<ul>'+rows+'<li class="sum"><span>ጠቅላላ · Total</span><b>'+money(sum)+'</b></li><li><span>በአንድ ሰው · Per person</span><b>≈ '+money(Math.round(sum/people))+'</b></li></ul><button type="button" class="btn dark" data-act="addPick">ወደ ትዕዛዝ ጨምር · Add all</button>';
+ $("pick").hidden=false;
+}
+function setPeople(n){people=Math.max(1,Math.min(20,n));renderModes();if(!$("pick").hidden)spin();}
+
+/* Messages */
+var toastTimer;
+function toast(msg){
+ $("toast").textContent=msg;$("toast").hidden=false;
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(function(){$("toast").hidden=true;},2200);
+}
+function orderText(){
+ var note=$("message").value.trim();
+ return "ሰላም "+CAFE.name+"፣ ማዘዝ እፈልጋለሁ · I would like to order:\n\n"+ids().map(function(id){
+  return "• "+cart[id]+" × "+ITEMS[id].name+" = "+money(cart[id]*ITEMS[id].price);
+ }).join("\n")+"\n\nጠቅላላ · Total: "+money(total())+(note?"\n\nመልዕክት · Message: "+note:"");
+}
+function openLink(url){
+ var a=document.createElement("a");
+ a.href=url;a.target="_blank";a.rel="noopener";
+ document.body.appendChild(a);a.click();a.remove();
+}
+
+/* QR and poster */
+var qrState="";
+function menuLink(){
+ if(MENU_URL.indexOf("example.com")>-1&&/^https?:$/.test(location.protocol))return location.href.split("#")[0];
+ return MENU_URL;
+}
+function qrFail(){
+ qrState="";
+ $("qr").innerHTML="<b>QR አልተጫነም · QR could not load.</b><br>"+esc(menuLink())+"<br>ዘግተው ይሞክሩ · Close and retry.";
+}
+function makeQR(){
+ if(qrState)return;
+ qrState="loading";
+ $("qr").textContent="በመጫን ላይ · Loading QR…";
+ function draw(){
+  try{$("qr").innerHTML="";
+   new QRCode($("qr"),{text:menuLink(),width:512,height:512,colorDark:"#4a0d10",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+   qrState="done";
+  }catch(e){qrFail();}
+ }
+ if(window.QRCode){draw();return;}
+ var s=document.createElement("script");
+ s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+ s.onload=draw;
+ s.onerror=function(){s.remove();qrFail();};
+ document.head.appendChild(s);
+}
+function copyLink(){
+ var link=menuLink();
+ function manual(){window.prompt("ሊንኩን ይቅዱ · Copy the menu link:",link);}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(function(){toast("ተቀድቷል · Link copied");},manual);
+ else manual();
+}
+function lock(){document.body.classList.toggle("lock",!$("orderWrap").hidden||!$("posterWrap").hidden);}
+function show(id,on){$(id).hidden=!on;lock();}
+
+/* Events */
+document.addEventListener("click",function(e){
+ var el=e.target.closest("[data-act]");
+ if(!el)return;
+ var act=el.getAttribute("data-act"),id=el.getAttribute("data-id");
+ if(act==="inc")setQty(id,(cart[id]||0)+1);
+ else if(act==="dec")setQty(id,(cart[id]||0)-1);
+ else if(act==="remove")setQty(id,0);
+ else if(act==="tap"){if(!cart[id]){setQty(id,1);toast("ተጨምሯል · Added");}}
+ else if(act==="tab"){
+  activeCat=id;$("search").value="";renderTabs();renderMenu();
+  var y=$("menu").getBoundingClientRect().top+window.pageYOffset-$("nav").offsetHeight;
+  window.scrollTo(0,y);
+ }
+ else if(act==="mode"){mode=id;renderModes();if(!$("pick").hidden)spin();}
+ else if(act==="addPick"){
+  Object.keys(feast).forEach(function(p){cart[p]=Math.min(99,(cart[p]||0)+feast[p]);});
+  save();sync();toast("ተጨምሯል · Added");
+ }
+});
+$("search").addEventListener("input",function(){
+ if(this.value&&activeCat!=="all"){activeCat="all";renderTabs();}
+ renderMenu();
+});
+$("message").addEventListener("input",saveMessage);
+$("spin").onclick=spin;
+$("less").onclick=function(){setPeople(people-1);};
+$("more").onclick=function(){setPeople(people+1);};
+$("fast").onclick=function(){fastOnly=!fastOnly;activeCat="all";this.classList.toggle("on",fastOnly);this.setAttribute("aria-pressed",fastOnly);renderTabs();renderMenu();$("menu").scrollIntoView();window.scrollBy(0,-$("nav").offsetHeight);};
+$("bar").onclick=function(){show("orderWrap",true);};
+$("closeOrder").onclick=function(){show("orderWrap",false);};
+$("orderWrap").onclick=function(e){if(e.target===this)show("orderWrap",false);};
+$("clearAll").onclick=function(){$("confirmWrap").hidden=false;};
+$("noClear").onclick=function(){$("confirmWrap").hidden=true;};
+$("yesClear").onclick=function(){cart={};$("message").value="";saveMessage();save();sync();$("confirmWrap").hidden=true;toast("ትዕዛዙ ጠፍቷል · Order cleared");};
+$("sendWa").onclick=function(){
+ if(!count())return;
+ openLink("https://wa.me/"+CAFE.whatsapp+"?text="+encodeURIComponent(orderText()));
+};
+$("sendTg").onclick=function(){
+ if(!count())return;
+ var t=encodeURIComponent(orderText());
+ openLink(CAFE.telegram?"https://t.me/"+CAFE.telegram+"?text="+t:"https://t.me/share/url?url="+encodeURIComponent(menuLink())+"&text="+t);
+};
+$("qrBtn").onclick=function(){show("posterWrap",true);$("posterWrap").scrollTop=0;makeQR();};
+$("closePoster").onclick=function(){show("posterWrap",false);};
+$("printBtn").onclick=function(){
+ if(qrState==="loading"){toast("ትንሽ ይጠብቁ · QR is still loading.");return;}
+ window.print();
+};
+$("copyBtn").onclick=copyLink;
+document.addEventListener("keydown",function(e){
+ if(e.key!=="Escape")return;
+ if(!$("confirmWrap").hidden)$("confirmWrap").hidden=true;
+ else{show("orderWrap",false);show("posterWrap",false);}
+});
+
+/* Start */
+$("tagline").textContent=CAFE.tagline;
+$("address").textContent=CAFE.address;
+$("hours").textContent=CAFE.hours;
+$("phoneText").textContent=CAFE.phoneDisplay;
+$("phoneText").href=$("callCafe").href=$("callOrder").href="tel:"+CAFE.phone;
+$("mapLink").href=CAFE.map;
+var logoHTML=CAFE.logoImage?'<img src="'+esc(CAFE.logoImage)+'" alt="Logo" style="width:64px;height:64px;object-fit:contain">':LOGO;
+$("logoSlot").innerHTML=logoHTML;
+$("posterLogo").innerHTML=logoHTML;
+$("posterName").textContent=CAFE.name;
+$("posterTag").textContent=CAFE.tagline;
+$("posterAddr").textContent=CAFE.address+" · "+CAFE.phoneDisplay;
+$("qrNote").hidden=!(menuLink().indexOf("example.com")>-1);
+var en=$("entrance");en.onload=function(){en.hidden=false;};en.src=CAFE.entrance;
+renderModes();
+load();
+renderTabs();
+renderMenu();
+sync();
+window.addEventListener("load",makeQR);
+</script>
+</body>
+</html>
