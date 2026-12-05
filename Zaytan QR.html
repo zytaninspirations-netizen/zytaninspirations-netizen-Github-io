@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaytan QR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#04130e;--bg2:#0b3a2a;--bloom:rgba(217,180,90,.22);--gold:#d9b45a;--ink:#f3ead3}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:radial-gradient(60% 46% at 50% 40%,var(--bloom),transparent 70%),radial-gradient(130% 100% at 50% 110%,var(--bg2),var(--bg1) 70%);background-color:var(--bg1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);padding:32px 16px;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.62))}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+h1{font:600 clamp(22px,4vw,30px)/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:.05em;position:relative;z-index:1}
+.stage{position:relative;z-index:1;width:min(92vw,500px);aspect-ratio:1;transition:transform .25s ease-out;touch-action:manipulation}
+.frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--gold);filter:drop-shadow(0 0 6px var(--gold));animation:breathe 5s ease-in-out infinite}
+#qr{position:absolute;left:50%;top:50%;width:61.1%;height:61.1%;transform:translate(-50%,-50%);cursor:pointer;border-radius:3.3%;box-shadow:0 14px 50px rgba(0,0,0,.55)}
+.spin{animation:spin 140s linear infinite}
+.ccw{animation:spin 200s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{filter:drop-shadow(0 0 22px var(--gold))}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.cta{position:relative;z-index:1;display:flex;align-items:center;gap:10px;font:600 clamp(20px,4vw,26px)/1 'Cormorant Garamond',Georgia,serif}
+.arrow{width:20px;height:20px;color:var(--gold);animation:bob 1.6s ease-in-out infinite}
+.url{position:relative;z-index:1;color:var(--gold);letter-spacing:.12em;font-weight:600;font-size:15px}
+.row{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button{font:600 13px 'Manrope',system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:99px;padding:9px 16px;cursor:pointer;transition:background .2s,color .2s}
+button:hover{background:rgba(255,255,255,.14)}
+button[aria-pressed=true]{background:var(--gold);color:#101010}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.st{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid;min-height:28px}
+.st i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.good{color:#6ee7a4;border-color:#6ee7a455}
+.bad{color:#fbbf6a;border-color:#fbbf6a55}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<h1>Zaytan Inspirations</h1>
+<div class="stage" id="stage">
+  <svg class="frame" id="frame" viewBox="-216 -216 432 432" aria-hidden="true"></svg>
+  <canvas id="qr" role="img" aria-label="QR code linking to zaytan.site"></canvas>
+</div>
+<div class="cta">
+  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <span>Scan to enter Zaytan</span>
+</div>
+<div class="url">zaytan.site</div>
+<div id="ok" class="st" role="status" aria-live="polite"></div>
+<div class="row" id="presets" role="group" aria-label="Style"></div>
+<div class="row">
+  <button id="png">Download PNG</button>
+  <button id="svg">Download SVG</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script>
+(function(){
+'use strict';
+var URL_='https://zaytan.site';
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}}
+
+/* Presets: every module colour is dark against a light card so scanners always see contrast */
+var PRESETS=[
+ {name:'Emerald Gold',card:'#f5efdf',stops:['#06402b','#1d5a2c','#7a5a12','#8a3c14'],glow:'rgba(217,180,90,.95)',gold:'#d9b45a',bg1:'#04130e',bg2:'#0b3a2a',bloom:'rgba(217,180,90,.22)'},
+ {name:'Midnight Neon',card:'#eef0fb',stops:['#14084f','#4b12a6','#0b57a8','#0a6a70'],glow:'rgba(120,90,255,.95)',gold:'#8f7bff',bg1:'#05030f',bg2:'#1a0b45',bloom:'rgba(110,80,255,.26)'},
+ {name:'Desert Copper',card:'#f7ecdc',stops:['#4a1d08','#8a3410','#a4501a','#5e3b0e'],glow:'rgba(232,146,80,.95)',gold:'#e29a5a',bg1:'#140a05',bg2:'#3d1b0a',bloom:'rgba(224,138,70,.24)'},
+ {name:'Pure Ink',card:'#ffffff',stops:['#050505','#1c1c1c','#050505'],glow:'rgba(255,255,255,.85)',gold:'#b8b8b8',bg1:'#0a0a0a',bg2:'#1c1c1c',bloom:'rgba(255,255,255,.12)'}
+];
+var P=PRESETS[0];
+
+/* QR matrix, error correction H */
+var qr=qrcode(0,'H');qr.addData(URL_);qr.make();
+var n=qr.getModuleCount(),Q=4,T=n+2*Q;
+var BR=.14*n; /* logo badge radius in modules, about 6% of the code area */
+var F=[[0,0],[n-7,0],[0,n-7]];
+function fin(i,j){return (i<7&&j<7)||(i>=n-7&&j<7)||(i<7&&j>=n-7)}
+
+/* Shape paths: rounded rect with per-corner radii gives leaf and teardrop modules */
+function rr(x,y,w,h,r){var a=r[0],b=r[1],c=r[2],d=r[3];
+ return 'M'+(x+a)+' '+y+'H'+(x+w-b)+'A'+b+' '+b+' 0 0 1 '+(x+w)+' '+(y+b)+'V'+(y+h-c)+'A'+c+' '+c+' 0 0 1 '+(x+w-c)+' '+(y+h)+'H'+(x+d)+'A'+d+' '+d+' 0 0 1 '+x+' '+(y+h-d)+'V'+(y+a)+'A'+a+' '+a+' 0 0 1 '+(x+a)+' '+y+'Z'}
+var V=[[.5,.1,.5,.1],[.1,.5,.1,.5],[.5,.5,.5,.1],[.1,.5,.5,.5],[.3,.3,.3,.3]];
+var UD=V.map(function(r){return rr(-.5,-.5,1,1,r)});
+var UP=UD.map(function(d){return new Path2D(d)});
+var RING=rr(0,0,7,7,[2.4,1.2,2.4,1.2])+rr(1,1,5,5,[1.4,.2,1.4,.2]);
+var CORE=rr(2,2,3,3,[1.5,.35,1.5,.35]);
+var RING_P=new Path2D(RING),CORE_P=new Path2D(CORE);
+
+var VAR=1,SAFE=false,mods=[];
+function build(){
+ mods=[];
+ for(var j=0;j<n;j++)for(var i=0;i<n;i++){
+  var d=Math.hypot(i+.5-n/2,j+.5-n/2);
+  if(!qr.isDark(j,i)||fin(i,j)||d<BR+.7)continue;
+  var h=((i*73856093)^(j*19349663))>>>0;
+  mods.push({i:i,j:j,d:d,v:SAFE?4:(h>>>5)&3,s:SAFE?.96:.9+.08*((h%97)/97)*VAR});
+ }
+}
+
+function ease(x){var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+var cache={};
+function mk(px){var c=document.createElement('canvas');c.width=c.height=px;return c}
+
+/* One painter for screen, verification and PNG export */
+function paint(ctx,px,o){
+ var p=o.p,cell=px/T,st=!!o.st,t=st?0:o.t,te=t/1000;
+ function pop(d){return st?1:ease(clamp((te*17-d)/4,0,1))}
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,px,px);
+ if(o.bg){ctx.fillStyle=o.bg;ctx.fillRect(0,0,px,px)}
+ ctx.fillStyle=p.card;ctx.beginPath();ctx.roundRect(0,0,px,px,px*.055);ctx.fill();
+ ctx.strokeStyle=p.gold;ctx.globalAlpha=.5;ctx.lineWidth=cell*.1;
+ ctx.beginPath();ctx.roundRect(cell*1.4,cell*1.4,px-cell*2.8,px-cell*2.8,cell*1.2);ctx.stroke();ctx.globalAlpha=1;
+ /* finder glow ignites after the wave */
+ var g=st?0:clamp((t-1700)/800,0,1)*(.75+.25*Math.sin(t/550));
+ if(g>0){
+  ctx.save();ctx.shadowColor=p.glow;ctx.shadowBlur=cell*2.4*g;ctx.fillStyle=p.card;
+  F.forEach(function(f){ctx.setTransform(cell,0,0,cell,(Q+f[0])*cell,(Q+f[1])*cell);ctx.fill(CORE_P)});
+  ctx.restore();
+ }
+ var L=st?mk(px):(cache[px]||(cache[px]=mk(px))),lc=L.getContext('2d');
+ lc.setTransform(1,0,0,1,0,0);lc.globalCompositeOperation='source-over';lc.clearRect(0,0,px,px);lc.fillStyle='#000';
+ var rip=o.rip;
+ for(var k=0;k<mods.length;k++){
+  var m=mods[k],s=m.s*pop(m.d);
+  if(rip&&!st){var dt=(t-rip.t0)/1000;if(dt>=0&&dt<1.8){var dd=Math.hypot(m.i-rip.i,m.j-rip.j);s+=Math.exp(-Math.pow(dd-dt*13,2)/6)*(1-dt/1.8)*.25}}
+  if(s<.02)continue;
+  lc.setTransform(cell*s,0,0,cell*s,(Q+m.i+.5)*cell,(Q+m.j+.5)*cell);lc.fill(UP[m.v]);
+ }
+ F.forEach(function(f){
+  var s=pop(Math.hypot(f[0]+3.5-n/2,f[1]+3.5-n/2));if(s<.02)return;
+  lc.setTransform(cell*s,0,0,cell*s,(Q+f[0]+3.5)*cell,(Q+f[1]+3.5)*cell);lc.translate(-3.5,-3.5);
+  lc.fill(RING_P,'evenodd');lc.fill(CORE_P);
+ });
+ lc.setTransform(1,0,0,1,0,0);lc.globalCompositeOperation='source-in';
+ var a=Q*cell,b=(Q+n)*cell,gr=lc.createLinearGradient(a,a,b,b);
+ p.stops.forEach(function(c,i){gr.addColorStop(i/(p.stops.length-1),c)});
+ lc.fillStyle=gr;lc.fillRect(0,0,px,px);
+ if(!st&&te>1.6){ /* slow metallic shimmer */
+  lc.globalCompositeOperation='source-atop';
+  var u=((te*.22)%1.7)-.35,sg=lc.createLinearGradient(a+(b-a)*(u-.18),a,a+(b-a)*(u+.18),b);
+  sg.addColorStop(0,'rgba(255,238,190,0)');sg.addColorStop(.5,'rgba(255,238,190,.3)');sg.addColorStop(1,'rgba(255,238,190,0)');
+  lc.fillStyle=sg;lc.fillRect(0,0,px,px);
+ }
+ lc.globalCompositeOperation='source-over';
+ ctx.drawImage(L,0,0);
+ /* Z badge */
+ var bs=st?1:ease(clamp((t-1100)/700,0,1));
+ if(bs>.02){
+  var c0=px/2,r=BR*cell*bs;
+  ctx.fillStyle=p.card;ctx.beginPath();ctx.arc(c0,c0,r+cell*.55,0,7);ctx.fill();
+  var bg=ctx.createLinearGradient(c0-r,c0-r,c0+r,c0+r);
+  p.stops.forEach(function(c,i){bg.addColorStop(i/(p.stops.length-1),c)});
+  ctx.fillStyle=bg;ctx.beginPath();ctx.arc(c0,c0,r,0,7);ctx.fill();
+  ctx.strokeStyle='#f6e7b4';ctx.lineWidth=cell*.16;ctx.beginPath();ctx.arc(c0,c0,r-cell*.35,0,7);ctx.stroke();
+  ctx.fillStyle='#f6e7b4';ctx.font='600 '+(r*1.25)+'px "Cormorant Garamond",Georgia,serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Z',c0,c0+r*.06);
+ }
+}
+
+/* Self-test: decode what we drew; fall back to calmer shapes if needed */
+function verify(){
+ if(typeof jsQR==='undefined')return null;
+ var levels=[1,.5,0,-1];
+ for(var k=0;k<levels.length;k++){
+  SAFE=levels[k]<0;VAR=SAFE?0:levels[k];build();
+  var px=900,c=mk(px),x=c.getContext('2d',{willReadFrequently:true});
+  paint(x,px,{p:P,st:1,bg:'#ffffff'});
+  var id=x.getImageData(0,0,px,px),r=jsQR(id.data,px,px,{inversionAttempts:'dontInvert'});
+  if(r&&r.data===URL_)return true;
+ }
+ return false;
+}
+
+/* Frame ornament */
+(function(){
+ var h='<circle r="196" fill="none" stroke="currentColor" stroke-width="1.4"/><circle r="190" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.5 5" opacity=".8"/>';
+ h+='<g class="ccw" opacity=".42" fill="none" stroke="currentColor" stroke-width=".7"><rect x="-136" y="-136" width="272" height="272"/><rect x="-136" y="-136" width="272" height="272" transform="rotate(45)"/></g>';
+ h+='<g class="spin" stroke="currentColor" stroke-width=".8">';
+ for(var k=0;k<96;k++){var l=k%4===0?7:4;h+='<line x1="0" y1="-200" x2="0" y2="'+(-200-l)+'" transform="rotate('+(k*3.75)+')"/>'}
+ h+='</g>';
+ for(var q=0;q<8;q++)h+='<path transform="rotate('+(q*45)+') translate(0 -213)" d="M0 -9C6 -4 6 4 0 9C-6 4 -6 -4 0 -9Z" fill="currentColor"/>';
+ document.getElementById('frame').innerHTML=h;
+})();
+
+/* Canvas sizing and animation loop */
+var cv=document.getElementById('qr'),cx=cv.getContext('2d'),PX=0,start=performance.now(),rip=null;
+function size(){var d=Math.min(devicePixelRatio||1,2);PX=Math.round(cv.clientWidth*d);cv.width=cv.height=PX;cache={}}
+function draw(t){if(PX)paint(cx,PX,{p:P,t:t,rip:rip,st:RM})}
+new ResizeObserver(function(){size();if(RM)draw(0)}).observe(cv);
+
+var fx=document.getElementById('fx'),fc=fx.getContext('2d'),W=0,H=0,PT=[];
+function fxSize(){
+ var d=Math.min(devicePixelRatio||1,2);W=fx.width=innerWidth*d;H=fx.height=innerHeight*d;
+ PT=[];for(var i=0;i<55;i++)PT.push({x:Math.random()*W,y:Math.random()*H,r:(.6+Math.random()*1.8)*d,v:(.1+Math.random()*.35)*d,ph:Math.random()*6.28});
+ if(RM)particles(0);
+}
+function particles(now){
+ fc.clearRect(0,0,W,H);fc.fillStyle=P.gold;
+ PT.forEach(function(q){
+  if(!RM){q.y-=q.v;q.x+=Math.sin(now/2000+q.ph)*.25;if(q.y<-5){q.y=H+5;q.x=Math.random()*W}}
+  fc.globalAlpha=RM?.35:clamp(.3+.35*Math.sin(now/900+q.ph),0,1);
+  fc.beginPath();fc.arc(q.x,q.y,q.r,0,7);fc.fill();
+ });
+ fc.globalAlpha=1;
+}
+function frame(now){draw(now-start);particles(now);requestAnimationFrame(frame)}
+
+/* Presets */
+var status=document.getElementById('ok'),row=document.getElementById('presets');
+function setPreset(k){
+ P=PRESETS[k];
+ var s=document.documentElement.style;['bg1','bg2','bloom','gold'].forEach(function(x){s.setProperty('--'+x,P[x])});
+ Array.prototype.forEach.call(row.children,function(b,i){b.setAttribute('aria-pressed',i===k)});
+ var ok=verify();
+ if(ok===null){status.className='st bad';status.innerHTML='<i></i>Scan check unavailable offline';build()}
+ else if(ok){status.className='st good';status.innerHTML='<i></i>Scan verified'}
+ else{status.className='st bad';status.innerHTML='<i></i>Scan check failed: print larger or try Pure Ink'}
+ start=performance.now();rip=null;
+ if(RM){draw(0);particles(0)}
+}
+PRESETS.forEach(function(p,k){var b=document.createElement('button');b.textContent=p.name;b.setAttribute('aria-pressed',k===0);b.onclick=function(){setPreset(k)};row.appendChild(b)});
+
+/* Tilt and ripple */
+var stg=document.getElementById('stage');
+if(!RM){
+ stg.addEventListener('pointermove',function(e){var r=stg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stg.style.transform='perspective(900px) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg)'});
+ stg.addEventListener('pointerleave',function(){stg.style.transform=''});
+}
+function ripple(e){var r=cv.getBoundingClientRect();rip={i:(e.clientX-r.left)/r.width*T-Q,j:(e.clientY-r.top)/r.height*T-Q,t0:performance.now()-start}}
+cv.addEventListener('pointerenter',ripple);cv.addEventListener('pointerdown',ripple);
+
+/* Exports */
+var DL=null;
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){DL=d}).catch(function(){})}
+function dl(blob,name){
+ if(DL){DL.save({filename:name,data:blob}).catch(function(){});return}
+ var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(u)},4000);
+}
+document.getElementById('png').onclick=function(){
+ var c=mk(2400);paint(c.getContext('2d'),2400,{p:P,st:1});
+ c.toBlob(function(b){dl(b,'zaytan-qr.png')});
+};
+document.getElementById('svg').onclick=function(){
+ var S=T,B=BR,s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+S+' '+S+'" width="1000" height="1000"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="'+Q+'" y1="'+Q+'" x2="'+(Q+n)+'" y2="'+(Q+n)+'">';
+ P.stops.forEach(function(c,i){s+='<stop offset="'+(i/(P.stops.length-1))+'" stop-color="'+c+'"/>'});
+ s+='</linearGradient></defs><rect width="'+S+'" height="'+S+'" rx="'+(S*.055)+'" fill="'+P.card+'"/>';
+ s+='<rect x="1.4" y="1.4" width="'+(S-2.8)+'" height="'+(S-2.8)+'" rx="1.2" fill="none" stroke="'+P.gold+'" stroke-opacity=".5" stroke-width=".1"/><g fill="url(#g)">';
+ mods.forEach(function(m){s+='<path transform="translate('+(Q+m.i+.5)+' '+(Q+m.j+.5)+') scale('+m.s.toFixed(3)+')" d="'+UD[m.v]+'"/>'});
+ F.forEach(function(f){var t='translate('+(Q+f[0])+' '+(Q+f[1])+')';s+='<path transform="'+t+'" fill-rule="evenodd" d="'+RING+'"/><path transform="'+t+'" d="'+CORE+'"/>'});
+ s+='</g><circle cx="'+S/2+'" cy="'+S/2+'" r="'+(B+.55)+'" fill="'+P.card+'"/><circle cx="'+S/2+'" cy="'+S/2+'" r="'+B+'" fill="url(#g)"/>';
+ s+='<circle cx="'+S/2+'" cy="'+S/2+'" r="'+(B-.35)+'" fill="none" stroke="#f6e7b4" stroke-width=".16"/>';
+ s+='<text x="'+S/2+'" y="'+(S/2+B*.06)+'" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="'+(B*1.25)+'" fill="#f6e7b4">Z</text></svg>';
+ dl(new Blob([s],{type:'image/svg+xml'}),'zaytan-qr.svg');
+};
+
+/* Go */
+fxSize();addEventListener('resize',fxSize);
+setPreset(0);size();
+if(RM)draw(0);else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
