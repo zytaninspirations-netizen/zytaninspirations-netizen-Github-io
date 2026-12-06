@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160b07">
+<title>Burgergini Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FB5604;--o2:#ff8a3d;--bg:#160b07;--card:#231410;--cr:#FBF3ED;--mu:#c8a999;--ln:rgba(251,86,4,.24)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{background:var(--bg);color:var(--cr);font:16px/1.5 Nunito,'Noto Sans Ethiopic',system-ui,sans-serif;padding-bottom:96px;overflow-x:hidden}
+h1,h2,h3,.f{font-family:Fredoka,'Noto Sans Ethiopic',sans-serif}
+.hero{position:relative;text-align:center;padding:78px 20px 46px;overflow:hidden;background:radial-gradient(60% 70% at 50% 30%,rgba(251,86,4,.4),transparent 70%),radial-gradient(90% 60% at 50% 100%,#3a1a0e,transparent)}
+.bulbs{position:absolute;top:0;left:50%;width:min(100%,520px);height:auto;transform:translateX(-50%)}
+.bulbs circle{fill:#ffc266;filter:drop-shadow(0 0 5px #ffb347);animation:fl 3s ease-in-out infinite}
+.bulbs path{fill:none;stroke:#5a3a28;stroke-width:1.2}
+@keyframes fl{50%{opacity:.5}}
+.lang{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:5;display:flex;background:rgba(0,0,0,.35);border:1px solid var(--ln);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:var(--cr);font:600 13px Fredoka,'Noto Sans Ethiopic',sans-serif;padding:5px 12px;border-radius:99px;cursor:pointer}
+.lang .on{background:var(--o);color:#fff}
+.logo{width:min(56vw,220px);height:auto;display:block;margin:10px auto 16px;animation:fy 6s ease-in-out infinite;filter:drop-shadow(0 14px 34px rgba(251,86,4,.55))}
+.ring{transform-origin:100px 100px;animation:rot 40s linear infinite}
+@keyframes fy{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+@keyframes rot{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(26px,6.4vw,42px);font-weight:600;line-height:1.15}
+.hero p{color:var(--mu);margin:8px 0 22px}
+.go{display:inline-block;background:var(--o);color:#fff;text-decoration:none;font:600 17px Fredoka,'Noto Sans Ethiopic',sans-serif;padding:13px 30px;border-radius:99px;box-shadow:0 8px 28px rgba(251,86,4,.5);transition:transform .2s}
+.go:hover{transform:translateY(-2px) scale(1.03)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(22,11,7,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
+.bar input{width:100%;max-width:560px;display:block;margin:0 auto;background:#2a1812;border:1px solid var(--ln);border-radius:99px;color:var(--cr);font:16px Nunito,'Noto Sans Ethiopic',sans-serif;padding:10px 18px}
+.bar input:focus{outline:2px solid var(--o)}
+.chips{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 2px 2px;max-width:980px;margin:auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;color:var(--cr);text-decoration:none;background:#2a1812;border:1px solid var(--ln);border-radius:99px;padding:6px 14px;font:500 15px Fredoka,'Noto Sans Ethiopic',sans-serif;transition:.2s}
+.chip.on{background:var(--o);border-color:var(--o);color:#fff}
+main{max-width:980px;margin:0 auto;padding:4px 14px}
+.sec h2{font-size:28px;font-weight:600;margin:36px 0 14px;display:flex;align-items:center;gap:10px}
+.sec h2::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--o),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{display:flex;gap:12px;justify-content:space-between;background:linear-gradient(160deg,#2a1812,var(--card));border:1px solid var(--ln);border-radius:18px;padding:14px 14px 14px 16px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s,border-color .25s,box-shadow .25s}
+.card.in{opacity:1;transform:none}
+.card.in:hover{border-color:var(--o);box-shadow:0 8px 30px rgba(251,86,4,.22);transform:translateY(-3px)}
+.card[hidden],.sec[hidden]{display:none}
+.card h3{font-size:18px;font-weight:500;line-height:1.25}
+.card p{font-size:13.5px;color:var(--mu);margin-top:3px}
+.sig{border-color:var(--o);background:linear-gradient(160deg,#3d1b0c,var(--card))}
+.tag{font:500 11px Fredoka,'Noto Sans Ethiopic',sans-serif;background:var(--o);color:#fff;border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.r{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px;flex:none}
+.pr{font:600 21px Fredoka,sans-serif;color:var(--o2)}
+.pr small{font:400 11px Nunito,'Noto Sans Ethiopic',sans-serif;color:var(--mu);margin-left:3px}
+.add{width:38px;height:38px;border-radius:50%;border:0;background:var(--o);color:#fff;font:600 24px/1 Fredoka,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(251,86,4,.5);transition:transform .15s}
+.add:active{transform:scale(.88)}
+.q{display:flex;align-items:center;gap:6px;background:#0005;border:1px solid var(--ln);border-radius:99px;padding:2px}
+.q button{width:32px;height:32px;border-radius:50%;border:0;background:var(--o);color:#fff;font:600 20px/1 Fredoka,sans-serif;cursor:pointer}
+.q b{min-width:20px;text-align:center;font-family:Fredoka,sans-serif}
+.none{text-align:center;color:var(--mu);padding:50px 0}
+.cb{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--o);color:#fff;border:0;border-radius:20px;padding:15px 20px;display:none;justify-content:space-between;align-items:center;font:600 18px Fredoka,'Noto Sans Ethiopic',sans-serif;z-index:30;box-shadow:0 10px 36px rgba(251,86,4,.55);cursor:pointer;animation:up .35s}
+@keyframes up{from{transform:translateY(80px)}}
+.sh{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center}
+.sh.on{display:flex}
+.pn{background:#1d0f0a;width:min(100%,560px);max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--ln);animation:up .3s}
+.pn h2{font-size:24px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:0;color:var(--mu);font-size:28px;cursor:pointer}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.li span{flex:1}
+.pn input{width:100%;background:#2a1812;border:1px solid var(--ln);border-radius:14px;color:var(--cr);font:16px Nunito,'Noto Sans Ethiopic',sans-serif;padding:11px 14px;margin:14px 0}
+.tt{display:flex;justify-content:space-between;font:600 22px Fredoka,'Noto Sans Ethiopic',sans-serif;margin-bottom:14px}
+.tt i{color:var(--o2);font-style:normal}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{flex:1 1 120px;border:1px solid var(--o);background:none;color:var(--cr);font:600 16px Fredoka,'Noto Sans Ethiopic',sans-serif;padding:12px;border-radius:14px;cursor:pointer}
+.acts .p{background:var(--o);color:#fff}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:40px 16px}
+footer a{color:var(--o2);text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="bulbs" id="bulbs" viewBox="0 0 400 74" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="am">አማ</button></div>
+  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Burgergini">
+    <circle cx="100" cy="100" r="98" fill="#FB5604"/>
+    <circle class="ring" cx="100" cy="100" r="91" fill="none" stroke="#FBF3ED" stroke-width="1.6" stroke-dasharray="3 5"/>
+    <g fill="#FBF3ED">
+      <path d="M46 76c0-22 22-34 54-34s54 12 54 34c0 4-3 6-7 6H53c-4 0-7-2-7-6z"/>
+      <ellipse cx="70" cy="34" rx="4" ry="2.4" transform="rotate(-35 70 34)"/><ellipse cx="90" cy="28" rx="4" ry="2.4" transform="rotate(-30 90 28)"/><ellipse cx="112" cy="27" rx="4" ry="2.4" transform="rotate(15 112 27)"/><ellipse cx="132" cy="33" rx="4" ry="2.4" transform="rotate(35 132 33)"/><ellipse cx="102" cy="38" rx="4" ry="2.4" transform="rotate(25 102 38)"/>
+      <path d="M52 124h96c0 5-3 8-8 8-16-3-28 3-40 14-12-11-24-17-40-14-5 0-8-3-8-8z"/>
+      <rect x="52" y="136" width="40" height="14" rx="6"/><rect x="108" y="136" width="40" height="14" rx="6"/>
+      <path d="M100 154c-4 6-6 8-6 11a6 6 0 0 0 12 0c0-3-2-5-6-11z"/>
+    </g>
+    <text x="100" y="109" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="27" fill="#FBF3ED" textLength="146" lengthAdjust="spacingAndGlyphs">BURGERGINI</text>
+  </svg>
+  <h1 data-t="tag"></h1>
+  <p data-t="sub"></p>
+  <a class="go" href="#menu" data-t="view"></a>
+</header>
+<div class="bar"><input id="s" type="search" autocomplete="off"><nav class="chips" id="chips"></nav></div>
+<main id="menu"></main>
+<div class="none" id="none" hidden data-t="no"></div>
+<footer>BURGERGINI &middot; <span data-t="by"></span> <a href="https://zaytan.site" target="_blank" rel="noopener">Zaytan Inspirations</a></footer>
+<button class="cb" id="cb"><span id="cn"></span><span id="ct"></span></button>
+<div class="sh" id="sh"><div class="pn"><h2><span data-t="cart"></span><button class="x" data-go="x" aria-label="Close">&times;</button></h2><div id="items"></div><div class="tt"><span data-t="tot"></span><i id="tt"></i></div><div class="acts" id="acts"></div></div></div>
+
+<script>
+(function(){
+'use strict';
+var T={
+en:{tag:'Fresh. Hot. Burgergini.',sub:'Burgers · Pizza · Pasta · Juice · Coffee',view:'View menu',s:'Search the menu…',cart:'Your bill',tot:'Total',sig:'Signature',etb:'birr',ask:'Ask',by:'Menu by',no:'No matches found',cl:'Clear all',emp:'Nothing yet. Tap + to add.',n:'item(s)',v:'View total'},
+am:{tag:'ትኩስ። ጣፋጭ። በርገርጊኒ።',sub:'በርገር · ፒዛ · ፓስታ · ጁስ · ቡና',view:'ምናሌውን ይመልከቱ',s:'ምናሌውን ይፈልጉ…',cart:'ሂሳብዎ',tot:'ጠቅላላ',sig:'ልዩ',etb:'ብር',ask:'ይጠይቁ',by:'ምናሌ በ',no:'ምንም አልተገኘም',cl:'ሁሉንም አጽዳ',emp:'እስካሁን ምንም የለም። + ይጫኑ።',n:'ምርት',v:'ጠቅላላ ይመልከቱ'}};
+
+/* Category: emoji, English, Amharic, then lines "Name|price (0 = ask)|description|* for signature" */
+var C=[
+['🍔','Burger','በርገር',`Cheese Burger|600|Beef, cheese, mayonnaise, tomato, sliced onion, bell pepper, with french fries
+Special Burger|900|Double beef, cheese, egg, mayonnaise, vegetables, with french fries
+Plain Beef Burger|550|Beef, mayonnaise, vegetables, with french fries
+Deluxe Burger|850|Beef, cheese, mayonnaise, vegetables, with french fries
+Grilled Chicken Burger|700|Grilled sliced marinated chicken, vegetables, with french fries
+Burgergini Burger|950|Beef, chicken, cheese, egg, sliced beef, mayonnaise, vegetables, with french fries|*
+French Fries|350|Julienne-cut potato
+Fasting Burger|0|`],
+['🍕','Pizza','ፒዛ',`Margherita Pizza|750|Dough, tomato sauce, mozzarella, oregano
+Tuna with Cheese|800|Dough, tomato sauce, mozzarella, tuna, onion, chili, oregano oil on top
+Quattro Stagioni|900|Dough, tomato sauce, mozzarella, sliced beef, chicken, tuna, beef, black olive, oregano
+Spicy Chili Beef|750|Tomato sauce, mozzarella, minced beef, black olive, chili, oregano
+Fasting Vegetable|700|Dough, tomato sauce, cooked seasonal vegetables, oregano
+Burgergini Special Pizza|1000|Tomato sauce, mozzarella, beef and chicken, sausage, tuna, egg, black olive, oregano|*
+Chicken Pizza|800|Chicken, dough, tomato sauce, cooked seasonal vegetables, oregano
+Alpesto Pizza|750|Dough, mozzarella, pesto sauce, cooked seasonal vegetables, oregano`],
+['🍝','Pasta','ፓስታ',`Chicken Alfredo|700|Chicken, egg, heavy cream
+Al Pesto|650|Homemade Italian-style pesto sauce
+Al Arrabbiata|600|Hot, spicy fresh concassé sauce
+Pasta Napolitana|550|Homemade tomato sauce
+Stir-Fried Vegetable|500|Julienne-cut seasonal vegetables and soy sauce
+Tuna Sauce|550|Tuna, onion, chili
+Bolognese|600|Homemade meat sauce`],
+['🥪','Sandwich','ሳንድዊች',`Toasted Ham and Cheese|500|Ham and cheese, served with fries
+Tuna Sandwich|600|Tuna, onion, tomato, chili, bread, with fries
+Club Sandwich|700|Chicken, tomato, lettuce, onion, cheese, egg, mayonnaise, with french fries
+Vegetable Sandwich|500|Grilled seasonal vegetables, toasted bread, with french fries`],
+['🌯','Shawerma','ሻዋርማ',`Chicken Shawerma|600|Chicken, pita, vegetables, with french fries
+Beef Shawerma|600|Beef, pita, vegetables, with french fries
+Vegetable Shawerma|500|Seasonal vegetables, with french fries`],
+['🍳','Breakfast','ቁርስ',`Avocado Toast|500|Toasted baguette, beef ham, boiled egg, fresh avocado slices and spinach, with french fries
+Egg Sandwich|400|Egg, vegetables, mayonnaise, with french fries
+Omelet|450|Egg, vegetables
+Special Cheese Omelet|500|Egg, mozzarella, sliced beef, tuna, beef
+Fetira with Egg|400
+Burgergini Fetira|480|Egg and cheese, served with honey|*
+Fetira Normal|400
+Fetira Special|500`],
+['🥗','Salad','ሰላጣ',`Chef Salad|550|Ask your server for the special salad of the day
+Nicoise Salad (Tuna)|450|Tuna, boiled egg, tomato, onion, chili, lettuce, cucumber, croutons, mustard vinaigrette
+Mixed Salad with Avocado|350|Tomato, onion, chili, lettuce, avocado, cucumber, homemade dressing
+Chicken Caesar Salad|450|Grilled chicken, crispy lettuce, croutons, Caesar dressing`],
+['🧸','Kids Menu','ለልጆች',`Mini Margherita Pizza|600|Dough, tomato sauce, mozzarella, oregano
+Chicken Nuggets|500|Fried breaded chicken breast, with french fries
+Mini Chicken Pizza|600
+Mini Beef Burger|600|Mini burger bun, beef patty
+Mini Tuna Pizza|600`],
+['🥭','Juice','ጁስ',`Avocado|300
+Mango|350
+Pineapple|350
+Mixed|300
+Orange|400
+Papaya|250
+Strawberry|300
+Special|350
+Lemon|250
+Watermelon|250`],
+['🧋','Frappuccino','ፍራፑቺኖ',`Coffee Frap|190
+Caramel Frap|230
+Mocha Frap|230
+Cappuccino Frap|250`],
+['🧊','Iced','አይስድ',`Iced Coffee|200
+Iced Tea|150
+Iced Mocha|200
+Iced Caramel Latte|200
+Iced Americano|200
+Iced Latte|200`],
+['🍃','Mojito','ሞሂቶ',`Strawberry Mojito|290
+Mango Mojito|290
+Special Mojito|350
+Resto Mojito|250`],
+['💧','Soft Drinks','ለስላሳ መጠጦች',`Soft Drink|120
+Water 500 ml|50
+Ambo Water|100`],
+['☕','Hot Drinks','ትኩስ መጠጦች',`Tea|70
+Flavored Tea|80
+Ginger Tea|90
+Special Tea|160
+Coffee|120
+Macchiato|140
+Milk|150
+Cappuccino|150
+Hot Chocolate|150
+Fasting Macchiato|160
+Caramel Mocha Latte|160
+Mocha Latte|120
+Espresso|150
+Caramel Macchiato|150
+Chocolate Macchiato|150
+Cinnamon Macchiato|180
+Special Macchiato|0
+Cafe Latte|0`],
+['➕','Extras','ተጨማሪ',`Tuna|90
+Chicken|90
+Sliced Cheese|90
+Mozzarella Cheese|90
+Mayonnaise|60
+Olive|60
+Burger Box|70
+Pizza Box|70
+Foil|40
+Cup|20`]
+];
+var IT={},D=C.map(function(c,ci){return{e:c[0],en:c[1],am:c[2],items:c[3].split('\n').map(function(l,ii){var f=l.split('|'),t={id:ci+'.'+ii,n:f[0],p:+f[1]||0,d:f[2]||'',s:!!f[3]};IT[t.id]=t;return t})}});
+
+var $=function(s){return document.querySelector(s)},L='en',cart={},spy,rev;
+function tot(){var s=0;for(var k in cart)s+=IT[k].p*cart[k];return s}
+function cnt(){var s=0;for(var k in cart)s+=cart[k];return s}
+function ctl(id){return cart[id]?'<div class="q"><button data-m="'+id+'" aria-label="-">&minus;</button><b>'+cart[id]+'</b><button data-a="'+id+'" aria-label="+">+</button></div>':'<button class="add" data-a="'+id+'" aria-label="Add">+</button>'}
+function card(t){var x=T[L];
+ return '<article class="card'+(t.s?' sig':'')+'" data-k="'+(t.n+' '+t.d).toLowerCase()+'"><div><h3>'+t.n+(t.s?'<span class="tag">★ '+x.sig+'</span>':'')+'</h3>'+(t.d?'<p>'+t.d+'</p>':'')+'</div><div class="r"><div class="pr">'+(t.p?t.p+'<small>'+x.etb+'</small>':'<small>'+x.ask+'</small>')+'</div>'+(t.p?'<div data-c="'+t.id+'">'+ctl(t.id)+'</div>':'')+'</div></article>'}
+
+function render(){
+ $('#chips').innerHTML=D.map(function(c,i){return '<a class="chip" href="#c'+i+'" data-i="'+i+'">'+c.e+' '+c[L]+'</a>'}).join('');
+ $('#menu').innerHTML=D.map(function(c,i){return '<section class="sec" id="c'+i+'"><h2><span>'+c.e+'</span>'+c[L]+'</h2><div class="grid">'+c.items.map(card).join('')+'</div></section>'}).join('');
+ filter();watch();
+}
+function filter(){
+ var q=$('#s').value.trim().toLowerCase(),any=false;
+ document.querySelectorAll('.sec').forEach(function(s){
+  var v=0;s.querySelectorAll('.card').forEach(function(c){var h=q&&c.dataset.k.indexOf(q)<0;c.hidden=!!h;if(!h)v++});
+  s.hidden=!v;if(v)any=true});
+ $('#none').hidden=any;
+}
+function watch(){
+ if(spy)spy.disconnect();if(rev)rev.disconnect();
+ rev=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target)}})},{threshold:.08});
+ document.querySelectorAll('.card').forEach(function(c,i){c.style.transitionDelay=(i%4)*60+'ms';rev.observe(c)});
+ spy=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.i===e.target.id.slice(1))});
+  var a=$('.chip.on');if(a)$('#chips').scrollTo({left:a.offsetLeft-70,behavior:'smooth'});
+ })},{rootMargin:'-25% 0px -65% 0px'});
+ document.querySelectorAll('.sec').forEach(function(s){spy.observe(s)});
+}
+function upd(id){
+ var el=document.querySelector('[data-c="'+id+'"]');if(el)el.innerHTML=ctl(id);
+ var n=cnt();$('#cb').style.display=n?'flex':'none';
+ $('#cn').textContent=n+' '+T[L].n;$('#ct').textContent=T[L].v+' · '+tot()+' '+T[L].etb;
+ if($('#sh').classList.contains('on'))sheet();
+}
+function sheet(){
+ var x=T[L],ids=Object.keys(cart);
+ $('#items').innerHTML=ids.length?ids.map(function(id){var t=IT[id];return '<div class="li"><span>'+t.n+'<br><small style="color:var(--mu)">'+t.p*cart[id]+' '+x.etb+'</small></span>'+ctl(id)+'</div>'}).join(''):'<p class="none">'+x.emp+'</p>';
+ $('#tt').textContent=tot()+' '+x.etb;
+ $('#acts').innerHTML=ids.length?'<button data-go="clr">'+x.cl+'</button>':'';
+}
+function setL(l){
+ L=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T[l][e.dataset.t]});
+ $('#s').placeholder=T[l].s;
+ document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+ render();upd('0.0');
+}
+
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-a],[data-m],[data-l],[data-go]');
+ if(!b){if(e.target.id==='sh')$('#sh').classList.remove('on');return}
+ if(b.dataset.a){cart[b.dataset.a]=(cart[b.dataset.a]||0)+1;upd(b.dataset.a)}
+ else if(b.dataset.m){var id=b.dataset.m;if(--cart[id]<=0)delete cart[id];upd(id)}
+ else if(b.dataset.l)setL(b.dataset.l);
+ else if(b.dataset.go==='x')$('#sh').classList.remove('on');
+ else if(b.dataset.go==='clr'){cart={};render();$('#sh').classList.remove('on');upd('0.0')}
+});
+$('#cb').onclick=function(){sheet();$('#sh').classList.add('on')};
+$('#s').addEventListener('input',filter);
+
+/* Edison bulb garland */
+(function(){
+ var h='<path d="M0 4Q200 56 400 4"/>';
+ for(var i=0;i<11;i++){var t=(i+.5)/11,y=(1-t)*(1-t)*4+2*t*(1-t)*56+t*t*4;h+='<circle cx="'+(400*t)+'" cy="'+(y+6)+'" r="4.2" style="animation-delay:'+(i*.27)+'s"/>'}
+ $('#bulbs').innerHTML=h;
+})();
+
+setL('en');
+})();
+</script>
+</body>
+</html>
