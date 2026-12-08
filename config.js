@@ -24,12 +24,13 @@ export const CONFIG = {
 
   // ---- Firebase keys (Firebase console > Project settings > Your apps > Web app)
   firebase: {
-    apiKey: "PASTE_API_KEY",
-    authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-    projectId: "PASTE_PROJECT_ID",
-    storageBucket: "PASTE_PROJECT_ID.appspot.com",
-    messagingSenderId: "PASTE_SENDER_ID",
-    appId: "PASTE_APP_ID"
+    apiKey: "AIzaSyAfkJLRRP_Q5WbcG6SORmpd3xLG1NnHuGg",
+  authDomain: "table-testing-d2f34.firebaseapp.com",
+  projectId: "table-testing-d2f34",
+  storageBucket: "table-testing-d2f34.firebasestorage.app",
+  messagingSenderId: "807466197157",
+  appId: "1:807466197157:web:198223fe3f488801592d4c",
+  measurementId: "G-QKEN1KTR9D"
   },
 
   // ---- Cloudflare Worker address (sends the Telegram messages)
