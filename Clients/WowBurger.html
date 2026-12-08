@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wow Burger Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800&family=Noto+Sans+Ethiopic:wght@600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* Layout: brown hero band with scalloped edge, red ticker, sticky category nav, two-column item cards, bottom order bar, Zaytan ad band */
+:root{
+  --bg:#fff8ee; --surface:#ffffff; --ink:#2b1613; --mute:#765f58; --line:#ecdccb;
+  --red:#d3262b; --red-text:#c4202a; --orange:#f39a2b; --band:#3a1e1b; --band-ink:#fff3e2; --green:#2f7d46; --green-bg:#e3f3e6;
+  --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"Figtree","Segoe UI",system-ui,sans-serif; --script:"Pacifico","Brush Script MT",cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#170d0b; --surface:#241311; --ink:#fbeedd; --mute:#c6ac9f; --line:#3d2420; --red-text:#ff7d73; --band:#2b1411; --green:#7ad493; --green-bg:#17301e; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#170d0b; --surface:#241311; --ink:#fbeedd; --mute:#c6ac9f; --line:#3d2420; --red-text:#ff7d73; --band:#2b1411; --green:#7ad493; --green-bg:#17301e; color-scheme:dark}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);padding-bottom:96px;-webkit-text-size-adjust:100%}
+.wrap{width:100%;max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--band);color:var(--band-ink);position:relative;padding-block:28px 40px;margin-bottom:12px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:radial-gradient(circle at 12px 0,var(--bg) 11px,transparent 12.5px) repeat-x;background-size:24px 12px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;align-items:center}
+.script{font:34px/1 var(--script);color:var(--orange);transform:rotate(-4deg);display:inline-block}
+h1{font:clamp(64px,17vw,132px)/.88 var(--display);text-transform:uppercase;letter-spacing:.01em;margin-top:6px}
+h1 span{color:var(--red);-webkit-text-stroke:0;display:block}
+.sub{margin-top:14px;max-width:34ch;color:#f3dcc4}
+.vat{margin-top:12px;font-size:13px;color:#f3dcc4;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.vat b{background:var(--orange);color:#2b1613;padding:3px 9px;border-radius:99px;font-weight:800}
+.burger{width:100%;max-width:340px;justify-self:center;animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}
+
+/* ticker */
+.tickwrap{overflow:hidden;margin-top:-12px;position:relative;z-index:1;padding-block:6px}
+.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font:20px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding-block:11px;transform:rotate(-1deg) scale(1.03)}
+.ticker div{display:inline-block;animation:tick 28s linear infinite}
+.ticker span{margin-inline:18px}.ticker i{font-style:normal;color:var(--orange)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* how it works */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.how div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:center;min-width:0}
+.how b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:18px/1 var(--display)}
+
+/* sticky nav */
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-top:22px;padding-block:10px 8px}
+.tools{display:flex;gap:8px}
+.search{flex:1;min-width:0;position:relative}
+.search input{width:100%;height:44px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:0 14px;font:inherit}
+.search input:focus{border-color:var(--red);outline:none}
+.fast{flex:none;height:44px;border:2px solid var(--green);background:transparent;color:var(--green);border-radius:12px;padding:0 14px;font-weight:800}
+.fast[aria-pressed="true"]{background:var(--green);color:#fff}
+:root:not([data-theme="light"]) .fast[aria-pressed="true"]{color:#08210f}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font:15px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;padding:11px 15px;border-radius:99px;background:var(--surface);border:1px solid var(--line);scroll-snap-align:center}
+.chips a.on{background:var(--red);border-color:var(--red);color:#fff}
+
+/* sections */
+section{padding-top:34px}
+h2{font:clamp(30px,6vw,44px)/1 var(--display);text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
+h2 u{text-decoration:underline wavy var(--red);text-decoration-thickness:2px;text-underline-offset:8px}
+.note{margin-top:12px;color:var(--mute);font-weight:600;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card.has{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.card h3{font:22px/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.tag{font:800 11px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:var(--orange);color:#2b1613}
+.tag.fasting,.tag.veggie{background:var(--green-bg);color:var(--green)}
+.desc{color:var(--mute);font-size:14px}
+.opts{margin-top:auto;padding-top:8px;display:flex;flex-direction:column}
+.opt{display:flex;align-items:center;gap:10px;padding-block:9px;border-top:1px dashed var(--line)}
+.opt:first-child{border-top:0;padding-top:4px}
+.opt .l{flex:1;min-width:0;font-weight:800}
+.price{font-weight:800;color:var(--red-text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.price small{color:var(--mute);font-weight:600;font-size:11px;margin-left:3px}
+.step{display:flex;align-items:center;gap:4px;flex:none}
+.step button{width:44px;height:44px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 24px/1 var(--body);display:grid;place-items:center}
+.step button:active{transform:scale(.93)}
+.step button:disabled{background:var(--line);color:var(--mute);cursor:default;transform:none}
+.step output{min-width:32px;text-align:center;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+
+/* order bar */
+#bar{transform:translateY(0);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--red);color:#fff;border:0;width:100%;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;box-shadow:0 -6px 24px #0004}
+#bar .a{font:20px/1 var(--display);letter-spacing:.05em;text-transform:uppercase}
+#bar .b{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+#bar small{display:block;font-weight:600;opacity:.85;font-size:12px}
+dialog{margin:auto;width:min(94vw,480px);max-height:88vh;border:0;border-radius:22px;background:var(--bg);color:var(--ink);padding:0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#000b}
+.sh{padding:18px 18px 8px;display:flex;justify-content:space-between;align-items:center}
+.sh h2{font-size:34px}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:22px}
+.lines{overflow:auto;padding:0 18px;flex:1}
+.line{display:flex;gap:10px;align-items:center;padding-block:10px;border-bottom:1px dashed var(--line)}
+.line .t{flex:1;min-width:0}.line .t b{display:block}.line .t span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.sum{padding:12px 18px;border-top:2px solid var(--ink)}
+.sum div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;padding-block:2px}
+.sum .tot{font:26px/1.2 var(--display);letter-spacing:.03em;color:var(--red-text);padding-top:6px}
+.call{margin:0 18px 12px;background:var(--band);color:var(--band-ink);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14px}
+.call b{color:var(--orange)}
+.acts{display:flex;gap:8px;padding:0 18px 18px}
+.acts button{flex:1;height:48px;border-radius:12px;border:0;font-weight:800}
+.btn-clear{background:var(--line);color:var(--ink)}.btn-close{background:var(--red);color:#fff}
+
+#bar.off{transform:translateY(120%);pointer-events:none;visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+body.empty-order{padding-bottom:24px}
+#barB.pop{animation:pop .3s ease}
+/* branches */
+.branches{margin-top:44px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pills span{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px}
+
+/* Zaytan ad */
+.ad{margin-top:56px;background:var(--band);color:var(--band-ink);position:relative;padding-block:56px 40px}
+.ad::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:radial-gradient(circle at 12px 0,var(--bg) 11px,transparent 12.5px) repeat-x;background-size:24px 12px}
+.ad .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.ad .brand{font:15px/1 var(--display);letter-spacing:.2em;color:var(--orange)}
+.ad h2{font-size:clamp(34px,7vw,56px);margin-top:10px}
+.ad h2 em{font-style:normal;color:var(--orange)}
+.ad p{margin-top:12px;color:#f3dcc4;max-width:46ch}
+.deal{background:#fff3e2;color:#2b1613;border-radius:20px;padding:22px;text-align:center;transform:rotate(1.5deg)}
+.deal .big{font:clamp(48px,12vw,72px)/1 var(--display);color:var(--red)}
+.deal .big small{font-size:.4em;letter-spacing:.05em}
+.deal .p{font-weight:800;margin-top:6px}
+.deal .q{font-size:13px;color:#6b524b;margin-top:4px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;font-weight:800;text-decoration:none;font-size:17px}
+.call-btn{background:var(--orange);color:#2b1613}
+.web-btn{border:2px solid var(--band-ink);color:var(--band-ink)}
+.num{margin-top:10px;font-size:14px;color:#f3dcc4;font-variant-numeric:tabular-nums}
+.credit{text-align:center;padding:22px 16px;font-size:13px;color:var(--mute)}
+.credit a{color:var(--red-text);font-weight:800}
+
+@media (max-width:640px){
+  .hero .wrap{grid-template-columns:1fr}.burger{max-width:240px;order:-1}
+  .how{grid-template-columns:1fr}
+  .ad .wrap{grid-template-columns:1fr}.deal{transform:none}
+}
+@keyframes pop{40%{transform:scale(1.18)}}
+.step output.bump{animation:pop .25s ease}
+.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0002}}
+.chips a{transition:background .2s,color .2s,transform .15s}.chips a:active{transform:scale(.94)}
+@keyframes rise{from{opacity:.25;transform:translateY(22px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.card{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes hi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .wrap>div{animation:hi .7s ease both}
+@media (prefers-reduced-motion:reduce){.burger,.ticker div,.card,.hero .wrap>div,.step output.bump,#barB.pop{animation:none!important}.card,#bar{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="empty-order">
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="script">Share the love</span>
+      <h1>Wow<span>Burger</span></h1>
+      <p class="sub">Burgers, crispy chicken, pizza, wraps and fresh juices. Tap + to add up your bill, then call your waiter to order.</p>
+      <p class="vat"><b>15% VAT</b> All prices exclude VAT. <span lang="am" style="font-family:'Noto Sans Ethiopic',sans-serif">ሁሉም ዋጋ 15% ቫትን አያካትትም</span></p>
+    </div>
+    <svg class="burger" viewBox="0 0 260 230" role="img" aria-label="Illustration of a burger">
+      <ellipse cx="130" cy="215" rx="95" ry="9" fill="#000" opacity=".25"/>
+      <path d="M28 98C28 22 232 22 232 98Z" fill="#f39a2b"/>
+      <path d="M44 84C54 44 100 34 130 34" stroke="#fff" stroke-opacity=".35" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <g fill="#fff3e2"><ellipse cx="100" cy="58" rx="7" ry="3.6" transform="rotate(-20 100 58)"/><ellipse cx="140" cy="48" rx="7" ry="3.6" transform="rotate(15 140 48)"/><ellipse cx="176" cy="66" rx="7" ry="3.6" transform="rotate(-10 176 66)"/><ellipse cx="124" cy="78" rx="7" ry="3.6" transform="rotate(25 124 78)"/><ellipse cx="80" cy="82" rx="7" ry="3.6" transform="rotate(-30 80 82)"/><ellipse cx="196" cy="86" rx="7" ry="3.6" transform="rotate(20 196 86)"/></g>
+      <path d="M20 106 q14 -12 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 v16 H20Z" fill="#4fa457"/>
+      <path d="M30 122H230L214 150 196 130 168 154 142 130 116 152 92 130 62 150Z" fill="#ffc83d"/>
+      <rect x="22" y="136" width="216" height="32" rx="16" fill="#6a2f1f"/>
+      <path d="M30 152h200" stroke="#8a4630" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+      <path d="M26 176H234V186C234 204 220 212 200 212H60C40 212 26 204 26 186Z" fill="#e58a1e"/>
+      <path d="M26 176H234" stroke="#c96f12" stroke-width="3"/>
+      <circle cx="226" cy="40" r="24" fill="#d3262b"/><text x="226" y="48" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="22" fill="#fff">WOW</text>
+    </svg>
+  </div>
+</header>
+
+<div class="tickwrap" aria-hidden="true"><div class="ticker"><div id="tick"></div></div></div>
+
+<main class="wrap">
+  <div class="how" aria-label="How to use this menu">
+    <div><b>1</b>Tap + on what you like</div>
+    <div><b>2</b>See your total with VAT</div>
+    <div><b>3</b>Call your waiter to order</div>
+  </div>
+
+  <nav aria-label="Menu sections">
+    <div class="tools">
+      <div class="search"><input id="s" type="search" placeholder="Search the menu" aria-label="Search the menu" autocomplete="off"></div>
+      <button class="fast" id="fast" type="button" aria-pressed="false">Fasting</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </nav>
+
+  <div id="menu"></div>
+  <p class="empty" id="none" hidden>Nothing matches. Try another word.</p>
+
+  <div class="branches">
+    <h2><u>Our branches</u></h2>
+    <div class="pills"><span>Piassa</span><span>4 Kilo</span><span>5 Kilo</span><span>Kassanchis / Palace Parking</span><span>22</span><span>Bole</span><span>Megenagna</span><span>Olompia</span><span>Bole Bulbula</span><span>Summit</span></div>
+  </div>
+</main>
+
+<aside class="ad" aria-label="Zaytan advertisement">
+  <div class="wrap">
+    <div>
+      <div class="brand">ZAYTAN</div>
+      <h2>Want a menu like this for <em>your cafe?</em></h2>
+      <p>Guests scan a QR code, browse your full menu and add up their bill on their own phone. Built by Zaytan.</p>
+      <div class="cta">
+        <a class="call-btn" href="tel:+251923231497">Call us now</a>
+        <a class="web-btn" href="https://zaytan.site" target="_blank" rel="noopener">Visit zaytan.site</a>
+      </div>
+      <p class="num">+251 923 231 497</p>
+    </div>
+    <div class="deal">
+      <div class="big">6,000 <small>ETB</small></div>
+      <div class="p">One-time payment</div>
+      <div class="q">2-year package</div>
+    </div>
+  </div>
+</aside>
+<p class="credit">Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Zeki</a> at Zaytan</p>
+
+<button id="bar" class="off" type="button" aria-haspopup="dialog" tabindex="-1">
+  <span class="a" id="barA">My order</span>
+  <span class="b" id="barB">Tap + to start</span>
+</button>
+
+<dialog id="d" aria-label="My order">
+  <div class="sh"><h2>My order</h2><button class="x" type="button" id="x" aria-label="Close">&times;</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="sum" id="sum"></div>
+  <div class="call"><b>This is not an order.</b> Call your waiter and show them this list.</div>
+  <div class="acts"><button class="btn-clear" type="button" id="clr">Clear order</button><button class="btn-close" type="button" id="close">Keep browsing</button></div>
+</dialog>
+
+<script>
+// [name, description, [[label, price], ...], tag]
+const MENU = [
+ {id:"burgers", name:"Burgers", note:"Served with crispy french fries", items:[
+  ["Wow Special Burger","Double beef patty, double slice cheese, double slice beef mortadella, fried egg, mayonnaise, tomato, lettuce",[["",868.70]]],
+  ["Wow Double Burger","Double beef patty, double cheese, mayonnaise, tomato, lettuce",[["",781.74]]],
+  ["Cheese Burger","Beef patty, slice cheese, mayonnaise, tomato, lettuce. Choice of topping: slice beef mortadella or fried egg.",[["",607.83]]],
+  ["Beef Burger","Beef patty, mayonnaise, tomato, lettuce",[["",520.87]]],
+  ["Mini Special Burger","Beef patty, slice cheese, slice beef mortadella, fried egg, mayonnaise, tomato, lettuce",[["",694.78]]],
+  ["Mini Burger","Beef patty, mayonnaise, tomato, lettuce",[["",477.39]]],
+  ["Chicken Special Burger","Grilled marinated chicken breast, slice cheese, slice beef, fried egg, mayonnaise, tomato, lettuce",[["",868.70]]],
+  ["Chicken Burger","Grilled marinated chicken breast, mayonnaise, tomato, lettuce",[["",738.26]]],
+  ["Chicken Burger with Topping","Chicken burger with a choice of slice cheese, slice beef mortadella or fried egg",[["",781.74]]]
+ ]},
+ {id:"new", name:"New Flavoured Burgers", note:"Served with special fries", items:[
+  ["Delux","Double beef patty, cheese, iceberg lettuce, tomato, caramelized onion, special sauce, special bun, special fries",[["",833.91]],"New"],
+  ["Cheesy Delight","Beef patty, cheese, iceberg lettuce, tomato, caramelized onion, special sauce, special bun, special fries",[["",651.30]],"New"],
+  ["Beef Supreme","Beef patty, iceberg lettuce, tomato, caramelized onion, special sauce, special bun, special fries",[["",564.35]],"New"]
+ ]},
+ {id:"crispy", name:"Wow Crispy Chicken", note:"", items:[
+  ["Chicken Tenders","Fried chicken breast, french fries, special sauce",[["4 pcs",738.26],["6 pcs",833.91]]],
+  ["Hot Full Wings","Fried chicken wings, french fries, special sauce",[["3 pcs",738.26]]],
+  ["Normal Wings","Fried chicken wings, french fries, special sauce",[["4 pcs",738.26],["6 pcs",833.91]]],
+  ["Toasted Twister","Fried hot chicken breast served with pita bread, tomato, lettuce, carrot, cabbage, special sauce and french fries",[["",651.30]]],
+  ["Chicken Broast","Fried chicken legs, special sauce and french fries",[["2 pcs",651.30],["3 pcs",825.22]]]
+ ]},
+ {id:"chickensand", name:"Wow Chicken Sandwiches", note:"", items:[
+  ["Chicken Zinger","Fried hot chicken breast served with special bun, special sauce, tomato, iceberg lettuce, caramelized onion and french fries",[["",738.26]]],
+  ["Chicken Sandwich","Grilled chicken patty served with special bun, special sauce, tomato, iceberg lettuce, caramelized onion and french fries",[["",651.30]]]
+ ]},
+ {id:"shawarma", name:"Chicken Shawarma", note:"Served with french fries", items:[
+  ["Normal Shawarma","Sliced chicken, mayonnaise, cabbage and spice wrapped in pita bread, served with french fries",[["",599.13]]],
+  ["Special Shawarma","Sliced chicken, cheese, mushroom, pepper, mayonnaise and spice wrapped in pita bread, served with french fries",[["",833.91]]]
+ ]},
+ {id:"wraps", name:"Wraps", note:"On the side: crispy french fries", items:[
+  ["Chicken Wrap Big","Grilled chicken, mozzarella cheese, beef mortadella, onion, tomato, chili pepper",[["",999.13]]],
+  ["Chicken Wrap Medium","Grilled chicken, mozzarella cheese, beef mortadella, onion, tomato, chili pepper",[["",825.22]]],
+  ["Fish Wrap","Grilled fish, onion, tomato, chili pepper",[["",825.22]]],
+  ["Tuna Wrap Big","Tuna, onion, tomato, chili pepper",[["",868.70]]],
+  ["Tuna Wrap Medium","Tuna, onion, tomato, chili pepper",[["",781.74]]],
+  ["Vegetable Wrap","Mix of well cooked vegetables",[["",607.83]]]
+ ]},
+ {id:"sandwiches", name:"Sandwiches", note:"On the side: crispy french fries", items:[
+  ["Egg Sandwich","Fried egg, mayonnaise, tomato, lettuce",[["",390.44]]],
+  ["Cheese Sandwich","Slice cheese, mayonnaise, tomato, lettuce",[["",390.44]]],
+  ["Ham & Cheese Sandwich","Slice beef mortadella, slice cheese, mayonnaise, tomato, lettuce, chili pepper",[["",433.91]]],
+  ["Fish Sandwich","Fasting sandwich",[["",520.87]],"Fasting"],
+  ["Tuna Sandwich","Tuna, tomato, onion, ketchup",[["",738.26]],"Fasting"],
+  ["Vegetable Sandwich","Mix of well cooked vegetables",[["",520.87]],"Fasting"]
+ ]},
+ {id:"pizza", name:"Pizza Lover", note:"", items:[
+  ["Wow Special Pizza","Tomato sauce, mozzarella cheese, beef, beef mortadella, chicken, green pepper, boiled egg, mushroom, olive, onion, oregano",[["",938.26]]],
+  ["Chicken Pizza","Tomato sauce, mozzarella cheese, chicken, onion, oregano",[["",825.22]]],
+  ["BBQ Chicken Wing","With fries and coleslaw salad",[["",720.87]]],
+  ["Margarita Pizza","Tomato sauce, mozzarella cheese, oregano",[["",564.35]]],
+  ["Meat Lover / Beef Pizza","Tomato sauce, mozzarella cheese, beef, green pepper, white onion, oregano",[["",781.74]]],
+  ["Pizzala Pizza","Tomato sauce, mozzarella cheese, burger beef, sliced tomato, oregano",[["",781.74]]],
+  ["Chicken Pesto Pizza","Pesto sauce, mozzarella cheese, chicken, cherry tomatoes",[["",781.74]]],
+  ["Hawaiian Pizza","Tomato sauce, mozzarella cheese, mortadella beef, pineapple, red onion",[["",781.74]]],
+  ["Tuna Pizza","Tomato sauce, mozzarella cheese, tuna, oregano",[["",825.22]]],
+  ["Vegetable Pizza","Tomato sauce, zucchini, egg plant, red onion, carrot, hot pepper, fasolia, oregano",[["",520.87]],"Veggie"],
+  ["Fasting Tuna Pizza","Tomato sauce, red onion, tuna, oregano",[["",694.78]],"Fasting"],
+  ["Wow Fasting Special Pizza","Tomato sauce, zucchini, egg plant, red onion, carrot, hot pepper, fasolia, oregano, tuna",[["",781.74]],"Fasting"]
+ ]},
+ {id:"fries", name:"Fries", note:"", items:[
+  ["French Fries","Crispy golden fries",[["",433.91]]],
+  ["Cheesy Fries","Special fries",[["Small",260.87],["Big",520.87]]],
+  ["Chili Fries","Special fries",[["Small",260.00],["Big",520.87]]],
+  ["Chicken Loaded Fries","Special fries",[["Small",303.48],["Big",607.83]]]
+ ]},
+ {id:"juice", name:"Juices & Shakes", note:"While you decide", items:[
+  ["Wow Special Smoothie","Strawberry, avocado, papaya, mango, banana, orange, milk, chocolate syrup",[["",346.96]]],
+  ["Mocha","Mango, papaya, banana, milk, chocolate syrup",[["",329.57]]],
+  ["Mixed","Strawberry, avocado, papaya, milk, chocolate syrup",[["",329.57]]],
+  ["Coffee Banana","Coffee, banana, mango, milk, chocolate syrup",[["",329.57]]],
+  ["Shakes","Strawberry, tropical or chocolate milk shake. Strawberry, pineapple, chocolate, milk, chocolate syrup",[["",329.57]]],
+  ["Milk Shake","Mango, banana, milk, chocolate syrup",[["",329.57]]],
+  ["Seasonal Juices","Mango, pineapple, papaya, avocado or watermelon",[["",329.57]]]
+ ]},
+ {id:"hot", name:"Hot Drinks", note:"", items:[
+  ["Tea","",[["",68.70]]],
+  ["Coffee","",[["",155.65]]],
+  ["Macchiato","",[["",155.65]]],
+  ["Cafe Latte / Milk","",[["",199.13]]],
+  ["Fasting Macchiato","",[["",207.83]],"Fasting"],
+  ["Cappuccino","",[["",216.52]]],
+  ["Flavored Tea","",[["",155.65]]],
+  ["Special Tea","",[["",260.00]]]
+ ]},
+ {id:"cold", name:"Cold Drinks", note:"", items:[
+  ["Soft Drink, Bottled","Coca-Cola, Sprite, Fanta (300 ml)",[["",86.09]]],
+  ["Soft Drink, Plastic Bottle","500 ml",[["",103.48]]],
+  ["Water","Spring water (500 ml) or Ambo water",[["",65.22]]]
+ ]},
+ {id:"extras", name:"Extras & Takeaway", note:"", items:[
+  ["Burger Extra Topping","Slice of cheese, slice of beef or egg, ketchup, mayonnaise",[["",77.40]]],
+  ["Burger Extra Fries","",[["",112.18]]],
+  ["Pizza Extra Topping (Cheese / Beef)","",[["",173.05]]],
+  ["Pizza Extra Topping (Tuna / Chicken)","",[["",173.05]]],
+  ["Burger Takeaway Box","",[["",51.30]]],
+  ["Pizza Takeaway Box","",[["",42.61]]],
+  ["Juice Takeaway Cup","",[["",25.22]]],
+  ["Hot Drinks Takeaway","",[["",21.93]]]
+ ]}
+];
+
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var SK="wowburger-order-v1";
+  var VAT=0.15;
+  var rows={}, Q={}, d=$("d");
+  function fmt(c){return (c/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  // build menu
+  var html="", chips="";
+  MENU.forEach(function(c,ci){
+    chips+='<a href="#'+c.id+'" data-c="'+c.id+'">'+esc(c.name)+'</a>';
+    html+='<section id="'+c.id+'"><h2><u>'+esc(c.name)+'</u></h2>'+(c.note?'<p class="note">'+esc(c.note)+'</p>':'')+'<div class="grid">';
+    c.items.forEach(function(it,ii){
+      var tag=it[3]||"";
+      html+='<article class="card" data-s="'+esc((it[0]+" "+it[1]+" "+tag).toLowerCase())+'" data-f="'+(tag==="Fasting"?1:0)+'"><h3>'+esc(it[0])+(tag?'<span class="tag '+tag.toLowerCase()+'">'+tag+'</span>':'')+'</h3>'+(it[1]?'<p class="desc">'+esc(it[1])+'</p>':'')+'<div class="opts">';
+      it[2].forEach(function(o,oi){
+        var k=ci+"-"+ii+"-"+oi;
+        rows[k]={name:it[0],label:o[0],cents:Math.round(o[1]*100)};
+        html+='<div class="opt"><span class="l">'+esc(o[0])+'</span><span class="price">'+fmt(rows[k].cents)+'<small>ETB</small></span><div class="step"><button type="button" data-a="sub" data-k="'+k+'" aria-label="Remove one '+esc(it[0]+" "+o[0])+'" disabled>&minus;</button><output data-q="'+k+'">0</output><button type="button" data-a="add" data-k="'+k+'" aria-label="Add one '+esc(it[0]+" "+o[0])+'">+</button></div></div>';
+      });
+      html+='</div></article>';
+    });
+    html+='</div></section>';
+  });
+  $("menu").innerHTML=html; $("chips").innerHTML=chips;
+  var tk=["Share the love","Wow Crispy","Pizza Lover","Fresh juices","Burgers on the side: crispy fries","Wraps + Sandwiches"].map(function(t){return "<span>"+t+"</span><i>&#9733;</i>"}).join("");
+  $("tick").innerHTML=tk+tk;
+
+  // state
+  try{var s=JSON.parse(localStorage.getItem(SK)||"{}");for(var k in s){if(rows[k]&&s[k]>0)Q[k]=Math.min(99,s[k]|0)}}catch(e){}
+  function save(){try{localStorage.setItem(SK,JSON.stringify(Q))}catch(e){}}
+
+  function totals(){var n=0,sub=0;for(var k in Q){n+=Q[k];sub+=Q[k]*rows[k].cents}var vat=Math.round(sub*VAT);return {n:n,sub:sub,vat:vat,tot:sub+vat}}
+
+  function draw(){
+    document.querySelectorAll("[data-q]").forEach(function(el){
+      var q=Q[el.dataset.q]||0; el.textContent=q;
+      el.previousElementSibling.disabled=!q;
+      el.closest(".card").classList.toggle("has",!!document.querySelector('#menu .card [data-q]:not([data-q="0"])')&&false);
+    });
+    document.querySelectorAll("#menu .card").forEach(function(card){
+      var any=false;card.querySelectorAll("[data-q]").forEach(function(o){if(Q[o.dataset.q])any=true});
+      card.classList.toggle("has",any);
+    });
+    var t=totals();
+    var empty=!t.n;
+    $("bar").classList.toggle("off",empty);$("bar").tabIndex=empty?-1:0;document.body.classList.toggle("empty-order",empty);
+    if(empty&&d.open)closeD();
+    if(!t.n){$("barA").textContent="My order";$("barB").innerHTML="Tap + to start"}
+    else{$("barA").textContent="My order ("+t.n+(t.n===1?" item":" items")+")";$("barB").innerHTML=fmt(t.tot)+" ETB<small>with 15% VAT</small>"}
+    var L="";
+    Object.keys(Q).forEach(function(k){var r=rows[k];L+='<div class="line"><div class="t"><b>'+esc(r.name)+(r.label?" ("+esc(r.label)+")":"")+'</b><span>'+fmt(r.cents)+' ETB each</span></div><div class="step"><button type="button" data-a="sub" data-k="'+k+'" aria-label="Remove one">&minus;</button><output>'+Q[k]+'</output><button type="button" data-a="add" data-k="'+k+'" aria-label="Add one">+</button></div></div>'});
+    $("lines").innerHTML=L||'<p class="empty">Nothing added yet.</p>';
+    $("sum").innerHTML='<div><span>Subtotal</span><span>'+fmt(t.sub)+' ETB</span></div><div><span>VAT 15%</span><span>'+fmt(t.vat)+' ETB</span></div><div class="tot"><span>Total</span><span>'+fmt(t.tot)+' ETB</span></div>';
+    $("clr").disabled=!t.n;
+  }
+
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-a]"); if(!b)return;
+    var k=b.dataset.k;
+    if(b.dataset.a==="add"){Q[k]=Math.min(99,(Q[k]||0)+1)}
+    else if(Q[k]){Q[k]--; if(!Q[k])delete Q[k]}
+    save();draw();
+    var o=document.querySelector('#menu [data-q="'+k+'"]'); if(o){o.classList.remove("bump");void o.offsetWidth;o.classList.add("bump")}
+    var bb=$("barB");bb.classList.remove("pop");void bb.offsetWidth;bb.classList.add("pop");
+  });
+  function openD(){if(d.showModal)d.showModal();else d.setAttribute("open","")}
+  function closeD(){if(d.close)d.close();else d.removeAttribute("open")}
+  $("bar").onclick=openD; $("x").onclick=closeD; $("close").onclick=closeD;
+  d.addEventListener("click",function(e){if(e.target===d)closeD()});
+  $("clr").onclick=function(){Q={};save();draw()};
+
+  // search + fasting filter
+  var fast=false;
+  function filter(){
+    var v=$("s").value.toLowerCase().trim(), shown=0;
+    document.querySelectorAll("#menu section").forEach(function(sec){
+      var any=0;
+      sec.querySelectorAll(".card").forEach(function(c){
+        var ok=(!v||c.dataset.s.indexOf(v)>-1)&&(!fast||c.dataset.f==="1");
+        c.hidden=!ok; if(ok)any++;
+      });
+      sec.hidden=!any; shown+=any;
+      var chip=document.querySelector('.chips a[data-c="'+sec.id+'"]'); if(chip)chip.hidden=!any;
+    });
+    $("none").hidden=shown>0;
+  }
+  $("s").addEventListener("input",filter);
+  $("fast").onclick=function(){fast=!fast;this.setAttribute("aria-pressed",fast);filter()};
+
+  // navigation: land exactly on the section heading, just under the sticky bar
+  var lock=false,lockT;
+  function setOn(id){
+    var chips=$("chips");
+    document.querySelectorAll(".chips a").forEach(function(a){a.classList.toggle("on",a.dataset.c===id)});
+    var on=chips.querySelector("a.on"); if(on)chips.scrollTo({left:on.offsetLeft-(chips.clientWidth-on.offsetWidth)/2,behavior:"smooth"});
+  }
+  $("chips").addEventListener("click",function(e){
+    var a=e.target.closest("a[data-c]"); if(!a)return; e.preventDefault();
+    var sec=$(a.dataset.c); if(!sec)return;
+    var navH=document.querySelector("nav").offsetHeight;
+    var y=sec.getBoundingClientRect().top+window.pageYOffset+parseFloat(getComputedStyle(sec).paddingTop)-navH-14;
+    lock=true; clearTimeout(lockT); setOn(a.dataset.c);
+    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+    lockT=setTimeout(function(){lock=false},1100);
+  });
+  window.addEventListener("scrollend",function(){clearTimeout(lockT);lockT=setTimeout(function(){lock=false},120)});
+  function spy(){
+    if(lock)return;
+    var navH=document.querySelector("nav").offsetHeight+30,cur=null;
+    document.querySelectorAll("#menu section:not([hidden])").forEach(function(s){if(s.getBoundingClientRect().top<=navH)cur=s.id});
+    if(cur)setOn(cur);else document.querySelectorAll(".chips a").forEach(function(a){a.classList.remove("on")});
+  }
+  var tick=false;window.addEventListener("scroll",function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;spy()})},{passive:true});
+  draw();
+})();
+</script>
+</body>
+</html>
