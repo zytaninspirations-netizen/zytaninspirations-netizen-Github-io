@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#14532d;--accent:#f59e0b;--bg:#faf7f2;--card:#fff;--ink:#1f2937;--mute:#6b7280;--line:#ece7de;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Ethiopic","Nyala",Roboto,sans-serif;line-height:1.45;padding-bottom:90px}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+
+.setup{background:#fef3c7;color:#92400e;padding:10px 16px;font-size:14px;text-align:center}
+
+.hero{background:linear-gradient(160deg,var(--brand),#0b2e18);color:#fff;padding:22px 16px 26px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero-row{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.logo{width:58px;height:58px;border-radius:16px;background:var(--accent);color:#1f2937;display:grid;place-items:center;font-weight:800;font-size:26px;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.hero h1{margin:0;font-size:22px;line-height:1.15}
+.hero .am{opacity:.9;font-size:15px}
+.hero p{margin:6px 0 0;opacity:.85;font-size:14px}
+.chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
+.chip{background:rgba(255,255,255,.16);border:0;color:#fff;padding:7px 12px;border-radius:999px;font-size:13px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.chip.solid{background:var(--accent);color:#1f2937;font-weight:700}
+
+.track{margin:14px 16px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.track h3{margin:0 0 4px;font-size:15px}
+.track .st{font-weight:700}
+.st.new{color:#b45309}.st.accepted{color:var(--ok)}.st.served{color:var(--brand)}.st.cancelled{color:var(--bad)}
+.track small{color:var(--mute)}
+.track .btnrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+.stick{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+.search{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;outline:none}
+.search:focus{border-color:var(--brand)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;white-space:nowrap;cursor:pointer;font-weight:600;font-size:14px}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+main{padding:14px 16px 0;display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:transform .08s}
+.card:active{transform:scale(.99)}
+.ph{width:104px;flex:none;background:linear-gradient(135deg,#e7efe9,#f6ecd6);display:grid;place-items:center;color:#9ca3af;font-size:11px;text-align:center;padding:6px}
+.ph img{width:100%;height:100%;object-fit:cover}
+.body{padding:12px;flex:1;min-width:0;display:flex;flex-direction:column}
+.body h3{margin:0;font-size:16px}
+.body .am{color:var(--mute);font-size:14px}
+.body .d{margin:4px 0 8px;color:var(--mute);font-size:13px}
+.row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;color:var(--brand)}
+.price small{font-weight:600;color:var(--mute)}
+.add{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
+.qty{display:inline-flex;align-items:center;gap:2px;background:#eef5f0;border-radius:999px}
+.qty button{width:34px;height:34px;border:0;background:transparent;font-size:20px;font-weight:700;color:var(--brand);border-radius:50%}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+
+.info,.zad{margin:22px 16px 0}
+.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.info h2{margin:0 0 8px;font-size:17px}
+.info p{margin:6px 0;font-size:14px}
+
+.zad{background:linear-gradient(135deg,#111827,#1f2937);color:#fff;border-radius:20px;padding:20px;text-align:center;border:2px solid var(--accent)}
+.zad .big{font-size:20px;font-weight:800;line-height:1.25}
+.zad .big b{color:var(--accent)}
+.zad .contacts{margin-top:14px;display:grid;gap:8px;text-align:left;font-size:14px}
+.zad .contacts a{background:rgba(255,255,255,.08);padding:10px 12px;border-radius:12px;text-decoration:none;display:block}
+.zad .contacts span{opacity:.7;margin-right:6px}
+.zad .foot{margin-top:14px;font-size:12px;opacity:.7}
+
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:var(--brand);color:#fff;border:0;border-radius:18px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);width:calc(100% - 24px)}
+.bar .n{background:var(--accent);color:#1f2937;border-radius:999px;padding:2px 10px;margin-right:8px}
+
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheet h2{margin:0 0 4px;font-size:19px}
+.sheet .x{position:absolute;right:12px;top:12px;border:0;background:#f3f4f6;width:34px;height:34px;border-radius:50%;font-size:18px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .nm{flex:1;min-width:0}
+.line .nm small{color:var(--mute);display:block}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:14px 0}
+.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fafafa;margin:6px 0 10px}
+label.lbl{font-size:13px;color:var(--mute);font-weight:600}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:16px;cursor:pointer}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.sec{background:#eef5f0;color:var(--brand);margin-top:8px}
+.btn.sm{display:inline-block;width:auto;padding:9px 14px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.5}
+.stars{display:flex;gap:4px;margin:4px 0 12px}
+.stars button{border:0;background:none;font-size:34px;line-height:1;color:#d1d5db;padding:2px}
+.stars button.on{color:var(--accent)}
+
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#111827;color:#fff;padding:11px 18px;border-radius:12px;z-index:80;max-width:90%;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="setup" class="setup" hidden>Setup not finished: paste your Firebase keys into <b>config.js</b>. The menu works, but orders cannot be sent yet.</div>
+
+<header class="hero">
+  <div class="hero-row">
+    <div class="logo" id="logo">C</div>
+    <div>
+      <h1 id="cafeName">Cafe</h1>
+      <div class="am" id="cafeNameAm"></div>
+    </div>
+  </div>
+  <p id="tagline"></p>
+  <div class="chips">
+    <span class="chip solid" id="tableChip" hidden></span>
+    <a class="chip" id="callTop" href="#">📞 Call to Order</a>
+  </div>
+</header>
+
+<section class="track" id="track" hidden></section>
+
+<div class="stick">
+  <input class="search" id="search" type="search" placeholder="Search the menu / ፈልግ" autocomplete="off">
+  <nav class="tabs" id="tabs"></nav>
+</div>
+
+<main id="list"></main>
+
+<section class="info" id="info"></section>
+
+<section class="zad">
+  <div class="big">Want your own QR menu like this?<br><b>Get 73% OFF.</b> Order today!</div>
+  <div class="contacts">
+    <a href="https://zaytan.site" target="_blank" rel="noopener"><span>Website:</span> https://zaytan.site</a>
+    <a href="https://t.me/ZAYTANS" target="_blank" rel="noopener"><span>Telegram:</span> @ZAYTANS</a>
+    <a href="https://wa.me/251923231497" target="_blank" rel="noopener"><span>WhatsApp:</span> +251923231497</a>
+    <a href="tel:+251923231497"><span>Phone:</span> +251923231497</a>
+  </div>
+  <div class="foot">Developed by Zaytan Inspirations</div>
+</section>
+
+<button class="bar" id="bar" hidden><span><span class="n" id="barN">0</span>View order</span><span id="barTotal"></span></button>
+
+<div class="shade" id="shade" hidden></div>
+<div class="sheet" id="sheet" hidden></div>
+
+<script type="module">
+import { CONFIG } from "./config.js";
+import { configured, db } from "./firebase.js";
+import { collection, addDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const birr = (n) => n.toLocaleString("en-US") + " birr";
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+// ---------- theme + header ----------
+const C = CONFIG.cafe;
+document.title = C.name + " - Menu";
+document.documentElement.style.setProperty("--brand", C.color);
+document.documentElement.style.setProperty("--accent", C.accent);
+$("#cafeName").textContent = C.name;
+$("#cafeNameAm").textContent = C.nameAm || "";
+$("#tagline").textContent = [C.tagline, C.taglineAm].filter(Boolean).join("  |  ");
+if (C.logo) $("#logo").innerHTML = `<img src="${esc(C.logo)}" alt="">`; else $("#logo").textContent = C.name.trim().charAt(0).toUpperCase();
+$("#callTop").href = "tel:" + C.phone.replace(/\s/g, "");
+if (!configured) $("#setup").hidden = false;
+
+// ---------- table number (from the QR link: ?table=5) ----------
+const p = new URLSearchParams(location.search);
+let table = parseInt(p.get("table"), 10);
+if (table >= 1 && table <= CONFIG.tables) store.set("table", String(table));
+else table = parseInt(store.get("table"), 10) || null;
+if (table && (table < 1 || table > CONFIG.tables)) table = null;
+function showTable() {
+  const chip = $("#tableChip");
+  chip.hidden = !table;
+  if (table) chip.textContent = "🪑 Table " + table;
+}
+showTable();
+
+// ---------- info block ----------
+$("#info").innerHTML = `<h2>Cafe info / መረጃ</h2>
+  <p>📍 ${esc(C.address)}</p><p>🕒 ${esc(C.hours)}</p>
+  <p>📞 <a href="tel:${esc(C.phone.replace(/\s/g, ""))}">${esc(C.phone)}</a></p>
+  ${C.mapLink ? `<p>🗺 <a href="${esc(C.mapLink)}" target="_blank" rel="noopener">Open in Maps</a></p>` : ""}`;
+
+// ---------- menu ----------
+const byId = Object.fromEntries(CONFIG.menu.map((m) => [m.id, m]));
+const cart = new Map();
+let activeCat = CONFIG.categories[0].id;
+let query = "";
+
+function renderTabs() {
+  $("#tabs").innerHTML = CONFIG.categories.map((c) =>
+    `<button class="tab ${c.id === activeCat && !query ? "on" : ""}" data-cat="${esc(c.id)}">${esc(c.en)} / ${esc(c.am)}</button>`).join("");
+}
+function itemMatches(m) {
+  if (query) {
+    const q = query.toLowerCase();
+    return (m.en + " " + m.am + " " + (m.desc || "")).toLowerCase().includes(q);
+  }
+  return m.cat === activeCat;
+}
+function renderList() {
+  const items = CONFIG.menu.filter(itemMatches);
+  if (!items.length) { $("#list").innerHTML = `<div class="empty">Nothing found / አልተገኘም</div>`; return; }
+  $("#list").innerHTML = items.map((m) => {
+    const q = cart.get(m.id) || 0;
+    const photo = m.img ? `<img loading="lazy" src="${esc(m.img)}" alt="${esc(m.en)}">` : `📷<br>Photo`;
+    const ctl = q
+      ? `<div class="qty"><button data-act="dec" data-id="${esc(m.id)}" aria-label="Remove one">−</button><span>${q}</span><button data-act="inc" data-id="${esc(m.id)}" aria-label="Add one">+</button></div>`
+      : `<button class="add" data-act="inc" data-id="${esc(m.id)}">+ Add</button>`;
+    return `<article class="card" data-card="${esc(m.id)}">
+      <div class="ph">${photo}</div>
+      <div class="body">
+        <h3>${esc(m.en)}</h3><div class="am">${esc(m.am)}</div>
+        <div class="d">${esc(m.desc || "")}</div>
+        <div class="row"><span class="price">${m.price} <small>birr</small></span>${ctl}</div>
+      </div></article>`;
+  }).join("");
+}
+function cartTotals() {
+  let n = 0, t = 0;
+  for (const [id, q] of cart) { n += q; t += q * byId[id].price; }
+  return { n, t };
+}
+function renderBar() {
+  const { n, t } = cartTotals();
+  $("#bar").hidden = n === 0 || !$("#sheet").hidden;
+  $("#barN").textContent = n;
+  $("#barTotal").textContent = birr(t);
+}
+function change(id, d) {
+  const q = (cart.get(id) || 0) + d;
+  if (q <= 0) cart.delete(id); else cart.set(id, Math.min(q, 50));
+  renderList(); renderBar();
+  if (!$("#sheet").hidden && sheetMode === "cart") renderCartSheet();
+}
+
+$("#tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  activeCat = b.dataset.cat; query = ""; $("#search").value = "";
+  renderTabs(); renderList();
+});
+$("#search").addEventListener("input", (e) => { query = e.target.value.trim(); renderTabs(); renderList(); });
+$("#list").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]");
+  if (b) { e.stopPropagation(); change(b.dataset.id, b.dataset.act === "inc" ? 1 : -1); return; }
+  const card = e.target.closest("[data-card]");
+  if (card) change(card.dataset.card, 1);
+});
+
+// ---------- bottom sheet ----------
+let sheetMode = "";
+function openSheet(mode) { sheetMode = mode; $("#sheet").hidden = false; $("#shade").hidden = false; $("#bar").hidden = true; }
+function closeSheet() { $("#sheet").hidden = true; $("#shade").hidden = true; sheetMode = ""; renderBar(); }
+$("#shade").addEventListener("click", closeSheet);
+$("#bar").addEventListener("click", () => { renderCartSheet(); openSheet("cart"); });
+
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
+}
+
+function renderCartSheet() {
+  const { t } = cartTotals();
+  const lines = [...cart].map(([id, q]) => {
+    const m = byId[id];
+    return `<div class="line"><div class="nm"><b>${esc(m.en)}</b><small>${esc(m.am)} · ${m.price} birr</small></div>
+      <div class="qty"><button data-sa="dec" data-id="${esc(id)}">−</button><span>${q}</span><button data-sa="inc" data-id="${esc(id)}">+</button></div>
+      <b style="min-width:70px;text-align:right">${q * m.price}</b></div>`;
+  }).join("");
+  const tableField = table
+    ? `<div class="lbl" style="margin-top:10px">Table / ጠረጴዛ: <b>${table}</b> <a href="#" id="chgTable" style="font-size:12px">change</a></div>`
+    : tableSelect();
+  $("#sheet").innerHTML = `<button class="x" id="sx">✕</button><h2>Your order / ትዕዛዝዎ</h2>
+    ${lines || `<div class="empty">Your order is empty</div>`}
+    <div class="total"><span>Total</span><span>${birr(t)}</span></div>
+    ${tableField}
+    <label class="lbl">Note for the kitchen (optional)</label>
+    <textarea class="field" id="note" rows="2" maxlength="200" placeholder="No sugar, extra ice..."></textarea>
+    <button class="btn pri" id="place" ${cart.size ? "" : "disabled"}>Send order to cashier</button>
+    <a class="btn sec" href="tel:${esc(C.phone.replace(/\s/g, ""))}">📞 Call to Order instead</a>`;
+}
+function tableSelect() {
+  let o = `<option value="">Choose your table</option>`;
+  for (let i = 1; i <= CONFIG.tables; i++) o += `<option value="${i}">Table ${i}</option>`;
+  return `<label class="lbl" style="margin-top:10px">Table / ጠረጴዛ</label><select class="field" id="tableSel">${o}</select>`;
+}
+$("#sheet").addEventListener("click", (e) => {
+  const t = e.target;
+  if (t.id === "sx") return closeSheet();
+  if (t.id === "chgTable") { e.preventDefault(); table = null; store.del("table"); showTable(); renderCartSheet(); return; }
+  if (t.dataset.sa) { change(t.dataset.id, t.dataset.sa === "inc" ? 1 : -1); if (!cart.size) closeSheet(); return; }
+  if (t.id === "place") placeOrder();
+  if (t.id === "sendFb") sendFeedback();
+  if (t.dataset.star) { ratings[t.dataset.k] = Number(t.dataset.star); renderFeedbackSheet(); }
+});
+$("#sheet").addEventListener("change", (e) => {
+  if (e.target.id === "tableSel") {
+    const v = parseInt(e.target.value, 10);
+    table = v >= 1 ? v : null;
+    if (table) store.set("table", String(table));
+    showTable();
+  }
+});
+
+// ---------- sending the order ----------
+async function notify(payload) {
+  if (!CONFIG.workerUrl) return;
+  try {
+    await fetch(CONFIG.workerUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  } catch (e) { /* Telegram is a bonus: the order is already saved */ }
+}
+
+async function placeOrder() {
+  if (!configured) return toast("Setup not finished: Firebase keys missing.");
+  if (!table) return toast("Please choose your table first.");
+  const last = Number(store.get("lastOrderAt") || 0);
+  if (Date.now() - last < 20000) return toast("Please wait a few seconds before sending another order.");
+  const items = [...cart].map(([id, q]) => ({ id, name: byId[id].en, nameAm: byId[id].am, qty: q, price: byId[id].price }));
+  const total = items.reduce((s, i) => s + i.qty * i.price, 0);
+  const note = ($("#note") ? $("#note").value : "").trim().slice(0, 200);
+  const btn = $("#place"); btn.disabled = true; btn.textContent = "Sending...";
+  try {
+    const ref = await addDoc(collection(db, "orders"), { table, items, total, note, status: "new", createdAt: serverTimestamp() });
+    store.set("lastOrderAt", String(Date.now()));
+    store.set("activeOrder", JSON.stringify({ id: ref.id, table, total, at: Date.now(), rated: false }));
+    notify({ type: "order", table, items, total, note, orderId: ref.id });
+    cart.clear(); renderList(); closeSheet();
+    watchOrder();
+    toast("Order sent ✅");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (e) {
+    console.error(e);
+    toast("Could not send the order. Check your internet and try again.");
+    btn.disabled = false; btn.textContent = "Send order to cashier";
+  }
+}
+
+// ---------- order tracking ----------
+let unsub = null;
+let current = null; // {id, table, total, status}
+const STATUS = {
+  new: ["Waiting for the cashier to confirm...", "ካሼሩ እስኪያረጋግጥ በመጠበቅ ላይ"],
+  accepted: ["Accepted ✅ Your order is being prepared.", "ተቀባይነት አግኝቷል"],
+  served: ["Served 🍽 Enjoy!", "ተመግበዋል"],
+  cancelled: ["Cancelled. Please ask the cashier.", "ተሰርዟል"]
+};
+function watchOrder() {
+  if (unsub) { unsub(); unsub = null; }
+  let saved = null;
+  try { saved = JSON.parse(store.get("activeOrder") || "null"); } catch (e) {}
+  if (!saved || !configured || Date.now() - saved.at > 6 * 3600 * 1000) { store.del("activeOrder"); $("#track").hidden = true; return; }
+  current = { ...saved, status: "new" };
+  renderTrack();
+  unsub = onSnapshot(doc(db, "orders", saved.id), (snap) => {
+    if (!snap.exists()) return;
+    current.status = snap.data().status;
+    renderTrack();
+  }, () => {});
+}
+function renderTrack() {
+  const s = STATUS[current.status] || STATUS.new;
+  const canRate = !current.rated && (current.status === "accepted" || current.status === "served");
+  $("#track").hidden = false;
+  $("#track").innerHTML = `<h3>Your order · Table ${current.table} · ${birr(current.total)}</h3>
+    <div class="st ${esc(current.status)}">${esc(s[0])}</div><small>${esc(s[1])}</small>
+    <div class="btnrow">
+      ${canRate ? `<button class="btn pri sm" id="rateBtn">⭐ Rate us</button>` : ""}
+      ${current.status === "served" || current.status === "cancelled" ? `<button class="btn sec sm" id="doneBtn" style="margin:0">Dismiss</button>` : ""}
+    </div>`;
+}
+$("#track").addEventListener("click", (e) => {
+  if (e.target.id === "rateBtn") { ratings = { food: 0, service: 0 }; renderFeedbackSheet(); openSheet("fb"); }
+  if (e.target.id === "doneBtn") { store.del("activeOrder"); if (unsub) unsub(); $("#track").hidden = true; }
+});
+
+// ---------- rating + comment ----------
+let ratings = { food: 0, service: 0 };
+function starRow(k) {
+  return `<div class="stars">${[1, 2, 3, 4, 5].map((n) => `<button class="${ratings[k] >= n ? "on" : ""}" data-k="${k}" data-star="${n}" aria-label="${n} stars">★</button>`).join("")}</div>`;
+}
+function renderFeedbackSheet() {
+  const keep = $("#comment") ? $("#comment").value : "";
+  $("#sheet").innerHTML = `<button class="x" id="sx">✕</button><h2>How was it? / እንዴት ነበር?</h2>
+    <label class="lbl">Food / ምግብ</label>${starRow("food")}
+    <label class="lbl">Service / አገልግሎት</label>${starRow("service")}
+    <label class="lbl">Comment (optional)</label>
+    <textarea class="field" id="comment" rows="3" maxlength="500" placeholder="Tell the owner what you think...">${esc(keep)}</textarea>
+    <button class="btn pri" id="sendFb">Send feedback</button>`;
+}
+async function sendFeedback() {
+  if (!ratings.food || !ratings.service) return toast("Please give both star ratings.");
+  const comment = $("#comment").value.trim().slice(0, 500);
+  const btn = $("#sendFb"); btn.disabled = true; btn.textContent = "Sending...";
+  try {
+    await addDoc(collection(db, "feedback"), {
+      table: current.table, orderId: current.id, foodRating: ratings.food, serviceRating: ratings.service, comment, createdAt: serverTimestamp()
+    });
+    notify({ type: "feedback", table: current.table, foodRating: ratings.food, serviceRating: ratings.service, comment });
+    current.rated = true;
+    store.set("activeOrder", JSON.stringify({ id: current.id, table: current.table, total: current.total, at: Date.now(), rated: true }));
+    closeSheet(); renderTrack();
+    toast("Thank you! Your feedback reached the owner 💚");
+  } catch (e) {
+    console.error(e);
+    toast("Could not send feedback. Try again.");
+    btn.disabled = false; btn.textContent = "Send feedback";
+  }
+}
+
+// ---------- start ----------
+renderTabs(); renderList(); renderBar(); watchOrder();
+</script>
+</body>
+</html>
