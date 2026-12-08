@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing Cafe Menu</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,'Noto Sans Ethiopic',sans-serif;background:#fbf7f0;color:#23201c;padding-bottom:90px}
+header{background:#14452f;color:#fff;text-align:center;padding:24px 16px}
+.logo{width:64px;height:64px;border-radius:50%;background:#e9b44c;margin:0 auto 8px;display:grid;place-items:center;font-size:30px}
+nav{position:sticky;top:0;background:#fbf7f0;padding:10px;z-index:2;box-shadow:0 2px 6px #0001}
+input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin-bottom:8px}
+#tabs{display:flex;gap:6px;overflow-x:auto}
+button,.btn{border:0;border-radius:20px;padding:9px 15px;background:#eadfce;font:inherit;color:inherit;text-decoration:none;white-space:nowrap}
+button.on,.btn{background:#14452f;color:#fff}
+main,section{max-width:560px;margin:auto;padding:10px}
+.card{display:flex;gap:10px;background:#fff;border-radius:14px;padding:10px;margin-bottom:10px;box-shadow:0 2px 8px #0000000d}
+.pic{width:62px;height:62px;flex:none;border-radius:10px;background:#f1e6d3;display:grid;place-items:center;font-size:26px}
+.info{flex:1;min-width:0}.info small{color:#777;display:block}.price{color:#14452f;font-weight:700}
+.qty{display:flex;align-items:center;gap:6px;align-self:end}.qty button{padding:5px 12px}
+#bar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -2px 10px #0002;z-index:3}
+section{text-align:center}
+#note{color:#a33;text-align:center;font-size:14px;padding:6px}
+#poster{display:none;background:#14452f;color:#fff;border-radius:16px;padding:30px 16px;margin-top:12px}
+#qr{background:#fff;padding:14px;width:228px;height:228px;margin:18px auto}
+#qr img,#qr canvas{max-width:200px}
+.ad{background:linear-gradient(135deg,#ff512f,#dd2476);color:#fff;border-radius:16px;padding:20px;font-size:20px;font-weight:800}
+.contact{line-height:2;margin-top:10px}
+@media print{body{padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}body>*:not(#share){display:none}#share>*:not(#poster){display:none}#poster{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="logo">🍽️</div><h1>Testing Cafe</h1><p>Fresh food every day · ትኩስ ምግብ</p></header>
+<nav><input id="search" placeholder="Search · ፈልግ"><div id="tabs"></div></nav>
+<div id="note"></div>
+<main id="list">Loading…</main>
+
+<section>
+<p>📍 Addis Ababa · 🕒 7:00 AM – 9:00 PM</p><br>
+<button onclick="showQR()">Get QR</button>
+<button id="print" onclick="window.print()" hidden>Print / Save as PDF</button>
+</section>
+<section id="share" style="padding-top:0"><div id="poster"><h1>Testing Cafe</h1><div id="qr"></div><h2>Scan to see the menu</h2><p>ሜኑውን ለማየት ስካን ያድርጉ</p></div></section>
+
+<section>
+<div class="ad">Want your own QR menu like this? Get 73% OFF. Order today!</div>
+<div class="contact">
+Website: <a href="https://zaytan.site">zaytan.site</a><br>
+Telegram: <a href="https://t.me/ZAYTANS">@ZAYTANS</a><br>
+WhatsApp: <a href="https://wa.me/251923231497">+251923231497</a><br>
+Phone: <a href="tel:+251923231497">+251923231497</a><br>
+<small>Developed by Zaytan Inspirations</small>
+</div>
+</section>
+
+<div id="bar"><b id="total">Total: 0 birr</b><a class="btn" href="tel:+251923231497">📞 Call to Order</a></div>
+
+<script>
+// ⬇️ PASTE YOUR GOOGLE SHEET LINK BETWEEN THE QUOTES
+const SHEET = "";
+const MENU_URL = location.href.split('#')[0];
+
+let items = [
+['Breakfast','Firfir','ፍርፍር','Injera in spicy sauce',120],
+['Breakfast','Chechebsa','ጨጨብሳ','With honey and butter',140],
+['Breakfast','Egg Sandwich','እንቁላል ሳንድዊች','Fresh bread and egg',110],
+['Food','Shiro','ሽሮ','Served with injera',130],
+['Food','Beyaynet','በያይነት','Mixed fasting plate',180],
+['Food','Tibs','ጥብስ','Fried beef with rosemary',350],
+['Food','Burger','በርገር','Beef burger with chips',280],
+['Food','Pasta','ፓስታ','Tomato sauce',160],
+['Drinks','Mango Juice','ማንጎ ጁስ','Fresh mango',90],
+['Drinks','Coffee','ቡና','Ethiopian coffee',35]
+].map(([cat,name,am,desc,price])=>({cat,name,am,desc,price}));
+
+let tab='All', cart={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function render(){
+  const cats=['All',...new Set(items.map(i=>i.cat))], q=$('search').value.toLowerCase();
+  $('tabs').innerHTML=cats.map(c=>`<button class="${c===tab?'on':''}" data-tab="${esc(c)}">${esc(c)}</button>`).join('');
+  $('list').innerHTML=items.map((i,n)=>({i,n})).filter(({i})=>(tab==='All'||i.cat===tab)&&(i.name+i.am).toLowerCase().includes(q)).map(({i,n})=>
+  `<div class="card"><div class="pic">${i.cat==='Drinks'?'🥤':'🍲'}</div><div class="info"><b>${esc(i.name)}</b> · ${esc(i.am)}<small>${esc(i.desc)}</small><span class="price">${i.price} birr</span></div>
+  <div class="qty">${cart[n]?`<button data-n="${n}" data-d="-1">−</button><b>${cart[n]}</b>`:''}<button data-n="${n}" data-d="1">+</button></div></div>`).join('')||'No items';
+  $('total').textContent='Total: '+Object.keys(cart).reduce((s,n)=>s+cart[n]*items[n].price,0)+' birr';
+}
+
+document.addEventListener('click',e=>{
+  const d=e.target.dataset;
+  if(d.tab){tab=d.tab;render()}
+  if(d.d){cart[d.n]=Math.max(0,(cart[d.n]||0)+Number(d.d));render()}
+});
+$('search').oninput=render;
+
+function load(){
+  if(!SHEET){$('note').textContent='Sample prices. Google Sheet not connected yet.';return render()}
+  const id=(SHEET.match(/\/d\/([\w-]+)/)||[,SHEET])[1];
+  const fail=()=>{$('note').textContent='Could not read the Sheet. Check the link and sharing.';$('list').textContent='Menu unavailable. Please ask the staff.'};
+  window.onSheet=r=>{
+    if(!r.table)return fail();
+    const v=c=>c&&c.v!=null?c.v:'';
+    items=r.table.rows.map(row=>{
+      const [cat,name,am,desc,price,av]=Array.from({length:6},(_,k)=>v(row.c[k]));
+      return {cat,name,am,desc,price:Number(price),av:String(av).trim().toLowerCase()};
+    }).filter(i=>i.name&&i.price>0&&i.av!=='no');
+    items.length?render():fail();
+  };
+  const s=document.createElement('script');
+  s.src=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json;responseHandler:onSheet&headers=1&t=${Date.now()}`;
+  s.onerror=fail;
+  document.body.appendChild(s);
+}
+
+function showQR(){
+  $('poster').style.display='block';$('print').hidden=false;
+  const box=$('qr');
+  if(!box.innerHTML){
+    const backup=()=>box.innerHTML=`<img alt="QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(MENU_URL)}">`;
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    s.onload=()=>new QRCode(box,{text:MENU_URL,width:200,height:200});
+    s.onerror=backup;
+    document.body.appendChild(s);
+  }
+  $('poster').scrollIntoView();
+}
+load();
+</script>
+</body>
+</html>
