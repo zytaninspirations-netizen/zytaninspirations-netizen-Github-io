@@ -69,6 +69,21 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 @keyframes bmp{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
 @keyframes fy{to{transform:translateY(-46px);opacity:0}}
 @keyframes bu{from{transform:translateY(100%)}to{transform:none}}
+.bar .t{cursor:pointer}.vw{background:var(--y);color:var(--ink)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10;animation:fd .25s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--card);color:var(--tx);border-radius:22px 22px 0 0;max-height:80vh;max-width:720px;margin:auto;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+.sheet.open{transform:none}
+.sh-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}
+.sh-h h3{font-family:Impact,"Arial Black",sans-serif;font-size:24px;text-transform:uppercase;color:var(--y)}
+.sh-h button{border:0;background:rgba(128,128,128,.25);color:var(--tx);width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer}
+#lst{overflow:auto;padding:0 18px;flex:1}
+.cr{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(128,128,128,.25);animation:up .3s both}
+.cn{flex:1}.cn b{font-size:14px}.cn small{display:block;color:var(--mu);font-size:12px}
+.st{display:flex;align-items:center;gap:8px}.st button{width:30px;height:30px;border:0;border-radius:50%;background:var(--y);color:var(--ink);font:800 16px inherit;font-family:inherit;cursor:pointer}.st span{min-width:18px;text-align:center;font-weight:700}
+.cp{min-width:56px;text-align:right;font-weight:700}
+.sh-f{padding:12px 18px 16px}.sh-t{display:flex;justify-content:space-between;font-size:19px;font-weight:700}
+.sh-n{color:var(--mu);font-size:12px;text-align:center;margin:8px 0 2px}
+.sh-f .clr{display:block;margin:4px auto 0;border:0;font:600 13px inherit;font-family:inherit;cursor:pointer;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -88,9 +103,11 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 <section class="chao hide" id="chao"></section>
 <p class="note" id="vat">Prices in birr and include 15% VAT & 5% service charge.</p>
 
+<div class="ov hide" id="ov"></div>
+<div class="sheet" id="sh"><div class="sh-h"><h3 id="sht">Your cart</h3><button id="cls" aria-label="Close">✕</button></div><div id="lst"></div><div class="sh-f"><div class="sh-t"><span id="stl">Total</span><b id="sum"></b></div><p class="sh-n" id="shn">Show this to your waiter to order.</p><button class="clr" id="clr">Clear</button></div></div>
 <div class="bar hide" id="bar">
 <div class="t"><span id="cnt">0</span> <span id="it">items</span><small id="tot"></small></div>
-<button class="clr" id="clr">Clear</button>
+<button class="vw" id="vw">View cart</button>
 </div>
 
 <script>
@@ -119,7 +136,7 @@ C.forEach(function(x){var ps="";x[2].forEach(function(p,i){ps+=pb(x[0],p,i?t.l:t
 h+='<div class="box"><h3>'+t.ad+'</h3>';
 AD.forEach(function(d){h+='<div class="row"><span>'+d[0]+'</span><button data-n="'+d[0]+'" data-p="'+d[1]+'">+ '+d[1]+'</button></div>'});
 $("chao").innerHTML=h+'</div>';
-$("nb").textContent=t.b;$("nc").textContent=t.c;$("tag").textContent=t.tag;$("hrs").textContent=t.hrs;$("vat").textContent=t.vat;$("clr").textContent=t.clr;$("it").textContent=t.it;document.querySelectorAll(".item,.box").forEach(function(el,i){el.style.animationDelay=(i%12)*70+"ms"});
+$("nb").textContent=t.b;$("nc").textContent=t.c;$("tag").textContent=t.tag;$("hrs").textContent=t.hrs;$("vat").textContent=t.vat;$("clr").textContent=t.clr;$("it").textContent=t.it;$("vw").textContent=lang==="en"?"View cart":"ጋሪ ይመልከቱ";$("sht").textContent=lang==="en"?"Your cart":"የእርስዎ ጋሪ";$("shn").textContent=lang==="en"?"Show this to your waiter to order.":"ለማዘዝ ይህን ለአስተናጋጁ ያሳዩ።";$("stl").textContent=t.total;document.querySelectorAll(".item,.box").forEach(function(el,i){el.style.animationDelay=(i%12)*70+"ms"});
 upd();
 }
 function upd(){
@@ -127,7 +144,7 @@ var n=0,s=0,keys=Object.keys(cart),msg=L[lang].hi;
 keys.forEach(function(k){var c=cart[k];n+=c.q;s+=c.q*c.p;msg+="\n"+c.q+" x "+k+" – "+(c.q*c.p)+" "+L[lang].birr});
 msg+="\n"+L[lang].total+": "+s+" "+L[lang].birr;
 $("bar").classList.toggle("hide",!n);
-$("cnt").textContent=n;$("tot").textContent=L[lang].total+": "+s+" "+L[lang].birr;
+$("cnt").textContent=n;$("tot").textContent=L[lang].total+": "+s+" "+L[lang].birr;renderCart(n,s);
 
 }
 document.addEventListener("click",function(e){
@@ -136,6 +153,11 @@ if(b.dataset.p){var k=b.dataset.n;cart[k]=cart[k]||{q:0,p:+b.dataset.p};cart[k].
 else if(b.dataset.t){["burg","chao"].forEach(function(i){$(i).classList.toggle("hide",i!==b.dataset.t)});document.querySelectorAll(".top button[data-t]").forEach(function(x){x.classList.toggle("on",x===b)});window.scrollTo({top:0})}
 });
 function pop(b){b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");var f=document.createElement("span"),r=b.getBoundingClientRect();f.className="fly";f.textContent="+1";f.style.left=(r.left+r.width/2-10)+"px";f.style.top=r.top+"px";document.body.appendChild(f);setTimeout(function(){f.remove()},800);var c=$("cnt");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
+function renderCart(n,s){var h="";Object.keys(cart).forEach(function(k){var c=cart[k],q=k.replace(/"/g,"&quot;");h+='<div class="cr"><div class="cn"><b>'+k+'</b><small>'+c.p+' × '+c.q+'</small></div><div class="st"><button data-k="'+q+'" data-a="-1">−</button><span>'+c.q+'</span><button data-k="'+q+'" data-a="1">+</button></div><div class="cp">'+(c.p*c.q)+'</div></div>'});$("lst").innerHTML=h;$("sum").textContent=s+" "+L[lang].birr;if(!n)closeCart()}
+function openCart(){$("sh").classList.add("open");$("ov").classList.remove("hide")}
+function closeCart(){$("sh").classList.remove("open");$("ov").classList.add("hide")}
+$("vw").onclick=openCart;$("cls").onclick=closeCart;$("ov").onclick=closeCart;document.querySelector(".bar .t").onclick=openCart;
+$("lst").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k;cart[k].q+=+b.dataset.a;if(cart[k].q<=0)delete cart[k];upd()});
 $("lg").onclick=function(){lang=lang==="en"?"am":"en";$("lg").textContent=lang==="en"?"አማ":"EN";render()};
 $("clr").onclick=function(){cart={};upd()};
 render();
