@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Table QR codes</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#14532d;--accent:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Ethiopic","Nyala",sans-serif;color:#111827}
+.tools{background:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e5e7eb;position:sticky;top:0}
+.tools h1{margin:0;font-size:18px;flex:1;min-width:160px}
+.tools input{padding:9px;border:1px solid #d1d5db;border-radius:10px;min-width:240px;flex:2}
+.btn{border:0;background:var(--brand);color:#fff;font-weight:700;padding:10px 16px;border-radius:12px;cursor:pointer;font-size:15px;text-decoration:none}
+.btn.ghost{background:#e5e7eb;color:#111827}
+.hint{padding:10px 16px;font-size:13px;color:#6b7280}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:16px}
+.poster{background:#fff;border:3px solid var(--brand);border-radius:22px;padding:20px;text-align:center;break-inside:avoid;page-break-inside:avoid}
+.poster .cafe{font-weight:800;font-size:20px;color:var(--brand);line-height:1.15}
+.poster .am{color:#6b7280;font-size:14px}
+.poster .qr{width:78%;margin:14px auto 8px;aspect-ratio:1}
+.poster .qr svg{width:100%;height:100%;display:block}
+.poster .tbl{background:var(--brand);color:#fff;font-size:30px;font-weight:800;border-radius:14px;padding:6px;margin:8px 0}
+.poster .scan{font-weight:700}
+.poster .sub{font-size:12px;color:#6b7280}
+.poster .fallback{font-size:11px;word-break:break-all;color:#b91c1c}
+@page{size:A4;margin:10mm}
+@media print{
+  body{background:#fff}
+  .tools,.hint{display:none}
+  .grid{grid-template-columns:repeat(2,1fr);gap:8mm;padding:0}
+  .poster{border-width:2px}
+}
+</style>
+</head>
+<body>
+<div class="tools">
+  <h1>Table QR codes</h1>
+  <input id="base" aria-label="Menu link" placeholder="Menu link">
+  <button class="btn" id="print">Print / Save as PDF</button>
+  <a class="btn ghost" href="cashier.html">Back</a>
+</div>
+<div class="hint">Each table gets its own QR. Check that the link above is your real website address (the one customers will open), then print. Tip: laminate them.</div>
+<div class="grid" id="grid"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script type="module">
+import { CONFIG } from "./config.js";
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+document.documentElement.style.setProperty("--brand", CONFIG.cafe.color);
+document.documentElement.style.setProperty("--accent", CONFIG.cafe.accent);
+
+// default menu link = index.html next to this page
+const MENU_URL = new URL("index.html", location.href).href.split("#")[0];
+const baseInput = $("#base");
+baseInput.value = new URLSearchParams(location.search).get("base") || MENU_URL;
+
+function qrSvg(text) {
+  if (typeof qrcode !== "function") return null;
+  try {
+    const q = qrcode(0, "M");
+    q.addData(text);
+    q.make();
+    return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  } catch (e) { return null; }
+}
+
+function draw() {
+  const base = baseInput.value.trim() || MENU_URL;
+  let html = "";
+  for (let t = 1; t <= CONFIG.tables; t++) {
+    const url = base + (base.includes("?") ? "&" : "?") + "table=" + t;
+    const svg = qrSvg(url);
+    html += `<div class="poster">
+      <div class="cafe">${esc(CONFIG.cafe.name)}</div>
+      <div class="am">${esc(CONFIG.cafe.nameAm || "")}</div>
+      <div class="qr">${svg || `<div class="fallback">QR library did not load (check internet).<br>Link:<br>${esc(url)}</div>`}</div>
+      <div class="tbl">Table ${t}</div>
+      <div class="scan">Scan to see the menu & order</div>
+      <div class="sub">ለማዘዝ ስካን ያድርጉ</div>
+    </div>`;
+  }
+  $("#grid").innerHTML = html;
+}
+baseInput.addEventListener("input", draw);
+$("#print").addEventListener("click", () => window.print());
+draw();
+</script>
+</body>
+</html>
