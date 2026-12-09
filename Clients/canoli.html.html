@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cannoli Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F8EA;--ink:#1C2817;--mut:#5B6852;--a:#D2392D;--soft:#FBE2DE;--line:#D9E0C6;box-sizing:border-box}
+body[data-t=drink]{--a:#68762A;--soft:#E4ECC3}
+*{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Figtree,"Noto Sans Ethiopic",system-ui,sans-serif;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{background:var(--a);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 26px;position:relative;overflow:hidden;transition:background .5s}
+.top{display:flex;justify-content:flex-end}
+#lg{border:2px solid #fff;border-radius:99px;padding:3px 14px;font-weight:600;color:#fff}
+h1{font:800 clamp(64px,22vw,120px)/.9 "Bricolage Grotesque",sans-serif;margin:18px 0 10px;letter-spacing:-.03em;display:flex}
+h1 span{display:inline-block;animation:drop .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-14deg)}}
+#tag{margin:0 0 20px;font-size:18px;max-width:20ch}
+.shell{position:absolute;right:-30px;top:70px;width:230px;transform:rotate(8deg);opacity:.95}
+#tabs{display:inline-flex;background:rgba(0,0,0,.22);border-radius:99px;padding:4px;position:relative}
+#tabs button{padding:10px 26px;border-radius:99px;font:800 17px "Bricolage Grotesque","Noto Sans Ethiopic",sans-serif;color:#fff;transition:background .3s,color .3s}
+#tabs button.on{background:#fff;color:var(--a)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:7px 16px;border-radius:99px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+main{max-width:720px;margin:0 auto;padding:6px 18px}
+main.sw{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+section{scroll-margin-top:70px;padding-top:22px}
+h2{font:800 28px/1.1 "Bricolage Grotesque","Noto Sans Ethiopic",sans-serif;color:var(--a);margin:0 0 6px;padding-bottom:8px;border-bottom:3px solid var(--a)}
+.it{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line)}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-weight:600}
+.tx small{display:block;color:var(--mut);font-size:13.5px;line-height:1.35;margin-top:2px}
+.pr{font:800 18px "Bricolage Grotesque",sans-serif;color:var(--a);font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.ad,.st button{width:36px;height:36px;border-radius:50%;background:var(--a);color:#fff;font-size:22px;line-height:1;transition:transform .15s}
+.ad:active,.st button:active{transform:scale(.85)}
+.st{display:flex;align-items:center;gap:8px}
+.st b{min-width:1.2ch;text-align:center;font-weight:600}
+.st button{background:var(--soft);color:var(--ink)}
+.st button:last-child{background:var(--a);color:#fff}
+.fn{color:var(--mut);font-size:14px;margin:26px 0 8px;text-align:center}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:none;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px))}
+#bar.on{display:block}
+#sheet{max-width:720px;margin:0 auto 8px;background:#fff;border:2px solid var(--a);border-radius:18px;padding:14px 16px;display:none;max-height:50vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+#sheet.on{display:block;animation:in .25s ease both}
+.ln,.sm{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.sm{color:var(--mut)}
+.sm.t{color:var(--ink);font:800 20px "Bricolage Grotesque",sans-serif;border-top:1px dashed var(--line);margin-top:6px;padding-top:8px}
+#clr{color:var(--a);font-weight:600;margin-top:8px}
+#tg{max-width:720px;margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--a);color:#fff;border-radius:99px;padding:14px 22px;font-weight:600;font-size:17px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:background .5s}
+#tg strong{font:800 20px "Bricolage Grotesque",sans-serif}
+@media(max-width:420px){.shell{width:170px;right:-34px;top:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-t="food">
+<header class="hero">
+  <div class="top"><button id="lg" aria-label="Language">አማ</button></div>
+  <svg class="shell" viewBox="0 0 230 120" aria-hidden="true">
+    <g transform="rotate(-16 115 60)">
+      <rect x="30" y="30" width="170" height="60" fill="#E4A84F"/>
+      <path d="M50 30v60M72 30v60M94 30v60M116 30v60M138 30v60M160 30v60M182 30v60" stroke="#C78530" stroke-width="5"/>
+      <ellipse cx="30" cy="60" rx="17" ry="30" fill="#FFF4DA"/><ellipse cx="200" cy="60" rx="17" ry="30" fill="#FFF4DA"/>
+      <g fill="#8CA63A"><circle cx="26" cy="50" r="4"/><circle cx="33" cy="63" r="4"/><circle cx="24" cy="70" r="3"/><circle cx="198" cy="50" r="4"/><circle cx="205" cy="64" r="4"/><circle cx="196" cy="72" r="3"/></g>
+    </g>
+  </svg>
+  <h1 id="ti" aria-label="Cannoli"></h1>
+  <p id="tag"></p>
+  <div id="tabs" role="tablist"></div>
+</header>
+<nav id="chips" aria-label="Categories"></nav>
+<main id="list"></main>
+<div id="bar"><div id="sheet"></div><button id="tg"></button></div>
+<script>
+const D={food:[
+{k:"burger",en:"Burger",am:"በርገር",i:[
+"Addiction Burger|1087|Beef patty, topped chicken breast, fried egg, sliced cheese, tomato, lettuce. Served with French fries",
+"Triple Cheese Burger|1409|Three beef patties, three cheese slices, tomato, lettuce. Served with French fries",
+"Double Cheese Burger|1200|Two beef patties, two cheese slices, tomato, lettuce. Served with French fries",
+"Cheese Burger|817|Beef patty, sliced cheese, tomato, lettuce. Served with French fries",
+"Beef Burger|765|Beef patty, tomato, lettuce. Served with French fries",
+"BBQ Burger|857|Beef patty, sliced cheese, tomato, lettuce, BBQ sauce. Served with French fries",
+"Chicken Burger|896|Chicken breast patty, tomato, lettuce. Served with French fries",
+"Chicken Cheese Burger|948|Chicken breast patty, sliced cheese, tomato, lettuce. Served with French fries",
+"Double Chicken Cheese Burger|1487|Chicken patties, cheese, tomato, lettuce. Served with French fries"]},
+{k:"sandwich",en:"Sandwich",am:"ሳንድዊች",i:[
+"Beef Sandwich|904|Beef, sliced cheese, onion, tomato, lettuce, chili. Served with French fries",
+"Chicken Sandwich|1026|Chicken breast, sliced cheese, onion, tomato, lettuce, chili. Served with French fries",
+"Vegetable Sandwich|539|Seasonal cooked vegetables, onion, tomato, chili. Served with French fries",
+"Tuna Sandwich|826|Tuna, onion, tomato, lettuce, chili. Served with French fries",
+"French Fries|478|Selection of potato, oregano"]},
+{k:"pizza",en:"Pizza",am:"ፒዛ",i:[
+"Cannoli Pizza|1287|Marinated chicken breast, beef, tuna, boiled egg, mozzarella, pizza sauce, oregano, black olive",
+"Meat Lovers Pizza|1026|Beef, mozzarella, beef mortadella, pizza sauce, oregano",
+"Margarita Pizza|791|Mozzarella cheese, pizza sauce, oregano",
+"Chicken Pizza|1148|Marinated chicken breast, mozzarella, pizza sauce, oregano",
+"Al Tuna Pizza|974|Tuna, mozzarella, pizza sauce, oregano",
+"Vegetable Pizza|626|Seasonal cooked vegetables, onion, tomato, green pepper, oregano, black olive",
+"BBQ Chicken Pizza|1217|Marinated chicken, mozzarella, pizza sauce, BBQ sauce, oregano",
+"Tuna Pizza|948|Tuna, pizza sauce, onion, tomato, green pepper, oregano, black olive"]},
+{k:"wrap",en:"Wrap",am:"ራፕ",i:[
+"Beef Wrap|974|Beef, mozzarella, onion, tomato, lettuce, chili. Served with French fries",
+"Chicken Wrap|1183|Chicken breast, mozzarella, onion, tomato, lettuce, chili. Served with French fries",
+"Tuna Wrap|852|Tuna, mozzarella, onion, tomato, lettuce, chili. Served with French fries",
+"Vegetable Wrap|513|Seasonal cooked vegetables, onion, tomato, chili. Served with French fries"]},
+{k:"chicken",en:"Fried Chicken",am:"የተጠበሰ ዶሮ",i:[
+"Fried Chicken|1435|Fried chicken breast. Served with French fries and homemade sauce",
+"Fried Chicken Wing|957|5 pcs chicken wings. Served with French fries and homemade sauce",
+"Fried Chicken Nugget|1122|7 pcs marinated chicken. Served with French fries and homemade sauce",
+"Fried Chicken Leg|1250|3 pcs fried chicken leg. Served with French fries and homemade sauce",
+"Fried Chicken Sandwich|1087|Marinated fried chicken, tomato, lettuce. Served with homemade sauce and French fries"]},
+{k:"salad",en:"Salad",am:"ሰላጣ",i:[
+"Addiction Salad|825|Chicken, boiled egg, lettuce, tomato, onion, green pepper, carrot, mayonnaise sauce, dressing",
+"Avocado Salad|557|Avocado, strawberry, banana, lettuce, tomato, onion, green pepper, carrot, house dressing",
+"Tuna Salad|739|Tuna, lettuce, tomato, onion, green pepper, carrot, mayonnaise sauce"]},
+{k:"extra",en:"Extra",am:"ተጨማሪ",i:[
+"Extra Tuna|304","Extra Mozzarella Cheese|217","Extra Sliced Cheese|104","Extra Egg|57","Extra Mayonnaise|104","Extra Syrup|104","Extra Honey|70","Extra Bread|43"]},
+{k:"breakfast",en:"Breakfast",am:"ቁርስ",i:[
+"Plain Omelet|430|Egg omelet served with salad",
+"Omelet with Chicken & Cheese|738|Egg omelet, chicken breast, cheese, onion, tomato, green pepper. Served with salad",
+"Omelet with Beef & Cheese|643|Egg omelet, beef, cheese, onion, tomato, green pepper. Served with salad",
+"Scrambled Egg|470|Egg, onion, tomato, green pepper. Served with salad",
+"French Toast|430|Egg, strawberry, banana, syrup of your choice",
+"Oats Breakfast|513|Oats, milk, strawberry, banana, raisin, honey, flaxseed",
+"Beef Club Sandwich|817|Beef, boiled egg, cheese, lettuce, tomato. Served with French fries",
+"Chicken Club Sandwich|1000|Chicken breast, boiled egg, cheese, lettuce, tomato. Served with French fries",
+"Tuna Club Sandwich|739|Tuna, boiled egg, cheese, lettuce, tomato. Served with French fries",
+"Egg Sandwich|539|Egg, tomato, green pepper, onion. Served with French fries",
+"Avocado Toast|600|Avocado, onion, green pepper, tomato, toasted bread. Served with French fries",
+"Pancake|452|Pancake mix with syrup, strawberry, banana"]}
+],drink:[
+{k:"juice",en:"Fruit Juices",am:"ፍራፍሬ ጁስ",i:[
+"Cannoli Sweet Juice|478|Strawberry, banana, mango, papaya, peanut, milk",
+"Mango Juice|391","Strawberry Juice|391","Pineapple Juice|391","Papaya Juice|339","Avocado Juice|339","Watermelon Juice|339","Banana Juice|304","Mixed Juice|365","Plain Flax Juice|339","Flax with Banana|365","Flax with Papaya|365"]},
+{k:"mojito",en:"Mojito",am:"ሞጂቶ",i:[
+"Strawberry Mojito|304","Pineapple Mojito|304","Watermelon Mojito|304","Cinnamon Mojito|304","Mint Mojito|304","Classic Mojito|304","Ginger Mojito|304"]},
+{k:"iced",en:"Iced Drinks",am:"ቀዝቃዛ መጠጦች",i:[
+"Iced Latte|252","Iced Fasting Latte|391","Iced Mocha|278","Iced Coffee|183","Iced Caramel Latte|313","Iced Tea|109"]},
+{k:"shake",en:"Milkshakes",am:"ሚልክሼክ",i:[
+"Strawberry Milkshake|391","Caramel Milkshake|409","Vanilla Milkshake|391","Chocolate Milkshake|391","Oreo Milkshake|426"]},
+{k:"soft",en:"Soft Drinks",am:"ለስላሳ መጠጦች",i:[
+"Soft Drink|104","Ambo Water|70","Water 0.5 L|57"]},
+{k:"hot",en:"Hot Drinks",am:"ትኩስ መጠጦች",i:[
+"Macchiato Small|143","Macchiato Large|209","Cafe Latte|209","Steamed Milk|165","Hot Chocolate|217","Hot Mocha|257","Hot Caramel|235","Cappuccino|217","Caramel Latte Small|217","Caramel Latte Large|296","Fasting Macchiato Small|252","Fasting Macchiato Large|304","Coffee Small|104","Coffee Large|183","Espresso|104","Americano|104","Tea with Coffee|113","Tea|65","Special Tea|235","Ginger Tea|83","Flavored Tea|74","Lewuz Tea Small|104","Lewuz Tea Large|165"]},
+{k:"take",en:"Takeaway",am:"ለመውሰድ",i:[
+"Juice Takeaway Cup|26","Coffee Takeaway Cup|22","Pizza Takeaway Box|61","Aluminum Foil|61","Burger Box|43"]}
+]};
+const L={en:{food:"Foods",drink:"Drinks",tag:"Burgers, pizza, juices & coffee",vat:"Prices are in birr, exclusive of 15% VAT.",sub:"Subtotal",v:"VAT 15%",tot:"Total",clr:"Clear bill",bill:"Your bill",it:"items",cur:"ETB",emp:"Tap + on any item to add it."},
+am:{food:"ምግብ",drink:"መጠጦች",tag:"በርገር፣ ፒዛ፣ ጁስ እና ቡና",vat:"ዋጋዎች በብር ሲሆኑ 15% ተ.እ.ታ አያካትቱም።",sub:"ንዑስ ድምር",v:"ተ.እ.ታ 15%",tot:"ድምር",clr:"አጽዳ",bill:"የእርስዎ ሂሳብ",it:"ዕቃዎች",cur:"ብር",emp:"ለመጨመር + ይጫኑ።"}};
+const S={t:"food",l:"en",c:{},o:false},M={},$=s=>document.querySelector(s),fmt=n=>n.toLocaleString("en-US");
+for(const t in D)D[t].forEach(s=>s.i.forEach((r,j)=>{const[n,p,d]=r.split("|");M[s.k+j]={n,p:+p,d}}));
+$("#ti").innerHTML=[..."Cannoli"].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join("");
+function draw(sw){
+  const T=L[S.l];document.body.dataset.t=S.t;document.documentElement.lang=S.l;
+  $("#tabs").innerHTML=["food","drink"].map(k=>`<button role="tab" aria-selected="${S.t==k}" class="${S.t==k?"on":""}" data-t="${k}">${T[k]}</button>`).join("");
+  $("#tag").textContent=T.tag;$("#lg").textContent=S.l=="en"?"አማ":"EN";
+  const secs=D[S.t];
+  $("#chips").innerHTML=secs.map(s=>`<a href="#${s.k}">${s[S.l]}</a>`).join("");
+  $("#list").innerHTML=secs.map(s=>`<section id="${s.k}"><h2>${s[S.l]}</h2>`+s.i.map((_,j)=>{
+    const id=s.k+j,m=M[id],q=S.c[id]||0;
+    return `<div class="it"><div class="tx"><b>${m.n}</b>${m.d?`<small>${m.d}</small>`:""}</div><div class="pr">${fmt(m.p)}</div>`+
+    (q?`<div class="st"><button data-i="${id}" data-d="-1" aria-label="Remove one ${m.n}">−</button><b>${q}</b><button data-i="${id}" data-d="1" aria-label="Add one ${m.n}">+</button></div>`
+      :`<button class="ad" data-i="${id}" data-d="1" aria-label="Add ${m.n}">+</button>`)+`</div>`}).join("")+`</section>`).join("")+`<p class="fn">${T.vat}</p>`;
+  const main=$("#list");main.classList.remove("sw");if(sw){void main.offsetWidth;main.classList.add("sw")}
+  bill();
+}
+function bill(){
+  const T=L[S.l],ids=Object.keys(S.c),n=ids.reduce((a,i)=>a+S.c[i],0),sub=ids.reduce((a,i)=>a+S.c[i]*M[i].p,0),vat=Math.round(sub*.15);
+  $("#bar").classList.toggle("on",n>0);
+  if(!n){S.o=false}
+  $("#tg").innerHTML=`<span>${T.bill} · ${n} ${T.it}</span><strong>${fmt(sub+vat)} ${T.cur}</strong>`;
+  const sh=$("#sheet");sh.classList.toggle("on",S.o&&n>0);
+  sh.innerHTML=ids.map(i=>`<div class="ln"><span>${S.c[i]} × ${M[i].n}</span><span>${fmt(S.c[i]*M[i].p)}</span></div>`).join("")+
+   `<div class="sm"><span>${T.sub}</span><span>${fmt(sub)}</span></div><div class="sm"><span>${T.v}</span><span>${fmt(vat)}</span></div><div class="sm t"><span>${T.tot}</span><span>${fmt(sub+vat)} ${T.cur}</span></div><button id="clr">${T.clr}</button>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.t){if(b.dataset.t!=S.t){S.t=b.dataset.t;draw(true);scrollTo({top:0})}}
+  else if(b.id=="lg"){S.l=S.l=="en"?"am":"en";draw()}
+  else if(b.dataset.i){const i=b.dataset.i,q=(S.c[i]||0)+ +b.dataset.d;q>0?S.c[i]=q:delete S.c[i];draw()}
+  else if(b.id=="tg"){S.o=!S.o;bill()}
+  else if(b.id=="clr"){S.c={};S.o=false;draw()}
+});
+draw();
+</script>
+</body>
+</html>
