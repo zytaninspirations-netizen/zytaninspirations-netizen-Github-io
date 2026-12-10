@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e4d30">
+<title>Juice &amp; Bowl Menu</title>
+<style>
+:root{--wine:#1e4d30;--wine2:#3f8456;--butter:#ffe08a;--cream:#f5f9f0;--card:#fffdf6;--orange:#d9660f;--ink:#2a1a14;--mute:#7c6a5e;--green:#3d7a46}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Ethiopic","Abyssinica SIL",Nyala,sans-serif;background:var(--cream);color:var(--ink);line-height:1.4;padding-bottom:92px}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.serif{font-family:Georgia,"Times New Roman","Noto Serif Ethiopic",serif}
+header{background:radial-gradient(circle at 85% 0,var(--wine2),var(--wine) 70%);color:var(--cream);padding:22px 16px 30px;position:relative;overflow:hidden;border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{width:58px;height:58px;border-radius:50%;border:2px solid var(--butter);display:grid;place-items:center;color:var(--butter);font-weight:700;font-size:21px;overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:cover}
+.pill{background:rgba(255,255,255,.12);color:var(--cream);padding:9px 14px;border-radius:99px;font-size:13px;font-weight:600}
+h1{font-size:clamp(40px,13vw,64px);color:var(--butter);margin-top:14px;font-style:italic;line-height:1;position:relative;z-index:1}
+header p{margin-top:8px;font-size:15px;max-width:230px;position:relative;z-index:1}
+.art{position:absolute;right:-8px;bottom:-24px;width:140px;opacity:.97}
+.spin{transform-origin:100px 100px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.bar{position:sticky;top:0;z-index:20;background:rgba(245,249,240,.97);padding:10px 0 8px;border-bottom:1px solid #d8e6d0}
+.search{margin:0 12px 8px;display:block;width:calc(100% - 24px);padding:12px 16px;border-radius:14px;border:1.5px solid #cfe0c6;background:#fff;font-size:16px;outline-color:var(--orange)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:9px 15px;border-radius:99px;background:#e3efdc;color:var(--wine);font-weight:700;font-size:14px}
+.tab.on{background:var(--wine);color:var(--butter)}
+main{max-width:760px;margin:0 auto;padding:0 12px}
+h2{font-size:23px;color:var(--wine);margin:26px 2px 12px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+h2 small{font-size:15px;color:var(--orange);font-style:normal}
+.grid{display:grid;gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.item{display:flex;gap:11px;background:var(--card);border:1px solid #e0ead8;border-radius:18px;padding:10px;text-align:left;width:100%;color:inherit;box-shadow:0 3px 10px rgba(30,77,48,.06);content-visibility:auto;contain-intrinsic-size:auto 100px}
+.item:active{transform:scale(.98)}
+.ph{width:66px;height:66px;border-radius:14px;flex:none;background:linear-gradient(135deg,var(--butter),#f0b75a);display:grid;place-items:center;font-size:30px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}
+.name{font-weight:750;font-size:15.5px}
+.am{font-size:13.5px;color:var(--wine2)}
+.desc{font-size:12px;color:var(--mute);margin-top:2px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px}
+.price{font-weight:800;color:var(--orange);font-size:16px}
+.add{background:var(--wine);color:var(--butter);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+.fast{display:inline-block;background:#e4f1df;color:var(--green);font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:5px}
+.combo .item{background:linear-gradient(140deg,var(--wine),var(--wine2));color:var(--cream);border:2px solid var(--butter)}
+.combo .am,.combo .desc,.combo .price{color:var(--butter)}
+.combo .add{background:var(--butter);color:var(--wine)}
+.combo .grid{grid-template-columns:1fr}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.note{margin:24px 0;text-align:center;font-size:13px;background:#f8ecc0;border-radius:14px;padding:12px;color:var(--wine)}
+.box{background:var(--card);border:1px solid #e0ead8;border-radius:18px;padding:16px;margin:16px 0}
+.box h3{color:var(--wine);margin-bottom:8px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;padding:13px;border-radius:14px;font-weight:800;background:var(--wine);color:var(--butter);margin-top:9px}
+.btn.alt{background:var(--orange);color:#fff}
+.btn.line{background:transparent;border:2px solid var(--wine);color:var(--wine)}
+#cartBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:736px;margin:0 auto;z-index:30;background:var(--orange);color:#fff;border-radius:18px;padding:15px 18px;display:flex;justify-content:space-between;font-weight:800;box-shadow:0 10px 25px rgba(30,77,48,.35)}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(8,30,16,.6);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:var(--cream);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{background:#e0ead8;color:var(--wine);border-radius:99px;width:38px;height:38px;font-size:18px;flex:none}
+.line-item{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px dashed #bcd3b2}
+.line-item div:first-child{flex:1;min-width:0;font-weight:700;font-size:14px}
+.line-item span{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.qty{display:flex;align-items:center;gap:7px}
+.qty button{width:34px;height:34px;border-radius:10px;background:var(--wine);color:var(--butter);font-size:19px}
+.qty .del{background:#f6d5c8;color:#a42b12;font-size:15px}
+.total{display:flex;justify-content:space-between;font-size:21px;font-weight:900;margin:14px 0 4px;color:var(--wine)}
+/* Zaytan ad */
+.ad{margin:34px -12px 0;background:linear-gradient(135deg,#12091f,#3a1470);color:#fff;padding:30px 18px;text-align:center}
+.ad b{display:inline-block;background:#c6ff3d;color:#14100a;font-size:30px;padding:4px 16px;border-radius:12px;transform:rotate(-3deg);margin:10px 0}
+.ad h3{font-size:22px;line-height:1.3}
+.ad .contacts{margin:18px auto 0;max-width:340px;display:grid;gap:8px}
+.ad a{display:block;color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:12px;border-radius:12px;font-weight:700}
+.ad footer{margin-top:18px;font-size:13px;opacity:.85}
+.ad footer a{display:inline;background:none;border:0;padding:0;color:#c6ff3d;text-decoration:underline}
+/* QR and poster */
+#qr{display:flex;justify-content:center;margin:14px 0;min-height:20px;text-align:center}
+#qr img,#qr canvas{max-width:220px;height:auto}
+#posterView{position:fixed;inset:0;z-index:60;background:#10271a;overflow:auto;display:none;padding:14px}
+#posterView.open{display:block}
+.tools{max-width:420px;margin:0 auto 12px;display:flex;gap:8px}
+.tools>*{flex:1;border-radius:12px;padding:11px;font-weight:700;background:var(--butter);color:var(--wine);border:0;min-width:0}
+.poster{max-width:420px;margin:0 auto;aspect-ratio:210/297;background:var(--wine);border:10px solid var(--butter);border-radius:8px;color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:18px}
+.poster h1{margin:0;font-size:clamp(38px,12vw,58px)}
+.poster .frame{background:#fff;padding:12px;border-radius:18px;width:66%;display:flex;justify-content:center;color:#000;font-size:12px;word-break:break-all}
+.poster .frame img,.poster .frame canvas{width:100%!important;height:auto!important}
+.poster .scan{background:var(--orange);padding:10px 18px;border-radius:99px;font-weight:800;font-size:17px}
+@media print{
+ body{padding:0;background:#fff}
+ body>*:not(#posterView){display:none!important}
+ #posterView{display:block!important;position:static;padding:0;background:#fff;overflow:visible}
+ .tools{display:none}
+ .poster{max-width:none;width:100%;height:96vh;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .poster .frame{width:62%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo serif" id="logo">J&amp;B</div>
+    <button class="pill" onclick="openQR()">▦ Get QR</button>
+  </div>
+  <h1 class="serif">Juice<br>&amp; Bowl</h1>
+  <p>Fresh juice, bowls &amp; good food<br>ትኩስ ጭማቂ፣ ሰላጣ እና ምግብ</p>
+  <svg class="art" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M118 62L140 8h24" stroke="#ffd45a" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M88 55h72l-10 100h-52z" fill="#ffb32c"/>
+    <circle cx="60" cy="105" r="24" fill="#e84a5f"/><circle cx="95" cy="98" r="26" fill="#8cc63f"/><circle cx="130" cy="112" r="22" fill="#ff8a3d"/>
+    <path d="M25 110h150c-4 45-35 70-75 70s-71-25-75-70z" fill="#fff"/>
+    <path d="M30 128h140" stroke="#4f9a63" stroke-width="7"/>
+  </svg>
+</header>
+
+<div class="bar">
+  <input class="search" id="search" type="search" placeholder="Search menu · ምግብ ይፈልጉ" autocomplete="off" aria-label="Search menu">
+  <nav class="tabs" id="tabs"></nav>
+</div>
+
+<main>
+  <div id="menu"></div>
+  <section class="box">
+    <h3>Juice &amp; Bowl</h3>
+    <div id="cafeInfo"></div>
+    <button class="btn line" onclick="openQR()">▦ Get QR &amp; Poster</button>
+  </section>
+
+  <section class="ad">
+    <h3>Want your own QR menu like this?</h3>
+    <b>Get 73% OFF</b>
+    <h3>Order today!</h3>
+    <div class="contacts">
+      <a href="https://zaytan.site" target="_blank" rel="noopener">🌐 Website: zaytan.site</a>
+      <a href="https://t.me/ZAYTANS" target="_blank" rel="noopener">✈️ Telegram: @ZAYTANS</a>
+      <a href="https://wa.me/251923231497" target="_blank" rel="noopener">💬 WhatsApp: +251923231497</a>
+      <a href="tel:+251923231497">📞 Call: +251923231497</a>
+    </div>
+    <footer>Developed by Zaytan Inspirations<br>Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Zaki</a></footer>
+  </section>
+</main>
+
+<button id="cartBar" onclick="openSheet('cart')"><span id="cartCount">🧾 My order (0)</span><span id="cartTotal">0 Birr</span></button>
+
+<div class="sheet" id="cart"><div class="panel">
+  <div class="head"><h3>Your order · ትዕዛዝዎ</h3><button class="x" onclick="closeSheet('cart')" aria-label="Close">✕</button></div>
+  <div id="lines"></div>
+  <div class="total"><span>Total · ድምር</span><span id="sheetTotal">0 Birr</span></div>
+  <div id="actions"></div>
+</div></div>
+
+<div class="sheet" id="qrSheet"><div class="panel">
+  <div class="head"><h3>Menu QR code</h3><button class="x" onclick="closeSheet('qrSheet')" aria-label="Close">✕</button></div>
+  <div id="qr"></div>
+  <button class="btn" onclick="openPoster()">🖨️ Printable poster</button>
+</div></div>
+
+<div id="posterView">
+  <div class="tools">
+    <button onclick="document.getElementById('posterView').classList.remove('open')">← Back</button>
+    <select id="paper" aria-label="Paper size" onchange="setPaper(this.value)"><option>A4</option><option>A5</option></select>
+    <button onclick="window.print()">Print / PDF</button>
+  </div>
+  <div class="poster">
+    <div><h1 class="serif">Juice &amp; Bowl</h1></div>
+    <div class="frame" id="posterQR"></div>
+    <div class="scan">Scan to see the menu<br>ምናሌውን ለማየት ስካን ያድርጉ</div>
+    <div style="font-size:30px">🥭 🥗 🍔 ☕</div>
+  </div>
+</div>
+<style id="pageSize">@page{size:A4;margin:8mm}</style>
+
+<script>
+/* ====== EDIT THESE ====== */
+const MENU_URL = "";   // your online menu link, e.g. "https://zaytan.site/juicebowl.html"
+const PHONE    = "";   // restaurant phone, e.g. "+2519XXXXXXXX"
+const TELEGRAM = "";   // restaurant Telegram username without @
+const ADDRESS  = "";   // e.g. "Bole, Addis Ababa"
+const HOURS    = "";   // e.g. "7:00 AM - 10:00 PM"
+const MAP_LINK = "";   // Google Maps link
+const LOGO     = "";   // logo image file or link
+/* Add a photo: put the link as the 5th value of an item, e.g. ["Shiro","ሽሮ","...",300,"shiro.jpg"] */
+
+/* Item: [English, Amharic, description, price, photo, fasting] */
+const MENU = [
+ {id:"juice",en:"Fresh Juice",am:"ጭማቂ",icon:"🥭",items:[
+  ["Avocado","አቮካዶ","",200],
+  ["Papaya","ፓፓያ","",200],
+  ["Mango","ማንጎ","",250],
+  ["Mango with Granola","ማንጎ በግራኖላ","",300],
+  ["Lemon","ሎሚ","",200],
+  ["Pineapple","አናናስ","",250],
+  ["Orange","ብርቱካን","",300],
+  ["Strawberry","ስትሮበሪ","",300],
+  ["Watermelon","ሀባብ","",250],
+  ["Flax Juice","ተልባ","",200],
+  ["Special Juice","ስፔሻል ጁስ","",300]
+ ]},
+ {id:"detox",en:"Detox Juice",am:"ዲቶክስ ጁስ",icon:"🥒",items:[
+  ["Cucumber Splash","ኪያር ጁስ","",300],
+  ["Ginger Boost","ዝንጅብል ቡስት","",300],
+  ["Red Boost","የቀይስር ጁስ","",300],
+  ["J&B Detox","ጄ ኤንድ ቢ ዲቶክስ","",300]
+ ]},
+ {id:"bulk",en:"Bulky Juice & Shakes",am:"ክብደት መጨመሪያ ጁስና ሼኮች",icon:"🥤",items:[
+  ["Avocado Shake","አቮካዶ ሼክ","",300],
+  ["Mango Shake","ማንጎ ሼክ","",300],
+  ["Milk Shake","ሚልክ ሼክ","",300],
+  ["Power Blend","ፓወር ብሌንድ","",350],
+  ["Dates Shake","የቴምር ሼክ","",350],
+  ["Chocolate Shake","የቾኮሌት ሼክ","",350],
+  ["Oats Energy","የአጃ ኢነርጂ","",450],
+  ["Berry Bulk","ቤሪ በልክ","",380]
+ ]},
+ {id:"salad",en:"Salad & Bowls",am:"ሰላጣ",icon:"🥗",items:[
+  ["Mixed Salad","ድብልቅ ሰላጣ","",350],
+  ["Fruit Punch","ፍሩት ፓንች","",350],
+  ["Bowl Salad","ቦውል ሰላጣ","",600],
+  ["Special Bowl Salad","ስፔሻል ቦውል ሰላጣ","",1000]
+ ]},
+ {id:"ice",en:"Iced Drinks",am:"ቀዝቃዛ መጠጦች",icon:"🧊",items:[
+  ["Iced Coffee","አይስ ኮፊ","",120],
+  ["Iced Latte","አይስ ላቴ","",150],
+  ["Iced Vanilla Latte","አይስ ቫኒላ ላቴ","",180],
+  ["Iced Caramel Latte","አይስ ካራሜል ላቴ","",180],
+  ["Frappuccino","ፍራፑቺኖ","",330]
+ ]},
+ {id:"fbreak",en:"Fasting Breakfast",am:"የጾም ቁርስ",icon:"🫘",items:[
+  ["Ful","ፉል","",300,"",1],
+  ["Ful with Avocado","ፉል በአቮካዶ","",350,"",1],
+  ["Bread Firfir","ዳቦ ፍርፍር","",null,"",1],
+  ["Kinche","ቅንጨ","",300,"",1],
+  ["Chechebsa","ጨጨብሳ","",300,"",1],
+  ["Teff Chechebsa","የጤፍ ጨጨብሳ","",350,"",1],
+  ["Bula","ቡላ","",300,"",1],
+  ["Dirkosh","ድርቆሽ","",300,"",1],
+  ["Avocado Silis","አቮካዶ ስልስ","",300,"",1],
+  ["Half-half Kinche / Chechebsa","ሀፍሀፍ ቅንጨ/ጨጨብሳ","",300,"",1],
+  ["Half-half Firfir / Pasta","ሀፍሀፍ ፍርፍር/ፓስታ","",300,"",1]
+ ]},
+ {id:"break",en:"Breakfast",am:"የፍስክ ቁርስ",icon:"🍳",items:[
+  ["Scrambled Egg","እንቁላል ፍርፍር","",250],
+  ["Egg with Meat","እንቁላል በስጋ","",350],
+  ["Egg Curry","እንቁላል ከሪ","",350],
+  ["Full Sposh","ፉል ስፖሽ","",430],
+  ["Quanta Firfir","ቋንጣ ፍርፍር","",450],
+  ["Dirkosh with Quanta","ድርቆሽ በቋንጣ","",650],
+  ["Normal Bula","ኖርማል ቡላ","",300],
+  ["Special Bula","ስፔሻል ቡላ","",450],
+  ["Special Kinche","ስፔሻል ቅንጨ","",400],
+  ["Oats","አጃ","",500],
+  ["Special Firfir","ስፔሻል ፍርፍር","",300]
+ ]},
+ {id:"flunch",en:"Fasting Lunch",am:"የጾም ምሳ",icon:"🌿",items:[
+  ["Injera Firfir","እንጀራ ፍርፍር","",250,"",1],
+  ["Shiro Fesses","ሽሮ ፈሰስ","",250,"",1],
+  ["Pasta with Sauce","ፓስታ በሶጎ","",250,"",1],
+  ["Pasta with Vegetables","ፓስታ በአትክልት","",250,"",1],
+  ["Dirkosh Firfir","ድርቆሽ ፍርፍር","",300,"",1],
+  ["Agelgil (Fasting)","የጾም አገልግል","",600,"",1],
+  ["Lentils in Pot","ምስር በድስት","",400,"",1],
+  ["Tegabino","ተጋቢኖ","",300,"",1],
+  ["Tomato Silis","ቲማቲም ስልስ","",250,"",1],
+  ["Telba Fitfit","ተልባ ፍትፍት","",250,"",1],
+  ["Suf Fitfit","ሱፍ ፍትፍት","",250,"",1],
+  ["Rice with Vegetables","ሩዝ በአትክልት","",400,"",1],
+  ["Cooked Vegetables","የበሰለ አትክልት","",450,"",1]
+ ]},
+ {id:"lunch",en:"Lunch",am:"የፍስክ ምሳ",icon:"🍲",items:[
+  ["Tibs","ጥብስ","",500],
+  ["Dulet","ዱለት","",450],
+  ["Tibs Firfir","ጥብስ ፍርፍር","",400],
+  ["Quanta with Shiro","ቋንጣ በሽሮ","",480],
+  ["Shiro with Ayib","ሽሮ በአይብ","",300],
+  ["Dirkosh with Quanta (Lunch)","ድርቆሽ በቋንጣ","",550],
+  ["Special Taba","ስፔሻል ጣባ","",600],
+  ["Doro Firfir","ዶሮ ፍርፍር","",450],
+  ["Pasta with Meat","ፓስታ በስጋ","",350],
+  ["Cooked Vegetables with Meat","የበሰለ አትክልት በስጋ","",550],
+  ["Minchet","ምንቸት","",450],
+  ["Agelgil","አገልግል","",750]
+ ]},
+ {id:"grill",en:"Grill & Mains",am:"ግሪል እና ዋና ምግቦች",icon:"🍗",items:[
+  ["Grilled Chicken","ግሪልድ ቺክን","",750],
+  ["BBQ Chicken","ባርባኪው ቺክን","",750],
+  ["Chicken Kebab","ቺክን ካባብ","",750],
+  ["Beef Rice","ቢፍ በሩዝ","",500],
+  ["Chicken Rice","ሩዝ በቺክን","",500],
+  ["Lasagna","ላዛኛ","",800],
+  ["Fish Cutlet","አሳ ኮተሌት","",550],
+  ["Fish Goulash","የአሳ ጉላሽ","",550]
+ ]},
+ {id:"pizza",en:"Pizza",am:"ፒዛ",icon:"🍕",items:[
+  ["Vegetable Pizza","አትክልት ፒዛ","",600],
+  ["Margherita Pizza","ማርጋሪታ ፒዛ","",600],
+  ["Chicken Pizza","ቺክን ፒዛ","",800],
+  ["Pepperoni Pizza","ፔፐሮኒ ፒዛ","",null],
+  ["Special Pizza","ስፔሻል ፒዛ","",1000]
+ ]},
+ {id:"sand",en:"Sandwich & Fetira",am:"ሳንዱች እና ፈጢራ",icon:"🥪",items:[
+  ["Fetira","ፈጢራ","",300],
+  ["Egg Sandwich","እንቁላል ሳንዱች","",300],
+  ["Club Sandwich","ክለብ ሳንዱች","",550],
+  ["Steak Sandwich","የስቴክ ሳንድዊች","",700]
+ ]},
+ {id:"wrap",en:"Wraps",am:"ራፕ",icon:"🌯",items:[
+  ["Vegetable Wrap","የአትክልት ራፕ","",400],
+  ["Chicken Wrap","ቺክን ራፕ","",650],
+  ["Beef Wrap","ቢፍ ራፕ","",600]
+ ]},
+ {id:"burger",en:"Burgers",am:"በርገር",icon:"🍔",items:[
+  ["BBQ Burger","ባርባኪው በርገር","",700],
+  ["Beef Burger","ቢፍ በርገር","",600],
+  ["Chicken Burger","ቺክን በርገር","",750],
+  ["Cheese Burger","ቺዝ በርገር","",700],
+  ["Chips","ቺፕስ","",200]
+ ]},
+ {id:"hot",en:"Hot Drinks",am:"ትኩስ መጠጦች",icon:"☕",items:[
+  ["Milk","ወተት","",70],
+  ["Tea","ሻይ","",40],
+  ["Coffee","ቡና","",40],
+  ["Coffee with Tea","ቡና በሻይ","",50],
+  ["Milk with Coffee","ወተት በቡና","",100],
+  ["Lemon Tea","ሎሚ ሻይ","",50],
+  ["Ginger Tea","ዝንጅብል ሻይ","",50],
+  ["Qishir / Ginger Tea","ቀሽር/ዝንጅብል ሻይ","",50],
+  ["Peanut Tea","ለውዝ","",70],
+  ["Special Tea","ስፔሻል ሻይ","",null]
+ ]},
+ {id:"soft",en:"Water & Soft Drinks",am:"ውሃ እና ለስላሳ",icon:"💧",items:[
+  ["Water 2 Litre","ውሃ 2 ሊትር","",75],
+  ["Water 1 Litre","ውሃ 1 ሊትር","",60],
+  ["Water ½ Litre","ውሃ ½ ሊትር","",50],
+  ["Soft Drink","ለስላሳ","",75]
+ ]},
+ {id:"extra",en:"Extras & Takeaway",am:"ተጨማሪ እና መያዣ",icon:"➕",items:[
+  ["Egg","እንቁላል","",30],
+  ["Injera","እንጀራ","",20],
+  ["Bread","ዳቦ","",25],
+  ["Ketchup","ካቻፕ","",30],
+  ["Honey","ማር","",30],
+  ["Avocado (Extra)","አቮካዶ","",50],
+  ["Burger Box","በርገር ቦክስ","",50],
+  ["Pizza Box","ፒዛ ቦክስ","",50]
+ ]}
+];
+
+const $ = id => document.getElementById(id);
+const ALL = {};
+MENU.forEach(c => c.items.forEach((it,i) => {
+  ALL[c.id+i] = {id:c.id+i,en:it[0],am:it[1],desc:it[2],price:it[3],img:it[4],fast:!!it[5],icon:c.icon,cat:c.id};
+}));
+let order = {}, active = "all";
+try { const s = JSON.parse(localStorage.getItem("juicebowl_order")||"{}"); for (const k in s) if (ALL[k] && s[k]>0) order[k]=s[k]; } catch(e){}
+
+const money = n => n.toLocaleString("en-US") + " Birr";
+
+function tabs(){
+  const list = [{id:"all",en:"All"},{id:"fasting",en:"🌿 Fasting · ጾም"}].concat(MENU);
+  $("tabs").innerHTML = list.map(c => `<button class="tab${c.id===active?" on":""}" data-tab="${c.id}">${c.icon?c.icon+" ":""}${c.en}</button>`).join("");
+}
+function render(){
+  const q = $("search").value.trim().toLowerCase();
+  let html = "";
+  MENU.forEach(c => {
+    if (active!=="all" && active!=="fasting" && active!==c.id) return;
+    const items = c.items.map((_,i)=>ALL[c.id+i]).filter(x =>
+      (active!=="fasting" || x.fast) &&
+      (!q || (x.en+" "+x.am+" "+x.desc+" "+c.en+" "+c.am).toLowerCase().includes(q)));
+    if (!items.length) return;
+    html += `<section class="${c.id==="combo"?"combo":""}"><h2 class="serif">${c.en} <small>${c.am}</small></h2><div class="grid">` +
+      items.map(x => `<button class="item" data-add="${x.id}">
+        <div class="ph">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:x.icon}</div>
+        <div class="info"><div class="name">${x.en}${x.fast?'<span class="fast">ጾም</span>':""}</div><div class="am">${x.am}</div>
+        ${x.desc?`<div class="desc">${x.desc}</div>`:""}
+        <div class="row">${x.price===null
+          ? '<span class="price">Ask staff · ይጠይቁ</span>'
+          : `<span class="price">${money(x.price)}</span><span class="add" id="a-${x.id}">${order[x.id]?"✓ "+order[x.id]:"+ Add"}</span>`}</div></div></button>`).join("") +
+      "</div></section>";
+  });
+  $("menu").innerHTML = html || '<p class="empty">Nothing found · ምንም አልተገኘም</p>';
+}
+function totals(){
+  let n=0,t=0;
+  for (const k in order){ n+=order[k]; t+=order[k]*ALL[k].price; }
+  return {n,t};
+}
+function change(id,d){
+  if (ALL[id].price===null) return;
+  const q = d===0 ? 0 : (order[id]||0)+d;
+  if (q>0) order[id]=q; else delete order[id];
+  try { localStorage.setItem("juicebowl_order",JSON.stringify(order)); } catch(e){}
+  const b = $("a-"+id); if (b) b.textContent = order[id] ? "✓ "+order[id] : "+ Add";
+  drawCart();
+}
+function orderText(){
+  return "Juice & Bowl order:\n" + Object.keys(order).map(k => `${order[k]} x ${ALL[k].en} = ${money(order[k]*ALL[k].price)}`).join("\n") + "\nTotal: " + money(totals().t);
+}
+function drawCart(){
+  const {n,t} = totals();
+  $("cartCount").textContent = `🧾 My order (${n})`;
+  $("cartTotal").textContent = money(t);
+  $("sheetTotal").textContent = money(t);
+  $("lines").innerHTML = n ? Object.keys(order).map(k => `<div class="line-item"><div>${ALL[k].en}<span>${ALL[k].am} · ${money(order[k]*ALL[k].price)}</span></div>
+    <div class="qty"><button data-id="${k}" data-d="-1" aria-label="Less">−</button><b>${order[k]}</b><button data-id="${k}" data-d="1" aria-label="More">+</button><button class="del" data-id="${k}" data-d="0" aria-label="Remove">🗑</button></div></div>`).join("")
+    : '<p class="empty">Tap a dish to add it · ለመጨመር ይንኩ</p>';
+  let a = "";
+  if (n){
+    if (PHONE) a += `<a class="btn alt" href="tel:${PHONE}">📞 Call to Order</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${PHONE.replace(/\D/g,"")}?text=${encodeURIComponent(orderText())}">Send on WhatsApp</a>`;
+    if (TELEGRAM) a += `<a class="btn" target="_blank" rel="noopener" href="https://t.me/${TELEGRAM}?text=${encodeURIComponent(orderText())}">Send on Telegram</a>`;
+    if (!PHONE && !TELEGRAM) a += `<p class="note">🙋 Show this order to your waiter<br>ይህንን ትዕዛዝ ለአስተናጋጅ ያሳዩ</p>`;
+    a += `<button class="btn line" data-clear="1">Clear order</button>`;
+  }
+  $("actions").innerHTML = a;
+}
+function openSheet(id){ $(id).classList.add("open"); }
+function closeSheet(id){ $(id).classList.remove("open"); }
+
+/* QR */
+function menuLink(){ return MENU_URL || (location.protocol.startsWith("http") ? location.href.split("#")[0] : ""); }
+function loadLib(){
+  return new Promise((ok,no) => {
+    if (window.QRCode) return ok();
+    const s=document.createElement("script");
+    s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+    s.onload=ok; s.onerror=()=>{s.remove();no();};
+    document.head.appendChild(s);
+  });
+}
+function drawQR(box){
+  const url = menuLink();
+  box.innerHTML = "";
+  if (!url){ box.textContent = "Put the menu online and set MENU_URL to get the QR code."; return; }
+  loadLib().then(()=>{ box.innerHTML=""; new QRCode(box,{text:url,width:600,height:600,correctLevel:QRCode.CorrectLevel.M}); })
+  .catch(()=>{
+    const img=new Image();
+    img.alt="Menu QR code";
+    img.onerror=()=>{ box.textContent="QR could not load. Check internet. Link: "+url; };
+    img.src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=10&data="+encodeURIComponent(url);
+    box.appendChild(img);
+  });
+}
+function openQR(){ openSheet("qrSheet"); drawQR($("qr")); }
+function openPoster(){ closeSheet("qrSheet"); $("posterView").classList.add("open"); drawQR($("posterQR")); }
+function setPaper(v){ $("pageSize").textContent = `@page{size:${v};margin:8mm}`; }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab],[data-add],[data-d],[data-clear]");
+  if (t){
+    if (t.dataset.tab){
+      active=t.dataset.tab; tabs(); render();
+      document.querySelector(".tab.on").scrollIntoView({inline:"center",block:"nearest"});
+      window.scrollTo({top:document.querySelector("header").offsetHeight});
+    } else if (t.dataset.add) change(t.dataset.add,1);
+    else if (t.dataset.d) change(t.dataset.id,+t.dataset.d);
+    else { order={}; try{localStorage.removeItem("juicebowl_order");}catch(x){} drawCart(); render(); }
+  }
+  if (e.target.classList.contains("sheet")) e.target.classList.remove("open");
+});
+$("search").addEventListener("input", render);
+
+if (LOGO) $("logo").innerHTML = `<img src="${LOGO}" alt="Juice & Bowl logo">`;
+$("cafeInfo").innerHTML =
+  (ADDRESS?`<p>📍 ${ADDRESS}</p>`:"") + (HOURS?`<p>🕒 ${HOURS}</p>`:"") +
+  (PHONE?`<p>📞 <a href="tel:${PHONE}">${PHONE}</a></p>`:"") +
+  (MAP_LINK?`<a class="btn line" href="${MAP_LINK}" target="_blank" rel="noopener">Open map</a>`:"") +
+  (!ADDRESS&&!HOURS&&!PHONE?"<p>Welcome! Enjoy your meal.<br>እንኳን ደህና መጡ! መልካም ምግብ።</p>":"");
+tabs(); render(); drawCart();
+</script>
+</body>
+</html>
