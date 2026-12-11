@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1456c6">
+<title>Disney Bar, Restaurant &amp; Shawarma · Menu</title>
+<meta name="description" content="Full digital menu: Ethiopian breakfast and lunch, goat meat, chicken, pizza, burgers, pasta, fish, juice, drinks and cakes. Tap to order and see your total.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#1456c6;--r:#ef3e36;--y:#ffc21a;--ink:#10244d;--paper:#fffaf0;--mut:#5b6785;--line:#ece3cf;--fd:Fredoka,system-ui,sans-serif;--fb:Nunito,'Noto Sans Ethiopic',system-ui,sans-serif;--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.45 var(--fb);padding-bottom:calc(92px + var(--sb))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.w{width:min(1040px,100%);margin:0 auto;padding:0 16px}
+
+/* hero */
+.hero{padding:30px 0 46px;background:linear-gradient(180deg,#e6f0ff,var(--paper));overflow:hidden}
+.hero .w{display:grid;gap:26px;align-items:center}
+@media(min-width:820px){.hero .w{grid-template-columns:1.05fr 1fr}}
+.hero h1{font:700 clamp(4.2rem,19vw,8.5rem)/.85 var(--fd);color:var(--b);text-shadow:4px 4px 0 var(--y),8px 8px 0 rgba(16,36,77,.12);letter-spacing:.01em}
+.am{font:700 clamp(1.3rem,5.5vw,2rem)/1.2 'Noto Sans Ethiopic',var(--fd);margin-top:16px}
+.am em{font:700 .8em var(--fd);font-style:normal;background:var(--r);color:#fff;padding:2px 14px;border-radius:99px;margin-left:6px;white-space:nowrap}
+.lead{font:600 1.2rem/1.3 var(--fd);margin:16px 0 0;max-width:26ch}
+.cta{display:inline-block;margin-top:20px;background:var(--r);color:#fff;font:700 1.15rem var(--fd);padding:15px 32px;border-radius:99px;box-shadow:0 6px 0 #b82620;transition:transform .15s,box-shadow .15s}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #b82620}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.facts span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 12px;font:600 .85rem var(--fd)}
+.mos{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:460px;width:100%;margin:0 auto}
+.hp{aspect-ratio:1;border-radius:26px;overflow:hidden;border:5px solid #fff;box-shadow:6px 6px 0 var(--c),0 14px 24px -10px rgba(16,36,77,.4);background:var(--line);animation:pop .6s cubic-bezier(.2,1.3,.4,1) both}
+.hp:nth-child(1){--c:var(--r);transform:rotate(-3deg)}
+.hp:nth-child(2){--c:var(--y);transform:rotate(2.5deg);animation-delay:.1s;margin-top:18px}
+.hp:nth-child(3){--c:var(--b);transform:rotate(2deg);animation-delay:.2s;margin-top:-6px}
+.hp:nth-child(4){--c:#16a34a;transform:rotate(-2.5deg);animation-delay:.3s;margin-top:12px}
+.hp img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes pop{from{opacity:0;scale:.7}}
+
+/* controls */
+.bar{position:sticky;top:0;z-index:30;background:rgba(255,250,240,.95);backdrop-filter:blur(10px);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+#q{display:block;width:100%;max-width:560px;margin:10px auto 8px;padding:11px 18px;border-radius:99px;border:2px solid var(--line);background:#fff;font:600 1rem var(--fb);color:var(--ink)}
+#q:focus{border-color:var(--b);outline:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:7px;padding:7px 15px;border-radius:99px;background:#fff;border:2px solid var(--line);font:600 .92rem var(--fd);white-space:nowrap}
+.chip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* sections */
+.g{display:grid;gap:18px;margin:44px 0}
+@media(min-width:820px){.g{grid-template-columns:5fr 6fr;gap:40px;align-items:start}.g:nth-of-type(even) .ph{order:2}.ph{position:sticky;top:130px}}
+.ph{position:relative;border-radius:30px;overflow:hidden;border:6px solid #fff;box-shadow:10px 10px 0 var(--ac),0 18px 30px -12px rgba(16,36,77,.4);aspect-ratio:4/3;background:linear-gradient(135deg,var(--ac),var(--y))}
+@media(min-width:820px){.ph{aspect-ratio:4/5}}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{position:absolute;left:12px;bottom:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ph h2{background:var(--ac);color:#fff;font:700 clamp(1.4rem,5vw,2rem)/1 var(--fd);padding:10px 20px 8px;border-radius:99px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.ph figcaption span{background:#fff;color:var(--ink);font:700 .85rem var(--fd);padding:5px 12px;border-radius:99px}
+.card{background:#fff;border-radius:26px;padding:8px 18px 12px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.card h3{font:700 1.35rem var(--fd);color:var(--ac);margin:16px 0 0;padding-bottom:4px;border-bottom:3px solid var(--ac)}
+.nt{font-size:.85rem;color:var(--mut);margin-top:6px}
+.it{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.it:last-child{border-bottom:0}
+.it.has{background:linear-gradient(90deg,#fff6d6,#fff);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:14px}
+.l{display:flex;align-items:baseline;gap:8px}
+.nm{font-weight:800}
+.l i{flex:1;border-bottom:2px dotted #c9c1ac;transform:translateY(-4px);min-width:8px}
+.pr{font:700 1.15rem var(--fd);color:var(--r);white-space:nowrap}
+.pr small{font:600 .7rem var(--fb);color:var(--mut);margin-left:3px}
+.ds{color:var(--mut);font-size:.86rem;margin-top:2px;max-width:36em}
+.add{width:42px;height:42px;border-radius:50%;background:var(--b);color:#fff;font:700 1.6rem/1 var(--fd);display:grid;place-items:center;box-shadow:0 3px 0 #0d3d8f}
+.add:active{transform:translateY(3px);box-shadow:none}
+.qty{display:flex;align-items:center;background:var(--ink);color:#fff;border-radius:99px;padding:3px}
+.qty button{width:36px;height:36px;border-radius:50%;font:700 1.3rem/1 var(--fd);color:var(--y)}
+.qty b{min-width:24px;text-align:center;font:700 1rem var(--fd)}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+
+/* promo + footer */
+.promo{background:var(--b);color:#fff;border-radius:30px;padding:clamp(24px,5vw,40px);margin-top:56px;text-align:center;border-bottom:8px solid var(--y)}
+.promo h2{font:700 clamp(1.4rem,4.5vw,2rem)/1.15 var(--fd);max-width:24em;margin:0 auto}
+.promo em{font-style:normal;color:var(--y)}.promo s{opacity:.65}
+.promo p{margin:10px auto 0;max-width:34em;opacity:.92}
+.lk{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.lk a{background:var(--y);color:var(--ink);font:700 .95rem var(--fd);padding:10px 18px;border-radius:99px}
+footer{text-align:center;color:var(--mut);font-size:.88rem;padding:22px 0 8px}
+footer a{font-weight:800;color:var(--b)}
+
+/* order bar, sheet, waiter */
+#ob{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + var(--sb));pointer-events:none;transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#ob.show{transform:none}
+#ob button{pointer-events:auto;display:flex;align-items:center;gap:12px;width:min(560px,100%);margin:0 auto;background:var(--ink);color:#fff;border-radius:99px;padding:9px 10px 9px 12px;box-shadow:0 14px 28px -8px rgba(16,36,77,.6),0 0 0 3px var(--y)}
+#obC{background:var(--y);color:var(--ink);font:700 1rem var(--fd);min-width:34px;height:34px;border-radius:99px;display:grid;place-items:center;padding:0 8px}
+#ob .lb{flex:1;text-align:left;font:600 1rem var(--fd)}
+#obT{font:700 1.1rem var(--fd);color:var(--y)}
+#ob .go{background:var(--r);font:700 .95rem var(--fd);padding:9px 16px;border-radius:99px}
+.veil{position:fixed;inset:0;z-index:60;background:rgba(16,36,77,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;z-index:70;width:min(640px,100%);max-height:88dvh;background:var(--paper);border-radius:28px 28px 0 0;padding:16px 16px calc(16px + var(--sb));transform:translate(-50%,105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.sheet.show{transform:translate(-50%,0)}
+.sh{display:flex;justify-content:space-between;align-items:center}
+.sh h2{font:700 1.6rem var(--fd)}
+.x{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--line);font-size:1.2rem}
+#lines{overflow:auto;margin:12px 0;display:grid;gap:8px}
+.ln{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px 10px 9px 14px}
+.ln .t{flex:1;min-width:0;font-weight:800;overflow-wrap:anywhere}.ln .t small{display:block;font-weight:400;color:var(--mut)}
+.ln .sm{font:700 1rem var(--fd);min-width:60px;text-align:right}
+.ln .qty button{width:32px;height:32px}
+.tr{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:10px}
+.tr b{font:700 2rem var(--fd)}.tr b small{font-size:.9rem;color:var(--mut);margin-left:4px}
+#tb{width:100%;margin-top:10px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;font:600 1rem var(--fb)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.b{display:flex;align-items:center;justify-content:center;padding:13px 10px;border-radius:99px;font:700 1rem var(--fd);text-align:center;background:#fff;border:2px solid var(--line)}
+.b.m{grid-column:1/-1;background:var(--r);color:#fff;border:0;box-shadow:0 5px 0 #b82620;font-size:1.1rem}
+.b.d{background:var(--ink);color:#fff;border:0}
+.b:disabled{opacity:.45}
+.fine{margin-top:10px;font-size:.78rem;color:var(--mut);text-align:center}
+#wt{position:fixed;inset:0;z-index:90;background:var(--b);color:#fff;padding:18px;display:none;flex-direction:column;gap:12px}
+#wt.show{display:flex}
+#wt h2{font:700 1.5rem var(--fd)}#wt h2 span{background:var(--y);color:var(--ink);border-radius:12px;padding:2px 12px;margin-left:6px}
+#wt ul{list-style:none;padding:0;overflow:auto;flex:1;display:grid;gap:8px;align-content:start}
+#wt li{display:flex;gap:14px;align-items:baseline;background:rgba(255,255,255,.16);border-radius:16px;padding:12px 16px;font:700 1.3rem/1.2 var(--fd)}
+#wt li b{color:var(--y)}#wt li span{flex:1}
+#wt .big{font:700 2.4rem var(--fd);text-align:right}
+#wt .b{background:#fff;color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:calc(90px + var(--sb));transform:translate(-50%,20px);background:var(--ink);color:#fff;font:600 .95rem var(--fd);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:100}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+  <div>
+    <h1>DISNEY</h1>
+    <p class="am">ባር ሬስቶራንትና <em>Shawarma</em></p>
+    <p class="lead">Tap what you like. See your total. Show your waiter.</p>
+    <a class="cta" href="#menu">Open the menu</a>
+    <div class="facts"><span id="nd"></span><span>Prices in ETB</span><span>15% VAT included</span></div>
+  </div>
+  <div class="mos" id="mos" aria-hidden="true"><div class="hp"><img alt=""></div><div class="hp"><img alt=""></div><div class="hp"><img alt=""></div><div class="hp"><img alt=""></div></div>
+</div></header>
+<div class="bar"><div class="w"><input id="q" type="search" placeholder="Search the menu: pizza, tibs, juice…" aria-label="Search the menu" autocomplete="off"><nav class="chips" id="chips" aria-label="Menu categories"></nav></div></div>
+<main class="w" id="menu">
+  <div id="cats"></div>
+  <p class="empty" id="none" hidden>Nothing matches your search. Try another word.</p>
+  <div class="promo">
+    <h2>Want a QR menu like this for your café or restaurant? <em>73% off</em> for Christmas: <s>22,222</s> 6,000 ETB.</h2>
+    <p>Over 53 clients already use our QR menu service. Message us and we will build yours.</p>
+    <div class="lk"><a href="https://wa.me/251923231497?text=Hello%20Zaytan%20Inspirations%2C%20I%20want%20the%20Christmas%20QR%20menu%20offer.">WhatsApp +251 923 231 497</a><a href="https://t.me/ZAYTANS">Telegram @ZAYTANS</a><a href="https://zaytan.site">zaytan.site</a></div>
+  </div>
+  <footer>
+    <p>All prices include 15% VAT · Call <a href="tel:+251116683800">0116 68 38 00</a> · <a href="tel:+251116683336">0116 68 33 36</a> · <a href="mailto:ethiodisney@gmail.com">ethiodisney@gmail.com</a></p>
+    <p style="margin-top:8px">Digital menu by Zaytan Inspirations · Coded by <a href="https://zaytan.site/Portfolio/zeki.html">Zaki</a></p>
+  </footer>
+</main>
+<div id="ob"><button type="button" id="obB" aria-label="View your order"><span id="obC">0</span><span class="lb">Your order</span><span id="obT">0 ETB</span><span class="go">View</span></button></div>
+<div class="veil" id="veil"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true">
+  <div class="sh"><h2 id="shT">Your order</h2><button class="x" id="shX" type="button" aria-label="Close">✕</button></div>
+  <div id="lines"></div>
+  <div class="tr"><span>Total</span><b id="shTot">0<small>ETB</small></b></div>
+  <input id="tb" placeholder="Table number (optional)" maxlength="12" aria-label="Table" autocomplete="off">
+  <div class="acts"><button class="b m" id="sw" type="button">Show to waiter</button><a class="b d" href="tel:+251116683800">Call to order</a><button class="b" id="cp" type="button">Copy order</button><button class="b" id="cl" type="button">Clear all</button></div>
+  <p class="fine">Prices are in Ethiopian birr (ETB). The restaurant confirms your final bill.</p>
+</section>
+<section id="wt" role="dialog" aria-modal="true" aria-label="Order for the waiter" aria-hidden="true"><h2>Order <span id="wtTb" hidden></span></h2><ul id="wtL"></ul><div class="big" id="wtT"></div><button class="b" id="wtX" type="button">Back to menu</button></section>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){'use strict';
+const G=[{"id": "breakfast", "t": "Breakfast", "img": ["photo_2026-12-11_13-20-19 (2).jpg", "photo_2026-12-11_13-21-01.jpg"], "subs": [{"t": "Breakfast", "n": "", "r": [["Fetira", 350, ""], ["Full", 400, ""], ["Yetsom Firfir", 400, ""], ["Chechebsa Bemar", 350, ""], ["Rice with Vegetable", 400, ""], ["Qunta Firfir", 550, ""], ["Tibs Firfir", 550, ""], ["Melas Senbar 0.5kg", 800, ""], ["Dulet", 500, ""], ["Special Dulet", 700, ""], ["Special Full", 450, ""], ["Enkulal Selsi", 400, ""], ["Enkulal Firfir", 400, ""], ["Kikil", 500, ""]]}]}, {"id": "lunch", "t": "Lunch", "img": ["photo_2026-12-11_13-20-19 (2).jpg", "photo_2026-12-11_13-21-01.jpg"], "subs": [{"t": "Lunch", "n": "", "r": [["Chicken Tibs", 800, ""], ["Qunta Firfir", 550, ""], ["Tibs Firfir", 550, ""], ["Special Shiro", 400, ""], ["Bozena Shiro", 450, ""], ["Tegabino with Butter", 450, ""], ["Laga Tibs", 1200, ""], ["Kitifo", 1000, ""], ["Special Kitifo", 1200, ""], ["Dulet", 500, ""], ["Special Dulet", 700, ""], ["Beyanetu", 550, ""], ["Shiro Feses", 350, ""], ["Tegabino", 400, ""], ["Tuna Firfir", 600, ""], ["Suf Fetfet", 400, ""], ["Mokoroni Sose", 400, ""], ["Timatimi Lebleb", 400, ""], ["Agelgel Full", 900, ""]]}]}, {"id": "goat", "t": "Goat meat", "img": ["photo_2026-12-11_13-20-15.jpg"], "subs": [{"t": "Goat meat", "n": "", "r": [["Shekla Tibs 1/4kg", 1200, ""], ["Gazalight 1/4kg", 1200, ""], ["Tresega 1/4kg", 1200, ""], ["Shekla Tibs 1/2kg", 2200, ""], ["Gazalight 1/2kg", 2200, ""], ["Tresega 1/2kg", 2200, ""], ["Goden Tibs 1/2kg", 2200, ""]]}]}, {"id": "chicken", "t": "Chicken", "img": ["photo_2026-12-11_13-20-10.jpg"], "subs": [{"t": "Chicken", "n": "", "r": [["Roast Chicken Full", 2300, ""], ["Roast Chicken Half", 1500, ""], ["Shawarma", 1000, ""]]}]}, {"id": "pizza", "t": "Pizza, Pasta & Wraps", "img": ["photo_2026-12-11_13-20-19.jpg"], "subs": [{"t": "Pizza", "n": "", "r": [["Disney Pizza", 1400, "Pizza sauce, fried minced beef, mushroom, chicken, mozzarella cheese, sliced olive and oregano"], ["Half Half Pizza", 1400, ""], ["Chicken Pizza", 1300, "Pizza sauce, mozzarella cheese, chicken and oregano"], ["Beef Pizza", 1300, "Pizza sauce, mozzarella cheese, fried minced beef, sliced olive"], ["Margarita Pizza", 1300, "Pizza sauce, mozzarella cheese and oregano"], ["Al'Tuna Pizza", 1300, "Pizza sauce, mozzarella cheese, tuna, olive, pepper and tomato"], ["Tuna Pizza", 1300, ""], ["Calzone Pizza", 1100, ""], ["Vegetable Pizza", 1000, "Pizza sauce, cooked seasonal vegetables, mushroom, green pepper and oregano"]]}, {"t": "Pasta", "n": "Choose your sauce for spaghetti, ravioli, taglatelli or macaroni.", "r": [["Pasta with Sauce", 400, "Chopped tomato, onion, garlic and tomato paste"], ["Pasta with Vegetable", 400, "A combination of cooked seasonal vegetables"], ["Pasta with Beef", 500, "Chopped beef, onion, garlic and tomato paste"]]}, {"t": "Wrap", "n": "", "r": [["Disney Wrap", 1400, "Pitta bread, fried egg, beef, chicken, tuna, lettuce, tomato, green pepper and cocktail sauce"], ["Chicken Wrap", 1300, "Pitta bread, chicken, lettuce, tomato, green pepper and cocktail sauce"], ["Beef Wrap", 1300, "Pitta bread, beef, lettuce, tomato, onion, green pepper and cocktail sauce"], ["Vegetable Wrap", 1000, "Cooked vegetables wrapped in pitta bread"]]}]}, {"id": "burger", "t": "Burger", "img": ["photo_2026-12-11_13-20-17.jpg"], "subs": [{"t": "Burger", "n": "All burgers, wraps and sandwiches come with french fries and ketchup. You can swap the fries for salad.", "r": [["Tower Burger", 800, "Double beef, double mozzarella cheese, lettuce, onion, tomato and mayonnaise"], ["Cheese Burger", 750, "Beef, mozzarella cheese, lettuce, onion, tomato and mayonnaise"], ["Plain Burger", 500, "Double beef, double mozzarella cheese, lettuce, onion, tomato and mayonnaise"], ["Mini Cheese Burger", 600, "Beef, mozzarella cheese, lettuce, onion, tomato and mayonnaise"]]}]}, {"id": "sandwich", "t": "Sandwich & Salad", "img": ["photo_2026-12-11_13-20-14.jpg"], "subs": [{"t": "Sandwich", "n": "", "r": [["Vegetable Sandwich", 450, "Tomato, onion, avocado, pepper and lettuce"], ["Club Sandwich", 700, "Egg, beef, tomato, onion, pepper and mayonnaise"], ["French Fries", 350, ""], ["Egg Sandwich", 550, ""]]}, {"t": "Salad", "n": "", "r": [["Mixed Salad", 600, "Lettuce, tomato, onion, green pepper, carrot and cucumber with Disney dressing"], ["Tuna Salad", 650, ""], ["Fruit Salad", 550, "A mixture of seasonal fruits"]]}]}, {"id": "fish", "t": "Fish", "img": ["photo_2026-12-11_13-20-06.jpg"], "subs": [{"t": "Fish", "n": "", "r": [["Fish Cutlet", 700, ""], ["Fish Gulash", 750, "Tilapia fish in hot tomato sauce, served with spaghetti and tomato sauce"]]}]}, {"id": "hot", "t": "Juice & Hot drinks", "img": ["photo_2026-12-11_13-20-12.jpg"], "subs": [{"t": "Juice", "n": "", "r": [["Avocado Juice", 350, ""], ["Mango Juice", 400, ""], ["Papaya Juice", 350, ""], ["Mixed Juice", 400, ""]]}, {"t": "Hot drinks", "n": "", "r": [["Coffee", 80, ""], ["Milk", 150, ""], ["Tea", 70, ""], ["Special Tea", 250, ""], ["Lewiz Tea", 230, ""], ["Keshir Tea", 100, ""], ["Spris", 100, ""], ["Maciato", 160, ""], ["Double Maciato", 240, ""], ["Yetsom Maciato", 160, ""], ["Yejebena Buna", 60, ""]]}]}, {"id": "cold", "t": "Cold drinks & Wine", "img": ["photo_2026-12-11_13-20-22.jpg"], "subs": [{"t": "Cold drinks", "n": "", "r": [["Amboha", 100, ""], ["Water 0.6L", 70, ""], ["Water 1L", 90, ""], ["Soft Drink", 100, ""], ["Beer", 130, ""], ["Arada Beer", 150, ""], ["Special Bedele Beer", 150, ""], ["Heineken Beer", 150, ""], ["Draft", 90, ""], ["Jambo", 110, ""]]}, {"t": "Wine and spirits", "n": "Alcoholic drinks are for guests aged 18 and over.", "r": [["Acacia White", 2200, ""], ["Acacia Rose", 2000, ""], ["Acacia Red", 2000, ""], ["Askumite", 1500, ""], ["Awash", 1400, ""], ["Awash Takashino", 1900, ""], ["Kemila", 1800, ""], ["Guder", 1600, ""], ["Rift Valley White", 2200, ""], ["Rift Valley Rose", 2000, ""], ["Rift Valley Red", 2000, ""], ["Uzo", 1000, ""], ["Vodka", 10000, ""], ["Whisky", 15000, ""]]}]}, {"id": "cake", "t": "Fresh cake", "img": ["photo_2026-12-11_13-20-21.jpg"], "subs": [{"t": "Fresh cake", "n": "", "r": [["Torta Cake 1kg", 2200, ""], ["English Cake", 200, ""], ["Banana Cake", 200, ""], ["Character Cake", 250, ""], ["Cupcake", 200, ""], ["Cookies 1/2kg", 400, ""]]}]}, {"id": "extra", "t": "Extras", "img": ["photo_2026-12-11_13-21-01.jpg"], "subs": [{"t": "Extras", "n": "", "r": [["Extra Enjera", 25, ""], ["Extra Bread", 20, ""], ["Extra Tuna", 300, ""], ["Extra Chips", 150, ""], ["Extra Egg", 30, ""], ["Extra Cheese", 250, ""], ["Juice Box", 50, ""], ["Aluminium Foil", 50, ""], ["Burger Box", 120, ""], ["Pizza Box", 120, ""]]}]}];
+const HERO=['photo_2026-12-11_13-20-19.jpg','photo_2026-12-11_13-20-17.jpg','photo_2026-12-11_13-20-10.jpg','photo_2026-12-11_13-20-21.jpg'];
+const AC=['#1456c6','#ef3e36','#f59e0b','#16a34a','#8b3fd9','#0891b2'];
+/* photo folders, tried in this order */
+const BASES=['https://zaytan.site/images/','/images/','images/'];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const f=n=>n.toLocaleString('en-US');
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function load(im,files,fail){const l=[];files.forEach(n=>BASES.forEach(b=>l.push(b+encodeURI(n))));let i=0;im.onerror=()=>{++i<l.length?im.src=l[i]:(im.remove(),fail&&fail())};im.src=l[0]}
+$$('#mos img').forEach((im,i)=>load(im,[HERO[i]],()=>{}));
+let cart={};try{cart=JSON.parse(localStorage.getItem('dm2')||'{}')||{}}catch(e){}
+const items={};let total=0,h='',c='';
+G.forEach((g,gi)=>{
+  const n=g.subs.reduce((a,s)=>a+s.r.length,0);total+=n;
+  c+=`<a class="chip" href="#g-${g.id}" data-g="${g.id}" style="--ac:${AC[gi%6]}">${E(g.t)}</a>`;
+  h+=`<section class="g" id="g-${g.id}" data-g="${g.id}" style="--ac:${AC[gi%6]}"><figure class="ph"><img alt="${E(g.t)}" data-gi="${gi}"><figcaption><h2>${E(g.t)}</h2><span>${n} dishes</span></figcaption></figure><div class="card">`;
+  g.subs.forEach((s,si)=>{
+    if(g.subs.length>1)h+=`<h3>${E(s.t)}</h3>`;
+    if(s.n)h+=`<p class="nt">${E(s.n)}</p>`;
+    s.r.forEach((r,ri)=>{const k=gi+'-'+si+'-'+ri;items[k]=r;
+      h+=`<div class="it" data-k="${k}" data-s="${E((r[0]+' '+r[2]+' '+g.t+' '+s.t).toLowerCase())}"><div><div class="l"><span class="nm">${E(r[0])}</span><i></i><span class="pr">${f(r[1])}<small>ETB</small></span></div>${r[2]?`<p class="ds">${E(r[2])}</p>`:''}</div><div class="ct"></div></div>`});
+  });
+  h+='</div></section>';
+});
+$('#cats').innerHTML=h;$('#chips').innerHTML=c;$('#nd').textContent=total+' dishes and drinks';
+$$('.ph img').forEach(im=>load(im,G[im.dataset.gi].img,()=>{}));
+const save=()=>{try{localStorage.setItem('dm2',JSON.stringify(cart))}catch(e){}};
+Object.keys(cart).forEach(k=>{if(!items[k])delete cart[k]});
+const tally=()=>{let n=0,t=0;for(const k in cart){n+=cart[k];t+=cart[k]*items[k][1]}return[n,t]};
+const ctl=k=>{const q=cart[k]||0;return q?`<div class="qty"><button data-a="-" aria-label="Remove one">−</button><b>${q}</b><button data-a="+" aria-label="Add one">+</button></div>`:`<button class="add" data-a="+" aria-label="Add">+</button>`};
+const sheet=$('#sheet'),veil=$('#veil'),ob=$('#ob'),wt=$('#wt');
+function paintItem(el){el.classList.toggle('has',!!cart[el.dataset.k]);$('.ct',el).innerHTML=ctl(el.dataset.k)}
+function paintBar(){const[n,t]=tally();$('#obC').textContent=n;$('#obT').textContent=f(t)+' ETB';ob.classList.toggle('show',n>0&&!sheet.classList.contains('show'))}
+function paintSheet(){const ks=Object.keys(cart),[,t]=tally();
+  $('#lines').innerHTML=ks.length?ks.map(k=>`<div class="ln" data-k="${k}"><div class="t">${E(items[k][0])}<small>${f(items[k][1])} × ${cart[k]}</small></div><div class="qty"><button data-a="-" aria-label="Remove one">−</button><b>${cart[k]}</b><button data-a="+" aria-label="Add one">+</button></div><div class="sm">${f(items[k][1]*cart[k])}</div></div>`).join(''):'<p class="empty">Your order is empty. Tap + on any dish.</p>';
+  $('#shTot').innerHTML=f(t)+'<small>ETB</small>';['sw','cp','cl'].forEach(i=>$('#'+i).disabled=!ks.length)}
+function chg(k,d){const q=(cart[k]||0)+d;q<=0?delete cart[k]:cart[k]=Math.min(q,99);save();const el=$(`.it[data-k="${k}"]`);if(el)paintItem(el);paintBar();if(sheet.classList.contains('show'))paintSheet()}
+$$('.it').forEach(paintItem);paintBar();
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)chg(b.closest('.it').dataset.k,b.dataset.a==='+'?1:-1)});
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)chg(b.closest('.ln').dataset.k,b.dataset.a==='+'?1:-1)});
+const open=()=>{paintSheet();sheet.classList.add('show');veil.classList.add('show');sheet.setAttribute('aria-hidden','false');ob.classList.remove('show');document.body.style.overflow='hidden';$('#shX').focus()};
+const close=()=>{sheet.classList.remove('show');veil.classList.remove('show');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';paintBar()};
+$('#obB').onclick=open;$('#shX').onclick=close;veil.onclick=close;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2000)};
+$('#cl').onclick=()=>{cart={};save();$$('.it').forEach(paintItem);paintSheet();paintBar();toast('Order cleared')};
+$('#cp').onclick=()=>{const tb=$('#tb').value.trim(),[,t]=tally();let s='Disney order'+(tb?' · Table '+tb:'')+'\n';
+  Object.keys(cart).forEach(k=>s+=`${cart[k]} × ${items[k][0]} = ${f(items[k][1]*cart[k])} ETB\n`);s+='Total: '+f(t)+' ETB';
+  const done=()=>toast('Order copied');
+  if(navigator.clipboard)navigator.clipboard.writeText(s).then(done,done);else{const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}};
+$('#sw').onclick=()=>{const tb=$('#tb').value.trim(),[,t]=tally();
+  $('#wtL').innerHTML=Object.keys(cart).map(k=>`<li><b>${cart[k]}×</b><span>${E(items[k][0])}</span><em style="font-style:normal">${f(items[k][1]*cart[k])}</em></li>`).join('');
+  $('#wtT').textContent=f(t)+' ETB';const T=$('#wtTb');T.hidden=!tb;T.textContent='Table '+tb;wt.classList.add('show');wt.setAttribute('aria-hidden','false')};
+$('#wtX').onclick=()=>{wt.classList.remove('show');wt.setAttribute('aria-hidden','true')};
+addEventListener('keydown',e=>{if(e.key==='Escape'){wt.classList.contains('show')?$('#wtX').click():sheet.classList.contains('show')&&close()}});
+$('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();let any=false;
+  $$('.g').forEach(g=>{let n=0;$$('.it',g).forEach(it=>{const ok=!v||it.dataset.s.includes(v);it.hidden=!ok;if(ok)n++});$$('.card h3',g).forEach(h=>{let s=h.nextElementSibling,vis=false;while(s&&s.tagName!=='H3'){if(s.classList.contains('it')&&!s.hidden)vis=true;s=s.nextElementSibling}h.hidden=!!v&&!vis});g.hidden=!n;if(n)any=true});$('#none').hidden=any});
+const chips=$$('.chip');
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){chips.forEach(c=>{const on=c.dataset.g===en.target.dataset.g;c.classList.toggle('on',on);if(on)c.parentElement.scrollTo({left:c.offsetLeft-20,behavior:'smooth'})})}}),{rootMargin:'-25% 0px -65% 0px'});$$('.g').forEach(g=>io.observe(g))}
+})();
+</script>
+</body>
+</html>
