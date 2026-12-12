@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Disney Bar, Restaurant &amp; Shawarma · Menu</title>
-<meta name="description" content="Digital menu of Disney Bar, Restaurant and Shawarma. Browse, tap to order, or let us surprise you.">
+<title>Disney Junior Playground &amp; Restaurant · Menu</title>
+<meta name="description" content="Digital menu of Disney Junior Playground and Restaurant in Addis Ababa. Browse, tap to order, or let us surprise you.">
 <meta name="theme-color" content="#fffaf0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,30 @@ svg.i{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;st
 .hero{text-align:center;padding:14px 0 8px;background:radial-gradient(90% 60% at 50% 0,var(--sky),#0000 75%)}
 .logo{width:68px;height:68px;margin:0 auto 6px;border-radius:50%;background:var(--sun);border:4px solid #fff;box-shadow:0 6px 18px #18213d26;display:grid;place-items:center;font:800 2.1rem/1 var(--fd);overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:cover}
-h1{margin:0;font:800 clamp(3.4rem,18vw,7rem)/1 var(--fd);color:var(--sun);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 6px 0 #1565e033)}
+h1{margin:0}
+.hero{position:relative;overflow:hidden}.hero .wrap{position:relative;z-index:1}
+.mark{display:flex;flex-direction:column;align-items:center;line-height:1}
+.wm{display:flex;justify-content:center;font:800 clamp(3.6rem,19vw,6.8rem)/1.05 var(--fd)}
+.wm .l{display:inline-block;color:var(--c);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 5px 0 #18213d30);animation:hop 3s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes hop{0%,55%,100%{transform:none}25%{transform:translateY(-14px) rotate(-4deg)}40%{transform:translateY(0) rotate(2deg)}}
+.mark .s1{margin-top:4px;font:800 clamp(1.2rem,6vw,2rem)/1.1 var(--fd);color:var(--ink);letter-spacing:.02em}
+.mark .s2{margin-top:6px;background:var(--coral);color:#fff;border-radius:99px;padding:2px 18px;font:800 clamp(1rem,4.6vw,1.35rem)/1.5 var(--fd);box-shadow:0 4px 0 #b93523}
+.bl{position:absolute;bottom:-80px;width:34px;height:54px;z-index:0;pointer-events:none;color:var(--c);opacity:.85;animation:rise linear infinite}
+@keyframes rise{to{transform:translate(18px,-1100px) rotate(10deg)}}
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(80% 60% at 50% 30%,#fff3c4,#dcecff 62%,#fffaf0);transition:opacity .55s,transform .55s}
+.intro[hidden]{display:none}
+.intro.out{opacity:0;transform:scale(1.1);pointer-events:none}
+.intro .wm{font-size:clamp(4.4rem,25vw,9.5rem)}
+.intro .wm .l{animation:pop .85s cubic-bezier(.2,1.7,.4,1) both;animation-delay:calc(var(--d) + .25s)}
+@keyframes pop{from{transform:translateY(80px) scale(.15) rotate(-25deg);opacity:0}}
+.intro .s1,.intro .s2,.intro .welcome,.intro .go{animation:fade .7s ease-out both}
+.intro .s1{animation-delay:1.1s}.intro .s2{animation-delay:1.3s}.intro .welcome{animation-delay:1.6s;margin:16px 0 0;font:700 1.2rem var(--fd);color:var(--muted)}.intro .go{animation-delay:2s;margin-top:18px}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.05)}}
+.pc{animation:fade .45s ease-out both}
 .am-name{display:inline-block;margin:6px 0 0;background:var(--ink);color:#fff;padding:3px 18px;border-radius:99px;font:800 clamp(1rem,4.4vw,1.3rem)/1.6 var(--fb)}
 .tag{margin:12px auto 0;max-width:32ch;font:700 1.12rem/1.35 var(--fd);color:var(--muted)}
 .hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
@@ -192,11 +215,12 @@ footer a{color:var(--blue);font-weight:800}
 .zoom img{max-width:100%;max-height:78vh;border-radius:18px;box-shadow:0 20px 50px -20px #0007}
 .poster{align-items:center;text-align:center}
 .sheetp{width:min(420px,100%)!important;background:#fff;border:10px solid var(--sun);outline:4px solid var(--ink);border-radius:26px;padding:26px 18px}
-.sheetp h2{font:800 4rem/1 var(--fd);color:var(--sun);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+.sheetp .wm{font-size:4.2rem}.sheetp .am-name{margin-top:10px}
 .sheetp .scan{margin:14px 0 0;font:800 1.5rem/1.25 var(--fd);color:var(--blue)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + var(--safe));z-index:100;background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font:700 .95rem var(--fd);width:max-content;max-width:90vw;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{
+  .rv{opacity:1!important;transform:none!important}.wm .l{animation:none!important}.intro,.bl{display:none!important}
   @page{size:A4;margin:10mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{padding:0;background:#fff}
@@ -229,13 +253,18 @@ footer a{color:var(--blue);font-weight:800}
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
+<div class="intro" id="intro" role="dialog" aria-label="Welcome">
+  <div class="mark"><span class="wm" id="introWm" aria-hidden="true"></span><span class="s1">Junior Playground</span><span class="s2">&amp; Restaurant</span>
+    <p class="welcome">Welcome · እንኳን ደህና መጡ</p>
+    <button class="btn sun go" type="button" id="introGo">Tap to enter · ግባ</button></div>
+</div>
 <div class="awning" aria-hidden="true"></div>
 <header class="hero">
   <div class="wrap">
     <div class="logo" id="logo" aria-label="Logo">D</div>
-    <h1>DISNEY</h1>
-    <div class="am-name">ባር ሬስቶራንትና ሻወርማ</div>
-    <p class="tag">Bar, Restaurant &amp; Shawarma<br>Fresh food, juice and coffee</p>
+    <h1 class="mark" aria-label="Disney Junior Playground and Restaurant"><span class="wm" id="heroWm" aria-hidden="true"></span><span class="s1">Junior Playground</span><span class="s2">&amp; Restaurant</span></h1>
+    <div class="am-name">ዲዝኒ ጁኒየር ፕሌይግራውንድ እና ሬስቶራንት</div>
+    <p class="tag">Fresh food, shawarma, juice and coffee<br>in the heart of Addis Ababa</p>
     <div class="hbtns">
       <a class="btn sun" href="#menu">See the menu · ሜኑ</a>
       <button class="btn coral" type="button" id="supTop">Surprise me · አስገርመኝ</button>
@@ -342,8 +371,7 @@ footer a{color:var(--blue);font-weight:800}
 
 <section class="full poster" id="poster" role="dialog" aria-modal="true" aria-label="Poster" hidden>
   <div class="sheetp">
-    <h2>DISNEY</h2>
-    <div class="am-name">ባር ሬስቶራንትና ሻወርማ</div>
+    <div class="mark"><span class="wm" id="posterWm"></span><span class="s1">Junior Playground</span><span class="s2">&amp; Restaurant</span></div>
     <div class="qrbox" id="posterQr"></div>
     <p class="scan">Scan to see the menu<br>ሜኑ ለማየት ስካን ያድርጉ</p>
   </div>
@@ -374,7 +402,13 @@ var PHOTOS = {
   juice:['images (6).jpg'],
   shake:['images (6).jpg'],
   cold:['photo_2026-12-11_13-20-22.jpg'],
-  cake:['photo_2026-12-11_13-20-21.jpg']
+  cake:['photo_2026-12-11_13-20-21.jpg'],
+  /* new: upload these into the images folder and they appear automatically */
+  pasta:['pasta.jpg'],
+  salad:['salad.jpg'],
+  milk:['milk.jpg'],
+  wine:['wine.jpg'],
+  extra:['extra.jpg']
 };
 
 /* fasting (ጾም) dishes. Please confirm with the kitchen. The Google Sheet can override this. */
@@ -434,9 +468,9 @@ function keyOf(cid,n,s){return cid+'|'+n+'|'+(s||'')}
 var TINTS=['#ffe9a6','#dcecff','#ffdcd5','#d8f3e0'];
 
 /* a clearly visible photo; tries three folders, shows an icon if none loads */
-function photo(file,id,alt,noZoom){
+function photo(file,id,alt,noZoom,onMiss){
   var box=el('div','ph');
-  function miss(){box.innerHTML='<div class="miss">'+icon(id)+'</div>'}
+  function miss(){box.innerHTML='<div class="miss">'+icon(id)+'</div>';if(onMiss)onMiss()}
   if(!file){miss();return box}
   var list=[IMG_PATH,'/images/','images/'].map(function(b){return b+encodeURI(file)}),i=0,im=new Image();
   im.alt=alt;im.decoding='async';
@@ -495,7 +529,7 @@ function build(){
 
     var sec=el('section','cat'+(files.length?'':' nophoto'));sec.id='c-'+c.id;sec.dataset.c=c.id;
     var ban=el('div',files.length?'banner':'');
-    if(files.length){var shots=el('div','shots'+(files.length>1?' two':''));files.forEach(function(f){shots.appendChild(photo(f,c.ic,c.t))});ban.appendChild(shots)}
+    if(files.length){var shots=el('div','shots'+(files.length>1?' two':''));var gone=0;files.forEach(function(f){shots.appendChild(photo(f,c.ic,c.t,false,function(){if(++gone===files.length&&shots.parentNode){ban.removeChild(shots);ban.className='';sec.classList.add('nophoto')}}))});ban.appendChild(shots)}
     ban.appendChild(el('div','ttl','<span class="badge">'+icon(c.ic)+'</span><div><h2>'+c.t+'</h2><p>'+c.am+'</p></div><span class="num">'+c.items.length+'</span>'));
     sec.appendChild(ban);
 
@@ -514,7 +548,7 @@ function build(){
     $('#cats').appendChild(sec);
   });
   Object.keys(cart).forEach(function(k){if(!byKey[k]||byKey[k].off)delete cart[k]});
-  paint();filter();measure();
+  paint();filter();measure();observeRv();
 }
 function isPick(cid,n){return SUP_FOOD.concat(SUP_DRINK).some(function(x){return x[0]===cid&&x[1]===n})}
 
@@ -547,6 +581,8 @@ function paint(){
 function change(k,d){
   if(d==='del'){delete cart[k]}else{var q=(cart[k]||0)+(+d);if(q<=0)delete cart[k];else cart[k]=Math.min(q,99)}
   paint();
+  var c=$('.it[data-k="'+k+'"]');if(c&&cart[k]){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+  var o=$('#ob');o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump');
 }
 $('#cats').addEventListener('click',function(e){
   var c=e.target.closest('.it');if(!c||c.classList.contains('off'))return;
@@ -594,7 +630,7 @@ function surprise(){
   var na=$('#noAlc').checked,f=pool(SUP_FOOD,na),d=pool(SUP_DRINK,na),n=0;
   openSheet('#surprise',true);clearInterval(spinT);
   var lastF=cur[0],lastD=cur[1],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function final(){cur=[rnd(f,lastF),rnd(d,lastD)];showPick(false)}
+  function final(){cur=[rnd(f,lastF),rnd(d,lastD)];showPick(false);confetti(innerWidth/2,innerHeight*.45,60)}
   if(reduce){final();return}
   spinT=setInterval(function(){
     cur=[rnd(f),rnd(d)];showPick(true);
@@ -652,7 +688,7 @@ $('#cform').addEventListener('submit',function(e){
   e.preventDefault();
   var name=$('#cname').value.trim(),text=$('#ctext').value.trim(),msg=$('#cmsg'),btn=$('#send');
   if(!text){msg.textContent='Please write a comment first.';return}
-  var full='Disney menu comment\n'+(name?'From: '+name+'\n':'')+text;
+  var full='Disney Junior Playground menu comment\n'+(name?'From: '+name+'\n':'')+text;
   function openChat(){
     var a=el('a');a.href='https://t.me/+'+COMMENT_PHONE+'?text='+encodeURIComponent(full);a.target='_blank';a.rel='noopener';a.textContent='Open Telegram';a.className='btn blue';
     msg.textContent='Press send in Telegram to deliver your comment. ';msg.appendChild(a);return a;
@@ -687,6 +723,38 @@ $('#getQr').onclick=function(){drawQr($('#qrBox'))};
 $('#openPoster').onclick=function(){$('#poster').hidden=false;drawQr($('#posterQr'))};
 $('#posterX').onclick=function(){$('#poster').hidden=true};
 $('#print').onclick=function(){window.print()};
+
+/* ---- fun: wordmark, intro, balloons, confetti, reveal ---- */
+var COLORS=['#f0503c','#ffc51f','#1565e0','#168a4a','#8a4fff','#ff8a1f'];
+function mark(t){'Disney'.split('').forEach(function(ch,i){var s=el('span','l');s.textContent=ch;s.style.cssText='--c:'+COLORS[i]+';--d:'+(i*.13)+'s';t.appendChild(s)})}
+function confetti(x,y,n){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!document.body.animate)return;
+  for(var i=0;i<n;i++){
+    var p=el('i'),s=6+Math.random()*8,a=Math.random()*Math.PI*2,d=80+Math.random()*240;
+    p.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+(s*1.4)+'px;background:'+COLORS[i%6]+';border-radius:2px;z-index:300;pointer-events:none';
+    document.body.appendChild(p);
+    p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d+280)+'px) rotate('+Math.random()*720+'deg)',opacity:0}],{duration:1400+Math.random()*900,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=(function(q){return function(){q.remove()}})(p);
+  }
+}
+var rvio=null;
+function observeRv(){
+  var els=$$('.banner:not(.in),.it:not(.in),.card:not(.in),.sup:not(.in)');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  if(!rvio)rvio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rvio.unobserve(e.target)}})},{rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(e){e.classList.add('rv');rvio.observe(e)});
+}
+mark($('#heroWm'));mark($('#posterWm'));mark($('#introWm'));
+(function(){
+  var hero=$('.hero'),i,b;
+  for(i=0;i<8;i++){b=el('i','bl','<svg viewBox="0 0 34 54" aria-hidden="true"><ellipse cx="17" cy="19" rx="14" ry="18" fill="currentColor"/><path d="M17 37l-3 5h6z" fill="currentColor"/><path d="M17 42c-3 4 3 7 0 11" fill="none" stroke="#18213d" stroke-opacity=".5" stroke-width="1.5"/><ellipse cx="11" cy="12" rx="3.5" ry="6" fill="#fff" opacity=".35"/></svg>');
+    b.style.cssText='left:'+(4+i*12.5)+'%;--c:'+COLORS[i%6]+';animation-duration:'+(11+(i%4)*3)+'s;animation-delay:-'+(i*2.3)+'s';hero.insertBefore(b,hero.firstChild);
+  }
+  var it=$('#intro'),done=false;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){it.hidden=true;return}
+  document.body.style.overflow='hidden';
+  function end(){if(done)return;done=true;it.classList.add('out');document.body.style.overflow='';setTimeout(function(){it.hidden=true;confetti(innerWidth/2,innerHeight*.3,80)},550)}
+  it.onclick=end;setTimeout(function(){confetti(innerWidth/2,innerHeight*.35,40)},1200);setTimeout(end,4200);
+})();
 
 /* ---- start: built-in prices first, then the Google Sheet ---- */
 var cached=null;
