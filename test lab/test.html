@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Disney Junior Playground &amp; Restaurant · Menu</title>
+<meta name="description" content="Digital menu of Disney Junior Playground and Restaurant in Addis Ababa. Browse, tap to order, or tell us your budget and we pick a meal for you.">
+<meta name="theme-color" content="#fffaf0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&family=Noto+Sans+Ethiopic:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fffaf0;--ink:#18213d;--muted:#667089;--line:#efe6d2;
+  --blue:#1565e0;--sky:#e5f1ff;--sun:#ffc51f;--sun2:#ffe9a6;--coral:#d63b27;--leaf:#12793f;
+  --fd:'Baloo 2','Noto Sans Ethiopic',system-ui,sans-serif;
+  --fb:'Nunito','Noto Sans Ethiopic',system-ui,sans-serif;
+  --safe:env(safe-area-inset-bottom,0px);--barH:150px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.45 var(--fb);padding-bottom:calc(110px + var(--safe));overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+svg.i{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* header */
+.awning{height:24px;background:repeating-linear-gradient(90deg,var(--blue) 0 34px,#fff 34px 68px);-webkit-mask:radial-gradient(17px at 17px 8px,#000 98%,#0000) 0 0/34px 100%,linear-gradient(#000 0 0) top/100% 9px no-repeat;mask:radial-gradient(17px at 17px 8px,#000 98%,#0000) 0 0/34px 100%,linear-gradient(#000 0 0) top/100% 9px no-repeat}
+.hero{text-align:center;padding:14px 0 8px;background:radial-gradient(90% 60% at 50% 0,var(--sky),#0000 75%)}
+.logo{width:68px;height:68px;margin:0 auto 6px;border-radius:50%;background:var(--sun);border:4px solid #fff;box-shadow:0 6px 18px #18213d26;display:grid;place-items:center;font:800 2.1rem/1 var(--fd);overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{margin:0}
+.hero{position:relative;overflow:hidden}.hero .wrap{position:relative;z-index:1}
+.mark{display:flex;flex-direction:column;align-items:center;line-height:1}
+.wm{display:flex;justify-content:center;font:800 clamp(3.6rem,19vw,6.8rem)/1.05 var(--fd)}
+.wm .l{position:relative;display:inline-block;filter:drop-shadow(0 5px 0 #18213d30);animation:hop 3s ease-in-out infinite;animation-delay:var(--d)}
+.wm .in{position:relative;display:inline-block;transition:opacity .2s}
+.wm .ch{position:relative;z-index:1;display:inline-block;color:var(--c);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;transition:color .15s}
+.wm .l.big .ch{color:#fff}
+/* balloon that inflates behind a letter */
+.wm .bb{position:absolute;left:-.14em;right:-.14em;top:-.03em;bottom:.03em;z-index:0;pointer-events:none;border-radius:50% 50% 50% 50%/56% 56% 44% 44%;background:radial-gradient(circle at 30% 24%,#ffffffcc 0 6%,#fff0 22%),radial-gradient(circle at 72% 80%,#0000003d,#0000 55%),var(--c);box-shadow:inset 0 -.05em .1em #0000003a;opacity:calc(var(--b,0)*2.2);transform:scale(calc(.35 + var(--b,0)*.65));transform-origin:50% 90%}
+.wm .bb::after{content:"";position:absolute;left:50%;bottom:-.09em;width:0;height:0;border-left:.065em solid transparent;border-right:.065em solid transparent;border-bottom:.1em solid var(--c);transform:translateX(-50%)}
+.wm .bb::before{content:"";position:absolute;left:50%;top:100%;width:max(2px,.02em);height:.5em;margin-left:-1px;background:linear-gradient(#18213d99,#18213d00)}
+#heroWm .l{cursor:pointer;touch-action:manipulation}
+.wm .in.gone{transform:scale(0)!important;opacity:0}
+.wm .in.re{animation:regrow .6s cubic-bezier(.2,1.7,.4,1)}
+@keyframes regrow{from{transform:scale(0)}}
+@keyframes hop{0%,55%,100%{transform:none}25%{transform:translateY(-14px) rotate(-4deg)}40%{transform:translateY(0) rotate(2deg)}}
+.mark .s1{margin-top:4px;font:800 clamp(1.2rem,6vw,2rem)/1.1 var(--fd);color:var(--ink);letter-spacing:.02em}
+.mark .s2{margin-top:6px;background:var(--coral);color:#fff;border-radius:99px;padding:2px 18px;font:800 clamp(1rem,4.6vw,1.35rem)/1.5 var(--fd);box-shadow:0 4px 0 #b93523}
+.popt{margin:10px 0 0;font:700 .88rem/1.3 var(--fd);color:var(--muted)}
+.cb{position:fixed;left:0;top:0;width:26px;height:42px;pointer-events:none;z-index:20;opacity:0;transition:opacity .2s;color:var(--coral)}
+.cb.on{opacity:1}
+.cb svg{width:100%;height:100%}
+.bl{position:absolute;bottom:-80px;width:34px;height:54px;z-index:0;pointer-events:none;color:var(--c);opacity:.85;animation:rise linear infinite}
+@keyframes rise{to{transform:translate(18px,-1100px) rotate(10deg)}}
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(80% 60% at 50% 30%,#fff3c4,#dcecff 62%,#fffaf0);transition:opacity .55s,transform .55s}
+.intro[hidden]{display:none}
+.intro.out{opacity:0;transform:scale(1.1);pointer-events:none}
+.intro .wm{font-size:clamp(4.4rem,25vw,9.5rem)}
+.intro .wm .l{animation:pop .85s cubic-bezier(.2,1.7,.4,1) both;animation-delay:calc(var(--d) + .25s)}
+@keyframes pop{from{transform:translateY(80px) scale(.15) rotate(-25deg);opacity:0}}
+.intro .s1,.intro .s2,.intro .welcome,.intro .go{animation:fade .7s ease-out both}
+.intro .s1{animation-delay:1.1s}.intro .s2{animation-delay:1.3s}.intro .welcome{animation-delay:1.6s;margin:16px 0 0;font:700 1.2rem var(--fd);color:var(--muted)}.intro .go{animation-delay:2s;margin-top:18px}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.05)}}
+.am-name{display:inline-block;margin:6px 0 0;background:var(--ink);color:#fff;padding:3px 18px;border-radius:99px;font:800 clamp(1rem,4.4vw,1.3rem)/1.6 var(--fb)}
+.tag{margin:12px auto 0;max-width:32ch;font:700 1.12rem/1.35 var(--fd);color:var(--muted)}
+.hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;font:700 1.05rem/1.2 var(--fd);background:#fff;border:2px solid var(--line);text-align:center}
+.btn:active{transform:scale(.97)}
+.btn.sun{background:var(--sun);border-color:var(--sun);box-shadow:0 5px 0 #d99f00}
+.btn.coral{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 5px 0 #b93523}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn:disabled{opacity:.45}
+@keyframes beat{0%,100%{transform:none}50%{transform:scale(1.06)}}
+#supTop,#supMid{animation:beat 2.6s ease-in-out infinite}
+#supTop:active,#supMid:active{animation:none;transform:scale(.97)}
+
+/* photos */
+.ph{position:relative;width:100%;overflow:hidden;background:linear-gradient(135deg,var(--sun2),var(--sky));border-radius:18px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.ph .miss{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;color:var(--blue)}
+.ph .miss .i{width:50%;height:50%}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px auto 4px;max-width:900px}
+.shot{margin:0;background:#fff;padding:7px 7px 4px;border-radius:22px;box-shadow:0 12px 28px -14px #18213d66;text-align:center}
+.shot .ph{aspect-ratio:1;border-radius:16px}
+.shot figcaption a{display:block;padding:6px 0 3px;font:800 1.05rem var(--fd)}
+.shot.wide{grid-column:1/-1}
+.shot.wide .ph{aspect-ratio:16/10}
+.fpill{display:inline-flex;align-items:center;min-height:38px;margin:2px 0 6px;padding:0 16px;border-radius:99px;border:2px solid var(--leaf);background:#e0f4e6;color:var(--leaf);font:800 .9rem/1.2 var(--fd)}
+.fpill:active{transform:scale(.97)}
+@media(min-width:720px){.wall{grid-template-columns:2fr 1fr 1fr;align-items:stretch}.shot.wide{grid-column:auto}.shot.wide .ph,.shot .ph{aspect-ratio:1}}
+
+/* sticky bar: solid so nothing shows through it */
+.bar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 8px 16px -14px #18213d99;padding:8px 0 4px;margin-top:18px}
+.srow{display:flex;gap:8px}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:0 16px}
+.search:focus-within{border-color:var(--blue)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:0;padding:10px 0;font-size:1rem}
+.fbtn{flex:none;border:2px solid var(--leaf);color:var(--leaf);background:#fff;border-radius:99px;padding:0 14px;font:800 .82rem/1.15 var(--fd)}
+.fbtn[aria-pressed="true"]{background:var(--leaf);color:#fff}
+.rail{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0 2px;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.dot{flex:none;width:68px;display:grid;justify-items:center;gap:3px;font:700 .7rem/1.1 var(--fd);text-align:center;align-content:start}
+.dot .ph{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.dot .ph .miss{font-size:0}.dot .ph .miss .i{width:55%;height:55%}
+.dot.on .ph{box-shadow:0 0 0 3px var(--coral)}
+.dot.on{color:var(--coral)}
+
+/* surprise strip */
+.sup{margin-top:22px;border-radius:26px;padding:16px 18px;background:linear-gradient(135deg,var(--sun2),#ffd9cf);display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.sup h2{margin:0;font:800 1.35rem/1.15 var(--fd)}
+.sup p{margin:2px 0 0;font-size:.9rem;color:#5a4b3c}
+
+/* menu */
+.cat{padding-top:28px;scroll-margin-top:calc(var(--barH) + 8px)}
+.banner{background:#fff;padding:8px;border-radius:28px;box-shadow:0 16px 34px -20px #18213d77}
+.banner .shots{display:grid;gap:8px}
+.banner .shots.two{grid-template-columns:1fr 1fr}
+.banner .ph{aspect-ratio:4/3;border-radius:21px;max-height:440px}
+@media(min-width:720px){.banner .ph{aspect-ratio:21/9}.banner .two .ph{aspect-ratio:4/3}}
+.ttl{display:flex;align-items:center;gap:12px;padding:12px 8px 6px}
+.cat.nophoto .ttl{padding:0 4px 6px}
+.ttl .badge{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--sun);flex:none}
+.ttl .badge .i{width:28px;height:28px}
+.ttl h2{margin:0;font:800 1.5rem/1.15 var(--fd)}
+.ttl p{margin:0;font-size:.88rem;color:var(--muted)}
+.ttl .num{margin-left:auto;background:var(--sky);color:var(--blue);border-radius:99px;padding:2px 11px;font:800 .85rem var(--fd);white-space:nowrap}
+.items{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+@media(min-width:720px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1060px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.it{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px;cursor:pointer;min-width:0;position:relative}
+.it.has{border-color:var(--sun);background:#fffcef}
+.it.off{opacity:.55;cursor:default}
+.thumb{width:56px;height:56px;flex:none;border-radius:15px;background:var(--tint);display:grid;place-items:center}
+.thumb .i{width:30px;height:30px}
+.it .t{flex:1;min-width:0}
+.it .en{font:800 1.02rem/1.3 var(--fb);overflow-wrap:anywhere}
+.it .am{font:700 .9rem/1.4 var(--fb);color:var(--muted);overflow-wrap:anywhere}
+.desc{font-size:.8rem;line-height:1.35;margin-top:2px;color:#4a5370}
+.size{display:inline-block;background:var(--sky);color:var(--blue);border-radius:6px;padding:0 6px;margin-left:5px;font-size:.72rem;white-space:nowrap;vertical-align:1px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.tg{border-radius:6px;padding:0 7px;font:700 .7rem/1.7 var(--fb);white-space:nowrap}
+.tg.f{background:#e0f4e6;color:var(--leaf)}.tg.p{background:#fff1c2;color:#8a5a00}.tg.o{background:#eee;color:#555}
+.price{font:800 1.12rem/1.3 var(--fd);color:var(--leaf);margin-top:2px}
+.price small{font-size:.72rem;margin-left:3px;color:var(--muted)}
+.ctl{flex:none}
+.add{width:44px;height:44px;border-radius:50%;background:var(--coral);color:#fff;font:700 1.7rem/1 var(--fd)}
+.qty{display:flex;align-items:center;background:var(--sun2);border-radius:99px;padding:2px}
+.qty button{width:34px;height:40px;font:800 1.4rem/1 var(--fd)}
+.qty b{min-width:20px;text-align:center;font:800 1.05rem var(--fd)}
+.qty.lg button{width:48px;height:48px;font-size:1.6rem}
+.qty.lg b{min-width:36px;font-size:1.4rem}
+.note{margin:10px 4px 0;font-size:.85rem;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+
+/* cards */
+.card{margin:40px auto 0;max-width:680px;background:#fff;border:2px solid var(--line);border-radius:28px;padding:22px 18px;text-align:center}
+.card h2{margin:0 0 8px;font:800 1.5rem/1.2 var(--fd)}
+.card p{margin:0 0 14px;color:var(--muted)}
+.field{display:block;width:100%;margin-top:8px;border:2px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff;text-align:left}
+textarea.field{min-height:110px;resize:vertical}
+#send{width:100%;margin-top:10px}
+#cmsg{margin:10px 0 0}
+.qrbox{display:grid;place-items:center;margin:14px auto;word-break:break-all}
+.qrbox img,.qrbox canvas{max-width:100%;height:auto}
+.rows{list-style:none;margin:0 0 14px;padding:0}.rows li{margin-bottom:8px}
+
+/* ad */
+.ad{margin:44px auto 0;max-width:760px;border-radius:30px;padding:4px;background:linear-gradient(135deg,var(--coral),var(--sun),var(--blue))}
+.ad>div{background:#fff;border-radius:26px;padding:26px 18px;text-align:center}
+.ad .off{display:inline-block;background:var(--coral);color:#fff;font:800 2.3rem/1.3 var(--fd);border-radius:16px;padding:0 18px;transform:rotate(-3deg)}
+.ad h2{margin:14px 0 8px;font:800 clamp(1.5rem,6vw,2.3rem)/1.15 var(--fd)}
+.ad p{margin:0 0 16px;color:var(--muted)}
+.ad s{color:var(--muted)}
+.contacts{display:grid;gap:10px;max-width:380px;margin:0 auto}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 6px}
+footer a{color:var(--blue);font-weight:800}
+
+/* order bar + sheets */
+.ob{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe));z-index:40;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:99px;padding:10px;box-shadow:0 14px 30px -8px #0008}
+.ob .c{background:var(--sun);color:var(--ink);min-width:38px;height:38px;border-radius:99px;display:grid;place-items:center;font:800 1.05rem var(--fd);padding:0 8px}
+.ob .l{flex:1;text-align:left;font:700 1rem var(--fd)}
+.ob .s{font:800 1.2rem var(--fd);color:var(--sun);padding-right:10px}
+.veil{position:fixed;inset:0;z-index:60;background:#18213d80}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;width:min(640px,100%);margin:0 auto;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:28px 28px 0 0;padding:16px 16px calc(18px + var(--safe));animation:up .3s ease-out}
+@media(min-width:720px){.sheet{bottom:auto;top:50%;transform:translateY(-50%);border-radius:28px;animation:none;max-height:86vh}}
+@keyframes up{from{transform:translateY(40%);opacity:0}}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sh h2{margin:0;font:800 1.5rem/1.15 var(--fd)}
+.x{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.ln{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:8px}
+.ln .t{flex:1;min-width:0;font-weight:800;overflow-wrap:anywhere}
+.ln .t small{display:block;color:var(--muted);font-weight:600}
+.ln .sum{font:800 1rem var(--fd);min-width:48px;text-align:right}
+.ln .rm{width:32px;height:38px;color:#c8321f;font-size:1.3rem}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);margin-top:14px;padding-top:10px;font:700 1.1rem var(--fd)}
+.total b{font-size:2rem}
+.tbl{width:100%;margin-top:8px;border:2px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff}
+.acts{display:grid;gap:10px;margin-top:14px}
+@media(min-width:720px){.acts{grid-template-columns:1fr 1fr}.acts .sun{grid-column:1/-1}}
+
+/* budget surprise */
+.hint{margin:8px 0 0;text-align:center;color:var(--muted);font-size:.88rem}
+.lab{margin:16px 2px 6px;font:800 .98rem var(--fd);color:var(--ink)}
+.party{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ppl{display:flex;flex-wrap:wrap;gap:2px;align-items:center;color:var(--blue);font:800 .95rem var(--fd);min-height:28px}
+.ppl .i{width:24px;height:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{min-height:48px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:#fff;font:800 1.05rem var(--fd)}
+.chip small{font-size:.7rem;margin-left:3px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 4px 0 #b93523}
+.chip[aria-pressed="true"] small{color:#fff}
+.chip:active{transform:scale(.97)}
+.opts{display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:center;margin-top:10px}
+.chk{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.9rem;color:var(--muted);margin:4px 0}
+.chk input{width:20px;height:20px}
+.verdict{margin:12px 0 4px;padding:10px 14px;border-radius:18px;background:linear-gradient(135deg,var(--sun2),#ffd9cf);text-align:center;font:700 .95rem/1.4 var(--fd)}
+.verdict b{display:block;font-size:1.2rem}
+.verdict .btn{margin-top:8px;min-height:44px}
+.pick{display:grid;gap:10px;margin:12px 0 8px}
+.sc{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px;animation:fade .35s ease-out both}
+.sc.add{border-style:dashed;background:#fffcef}
+.sc.spin{animation:wob .18s linear infinite}
+@keyframes wob{50%{transform:translateY(-3px)}}
+.sc .thumb{width:60px;height:60px}
+.sc .st{flex:1;min-width:0}
+.sc small{display:block;color:var(--muted);font:700 .72rem var(--fb);letter-spacing:.06em;text-transform:uppercase}
+.sc b{display:block;font:800 1.08rem/1.25 var(--fb);overflow-wrap:anywhere}
+.sc span{display:block;color:var(--muted);font-size:.85rem;line-height:1.35;overflow-wrap:anywhere}
+.sc em{margin-left:auto;font:800 1.1rem var(--fd);color:var(--leaf);font-style:normal;white-space:nowrap}
+.pact{flex:1 0 100%;display:flex;gap:8px}
+.pb{flex:1;min-height:44px;padding:0 10px;border-radius:99px;border:2px solid var(--line);background:#fff;font:800 .9rem/1.15 var(--fd)}
+.pb:active{transform:scale(.96)}
+.pb.rm{color:#c8321f;border-color:#f3c9c2;background:#fff5f3}
+.left{margin:4px 0 0;text-align:right;font:700 .9rem var(--fd);color:var(--muted)}
+#surprise .sh h2{display:inline-block;transform-origin:left center;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,60%,100%{transform:none}70%{transform:rotate(-3deg) scale(1.04)}82%{transform:rotate(2deg)}}
+
+/* full screens */
+.full{position:fixed;inset:0;z-index:90;background:var(--paper);overflow:auto;padding:20px max(16px,env(safe-area-inset-left,0px)) calc(20px + var(--safe));display:flex;flex-direction:column;gap:12px}
+.full>*{width:min(720px,100%);margin-left:auto;margin-right:auto}
+.full h2{margin:0;font:800 1.7rem var(--fd)}
+.full ul{list-style:none;margin:0;padding:0;flex:1}
+.full li{display:flex;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;font:800 1.2rem/1.35 var(--fb)}
+.full li b{color:var(--coral)}
+.full li span{flex:1;min-width:0}
+.full .big{font:800 2.4rem var(--fd);text-align:right}
+.zoom{align-items:center;justify-content:center;background:#fffaf0fa}
+.zoom img{max-width:100%;max-height:78vh;border-radius:18px;box-shadow:0 20px 50px -20px #0007}
+.poster{align-items:center;text-align:center}
+.sheetp{width:min(420px,100%)!important;background:#fff;border:10px solid var(--sun);outline:4px solid var(--ink);border-radius:26px;padding:26px 18px}
+.sheetp .wm{font-size:4.2rem}.sheetp .am-name{margin-top:10px}
+.sheetp .scan{margin:14px 0 0;font:800 1.5rem/1.25 var(--fd);color:var(--blue)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + var(--safe));z-index:100;background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font:700 .95rem var(--fd);width:max-content;max-width:90vw;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  .rv{opacity:1!important;transform:none!important}.wm .l{animation:none!important}.intro,.bl,.cb{display:none!important}
+  @page{size:A4;margin:10mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;background:#fff}
+  body>*:not(#poster){display:none!important}
+  #poster{position:static;display:flex!important;padding:0;overflow:visible;background:#fff}
+  #poster .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-food" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/></symbol>
+  <symbol id="i-goat" viewBox="0 0 24 24"><path d="M4.5 11c0-3.4 3.4-6 7.7-6s7.3 2.4 7.3 6-2.2 8-7.4 8-7.6-4.6-7.6-8z"/><circle cx="13" cy="11.5" r="2.4"/></symbol>
+  <symbol id="i-chicken" viewBox="0 0 24 24"><circle cx="15" cy="9" r="5.2"/><path d="M11.4 12.6 5.5 18.5"/><circle cx="4.6" cy="19.4" r="1.5"/></symbol>
+  <symbol id="i-pizza" viewBox="0 0 24 24"><path d="M3 7c6-4.4 12-4.4 18 0L12 21z"/><circle cx="9.5" cy="9.5" r="1.2"/><circle cx="14.5" cy="10" r="1.2"/><circle cx="12" cy="14.5" r="1.2"/></symbol>
+  <symbol id="i-sandwich" viewBox="0 0 24 24"><path d="M3.5 10.5a8.5 5.5 0 0 1 17 0z"/><path d="M3 14h18M4.5 14l1 4.5h13l1-4.5"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 10a8 6 0 0 1 16 0zM3 13.5c3 1.6 3-1.2 6 0s3-1.2 6 0 3 1.2 6 0M4 16h16l-1.5 4h-13z"/></symbol>
+  <symbol id="i-juice" viewBox="0 0 24 24"><path d="M6.5 8h11L16 20.5H8zM13 8l2.2-5h3M7.4 13h9.2"/></symbol>
+  <symbol id="i-hot" viewBox="0 0 24 24"><path d="M5 9.5h11V15a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.8a2.2 2.2 0 0 1 0 4.4H16M8.5 3.5v3M12.5 3.5v3"/></symbol>
+  <symbol id="i-lunch" viewBox="0 0 24 24"><path d="M6 3v7.5M4 3v5a2 2 0 0 0 4 0V3M6 11v10M17 3c-2.4 2-2.4 6.5 0 8.6V21"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c4-6 11-6 15 0-4 6-11 6-15 0zM18 12l3.6-4v8z"/><circle cx="8" cy="11" r=".6"/></symbol>
+  <symbol id="i-salad" viewBox="0 0 24 24"><path d="M3 12h18a9 8 0 0 1-18 0zM8 12c0-3.6 1.8-5.8 4-7 2.2 1.2 4 3.4 4 7"/></symbol>
+  <symbol id="i-cold" viewBox="0 0 24 24"><path d="M10 3h4v4l2 3v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10l2-3zM8 13h8"/></symbol>
+  <symbol id="i-wine" viewBox="0 0 24 24"><path d="M7 3h10c0 5.4-1.2 8-5 8S7 8.4 7 3zM12 11v9M8 21h8"/></symbol>
+  <symbol id="i-cake" viewBox="0 0 24 24"><path d="M3 14l18-5.5V17H3zM3 14v3.5h18M10 9.6l1-4.2 2.2 1"/></symbol>
+  <symbol id="i-extra" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.8 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-4 3.2-6.2 7-6.2s7 2.2 7 6.2"/></symbol>
+</svg>
+
+<div class="cb" id="cb" aria-hidden="true"><svg viewBox="0 0 34 54"><ellipse cx="17" cy="19" rx="14" ry="18" fill="currentColor"/><path d="M17 37l-3 5h6z" fill="currentColor"/><path d="M17 42c-3 4 3 7 0 11" fill="none" stroke="#18213d" stroke-opacity=".5" stroke-width="1.5"/><ellipse cx="11" cy="12" rx="3.5" ry="6" fill="#fff" opacity=".4"/></svg></div>
+
+<div class="intro" id="intro" role="dialog" aria-label="Welcome">
+  <div class="mark"><span class="wm" id="introWm" aria-hidden="true"></span><span class="s1">Junior Playground</span><span class="s2">&amp; Restaurant</span>
+    <p class="welcome">Welcome · እንኳን ደህና መጡ</p>
+    <button class="btn sun go" type="button" id="introGo">Tap to enter · ግባ</button></div>
+</div>
+<div class="awning" aria-hidden="true"></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="logo" id="logo" aria-label="Logo">D</div>
+    <h1 class="mark" aria-label="Disney Junior Playground and Restaurant"><span class="wm" id="heroWm" aria-hidden="true"></span><span class="s1">Junior Playground</span><span class="s2">&amp; Restaurant</span></h1>
+    <div class="am-name">ዲዝኒ ጁኒየር ፕሌይግራውንድ እና ሬስቶራንት</div>
+    <p class="popt" id="popt" role="status">Tap the letters to pop them · ፊደላቱን ነክተው ያፈንዱ</p>
+    <p class="tag">Fresh food, shawarma, juice and coffee<br>in the heart of Addis Ababa</p>
+    <div class="hbtns">
+      <a class="btn sun" href="#menu">See the menu · ሜኑ</a>
+      <button class="btn coral" type="button" id="supTop">Surprise me · አስገርመኝ</button>
+    </div>
+    <div class="wall" id="wall"></div>
+  </div>
+</header>
+
+<div class="bar" id="menu">
+  <div class="wrap">
+    <div class="srow">
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search · ፈልግ" aria-label="Search the menu" autocomplete="off"></label>
+      <button class="fbtn" type="button" id="fast" aria-pressed="false">Fasting<br>ጾም</button>
+    </div>
+    <nav class="rail" id="rail" aria-label="Menu categories"></nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="sup">
+    <div><h2>Can't decide? · ማን ልምረጥ?</h2><p>Tell us your budget and how many are at the table. We pick dishes that go well together. · በጀትዎን እና የሰው ብዛት ይንገሩን።</p></div>
+    <button class="btn coral" type="button" id="supMid">Surprise me</button>
+  </section>
+  <div id="cats"></div>
+  <p class="empty" id="none" hidden>Nothing found. Try another word.</p>
+
+  <section class="card" id="comment">
+    <h2>Leave a comment<br>አስተያየት ይስጡ</h2>
+    <form id="cform">
+      <input class="field" id="cname" maxlength="40" placeholder="Your name (optional) · ስም" aria-label="Your name">
+      <textarea class="field" id="ctext" maxlength="600" required placeholder="Your comment · አስተያየትዎ" aria-label="Your comment"></textarea>
+      <button class="btn blue" id="send" type="submit">Send comment · ላክ</button>
+    </form>
+    <p id="cmsg" role="status"></p>
+  </section>
+
+  <section class="card" id="info">
+    <h2>Visit us · ይጎብኙን</h2>
+    <ul class="rows" id="rows"></ul>
+    <p>Prices are in Ethiopian birr. Your waiter confirms the final bill.</p>
+  </section>
+
+  <section class="card" id="qr">
+    <h2>Menu QR code</h2>
+    <p>Put it on your tables so guests can scan and order.</p>
+    <button class="btn blue" type="button" id="getQr">Get QR</button>
+    <div class="qrbox" id="qrBox"></div>
+    <button class="btn" type="button" id="openPoster">Printable poster</button>
+  </section>
+
+  <section class="ad" aria-label="Zaytan Inspirations offer">
+    <div>
+      <span class="off">73% OFF</span>
+      <h2>Want your own QR menu like this? Get 73% OFF. Order today!</h2>
+      <p>Christmas price: <s>22,222</s> <b>6,000 ETB</b>. Over 53 clients already use our QR menu service.</p>
+      <div class="contacts">
+        <a class="btn blue" href="https://zaytan.site" target="_blank" rel="noopener">Website: zaytan.site</a>
+        <a class="btn dark" href="https://t.me/ZAYTANS" target="_blank" rel="noopener">Telegram: @ZAYTANS</a>
+        <a class="btn sun" href="https://wa.me/251923231497?text=Hello%20Zaytan%20Inspirations%2C%20I%20want%20a%20QR%20menu." target="_blank" rel="noopener">WhatsApp: +251923231497</a>
+        <a class="btn" href="tel:+251923231497">Call: +251923231497</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Developed by Zaytan Inspirations<br>Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Zeki</a></footer>
+
+<button class="ob" id="ob" type="button" hidden><span class="c" id="obC">0</span><span class="l">Your order · ትዕዛዝ</span><span class="s" id="obT">0 ETB</span></button>
+<div class="veil" id="veil" hidden></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Your order" hidden>
+  <div class="sh"><h2>Your order</h2><button class="x" type="button" id="shX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div id="lines"></div>
+  <div class="total"><span>Total · ጠቅላላ</span><b id="shTot">0 ETB</b></div>
+  <input class="tbl" id="table" maxlength="12" placeholder="Table number (optional)" aria-label="Table number">
+  <div class="acts">
+    <button class="btn sun" type="button" id="show">Show to waiter</button>
+    <a class="btn dark" id="call" hidden>Call to Order</a>
+    <a class="btn blue" id="wa" target="_blank" rel="noopener" hidden>Send order on WhatsApp</a>
+    <a class="btn blue" id="tg" target="_blank" rel="noopener" hidden>Send order on Telegram</a>
+    <button class="btn" type="button" id="copy">Copy order</button>
+    <button class="btn" type="button" id="clear">Clear all</button>
+  </div>
+</section>
+
+<section class="sheet" id="surprise" role="dialog" aria-modal="true" aria-label="Budget surprise" hidden>
+  <div class="sh"><h2>Budget Surprise<br>የበጀት ድንቅ ምርጫ</h2><button class="x" type="button" id="supX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <p class="hint">Pick how many people and how much you want to spend. We choose food and drinks that go together. · ስንት ሰው እና ምን ያህል ብር እንደሆነ ይምረጡ።</p>
+
+  <div class="lab">How many people? · ስንት ሰው?</div>
+  <div class="party">
+    <div class="qty lg"><button type="button" id="pm" aria-label="One less person">−</button><b id="pn" aria-live="polite">2</b><button type="button" id="pp" aria-label="One more person">+</button></div>
+    <div class="ppl" id="ppl" aria-hidden="true"></div>
+  </div>
+
+  <div class="lab">Your budget · በጀትዎ (ETB)</div>
+  <div class="chips" id="bchips"></div>
+  <input class="tbl" id="bcustom" type="number" inputmode="numeric" min="1" max="100000" placeholder="Or type your own amount · የራስዎን መጠን ይጻፉ" aria-label="Custom budget in birr">
+
+  <div class="opts">
+    <label class="chk"><input type="checkbox" id="noAlc" checked> No alcohol · ያለ አልኮል</label>
+    <label class="chk"><input type="checkbox" id="fastOnly"> Fasting only · ጾም ብቻ</label>
+  </div>
+
+  <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+  <div class="pick" id="pick"></div>
+  <div class="total"><span>Together · ድምር</span><b id="supTot">0 ETB</b></div>
+  <p class="left" id="supLeft"></p>
+  <div class="acts">
+    <button class="btn sun" type="button" id="supAdd">Add all to my order · ሁሉንም ጨምር</button>
+    <button class="btn coral" type="button" id="supAgain">Try another · ሌላ</button>
+  </div>
+</section>
+
+<section class="full" id="wt" role="dialog" aria-modal="true" aria-label="Order for the waiter" hidden>
+  <h2 id="wtH">Order</h2><ul id="wtL"></ul><div class="big" id="wtT"></div>
+  <button class="btn dark" type="button" id="wtX">Back to menu</button>
+</section>
+
+<section class="full zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+  <img id="zoomImg" alt=""><button class="btn dark" type="button" id="zoomX">Close photo</button>
+</section>
+
+<section class="full poster" id="poster" role="dialog" aria-modal="true" aria-label="Poster" hidden>
+  <div class="sheetp">
+    <div class="mark"><span class="wm" id="posterWm"></span><span class="s1">Junior Playground</span><span class="s2">&amp; Restaurant</span></div>
+    <div class="qrbox" id="posterQr"></div>
+    <p class="scan">Scan to see the menu<br>ሜኑ ለማየት ስካን ያድርጉ</p>
+  </div>
+  <button class="btn sun" type="button" id="print">Print / Save as PDF</button>
+  <button class="btn" type="button" id="posterX">Back to menu</button>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* ===================== EDIT HERE ===================== */
+var MENU_URL = '';          /* online link of this menu. Empty = this page's own address */
+var SHEET_CSV_URL = '';     /* Google Sheets "Publish to web" CSV link for price updates (see the guide) */
+var COMMENT_URL = '';       /* Cloudflare Worker link. Empty = comment opens Telegram for the guest to press send */
+var COMMENT_PHONE = '251944221781';
+var CONFIG = {phone:'',whatsapp:'',telegram:'',address:'',hours:'',map:'',logo:''};
+var IMG_PATH = 'https://zaytan.site/images/';   /* folder that holds the photos */
+
+var PHOTOS = {
+  food:['photo_2026-12-11_13-20-19 (2).jpg','photo_2026-12-11_13-21-01.jpg'],
+  lunch:['photo_2026-12-12_12-32-00.jpg'],
+  goat:['photo_2026-12-11_13-20-15.jpg'],
+  chicken:['photo_2026-12-12_12-32-16.jpg'],
+  pizza:['photo_2026-12-11_13-20-19.jpg'],
+  sandwich:['photo_2026-12-11_13-20-14.jpg'],
+  burger:['photo_2026-12-11_13-20-17.jpg'],
+  hot:['photo_2026-12-11_13-20-12.jpg'],
+  fish:['photo_2026-12-11_13-20-06.jpg'],
+  juice:['images (6).jpg'],
+  shake:['images (6).jpg'],
+  cold:['photo_2026-12-11_13-20-22.jpg'],
+  cake:['photo_2026-12-11_13-20-21.jpg'],
+  /* new: upload these into the images folder and they appear automatically */
+  pasta:['pasta.jpg'],
+  salad:['salad.jpg'],
+  milk:['milk.jpg'],
+  wine:['wine.jpg'],
+  extra:['extra.jpg']
+};
+
+/* fasting (ጾም) dishes. Please confirm with the kitchen. The Google Sheet can override this. */
+var FASTING=['Jebena Buna','Machine Buna','Tea','Double Tea','Lemon Tea','Green Tea','Special Tea','Keshir Tea','Spris','Yetsom Macchiato','Yetsom Firfir','Rice with Vegetable','Rice with Sauce','Beyanetu','Shiro Feses','Tegabino','Suf Fetfet','Timatimi Lebleb','Gomen Tibs','Pasta with Sauce','Pasta with Vegetable','Mokoroni Sose','Vegetable Wrap','Vegetable Sandwich','French Fries','Mixed Salad','Fruit Salad','Avocado Juice','Mango Juice','Papaya Juice','Pineapple Juice','Strawberry Juice','Mixed Juice','Amboha','Water','Soft Drink','Extra Enjera','Extra Bread','Extra Chips'];
+
+/* ingredients shown under a dish */
+var DESC={'Mixed Juice':'Strawberry, avocado, papaya<br>እንጆሪ፣ አቮካዶ፣ ፓፓያ'};
+
+/* "Chef pick" badges: [category id, English name]. Edit freely. */
+var SUP_FOOD=[['burger','Tower Burger'],['pizza','Disney Pizza'],['lunch','Special Kitifo'],['lunch','Special Dullet'],['chicken','Shawarma']];
+var SUP_DRINK=[['hot','Special Tea'],['cold','Special Bedele Beer'],['wine','Vodka'],['wine','Whisky'],['juice','Mixed Juice']];
+
+/* Budget buttons in the Surprise window (birr) */
+var BUDGETS=[500,1000,1500,2000,3000,5000];
+
+/* meal sets that go well together. [id, English, Amharic, serves (people), flags (a=alcohol, k=kids), [[category, item name, size, quantity], ...]]
+   Prices always come from the menu above, so they stay correct when prices change. */
+var COMBOS=[
+ ['bite','Quick bite','ፈጣን መክሰስ',1,'',[['cake','Donut','',1],['hot','Jebena Buna','',1]]],
+ ['bunab','Coffee & bread','ቡና እና ዳቦ',1,'',[['hot','Jebena Buna','',1],['extra','Extra Bread','',1]]],
+ ['avob','Avocado break','የአቮካዶ እረፍት',1,'',[['juice','Avocado Juice','',1],['extra','Extra Bread','',1]]],
+ ['kidsnack','Kids snack','የልጆች መክሰስ',1,'k',[['cake','Donut with Chocolate','',1],['milk','Milk','½ L',1]]],
+ ['sweetcup','Sweet & tea','ጣፋጭ እና ሻይ',1,'',[['cake','Banana Cake','',1],['hot','Tea','',1]]],
+ ['tiramisu','Coffee break','የቡና እረፍት',1,'',[['cake','Tiramisu','',1],['hot','Macchiato','',1]]],
+ ['chech','Breakfast','ቁርስ',1,'',[['food','Chechebsa Bemar','',1],['hot','Tea','',1]]],
+ ['shirof','Fasting shiro','የጾም ሽሮ',1,'',[['lunch','Shiro Feses','',1],['hot','Tea','',1]]],
+ ['full','Full & coffee','ፉል እና ቡና',1,'',[['food','Full','',1],['hot','Machine Buna','',1]]],
+ ['fetira','Fetira & macchiato','ፈጢራ እና ማኪያቶ',1,'',[['food','Fetira','',1],['hot','Macchiato','',1]]],
+ ['tegab','Tegabino lunch','ተጋቢኖ ምሳ',1,'',[['lunch','Tegabino','',1],['cold','Amboha','',1]]],
+ ['yfir','Fasting breakfast','የጾም ቁርስ',1,'',[['food','Yetsom Firfir','',1],['hot','Yetsom Macchiato','',1]]],
+ ['gomen','Gomen besiga','ጎመን በስጋ',1,'',[['lunch','Gomen Besiga','',1],['hot','Tea','',1]]],
+ ['burg1','Simple burger','ቀላል በርገር',1,'k',[['burger','Plain Burger','',1],['cold','Soft Drink','',1]]],
+ ['icec','Ice cream & shake','አይስክሬም እና ሼክ',1,'k',[['cake','Ice Cream with Cup','',1],['shake','Banana Shake','',1]]],
+ ['cupc','Cupcake & milkshake','ካፕ ኬክ እና ሼክ',1,'k',[['cake','Cupcake','',1],['shake','Milk Shake','',1]]],
+ ['bey','Beyanetu lunch','በየዓይነቱ ምሳ',1,'',[['lunch','Beyanetu','',1],['cold','Amboha','',1]]],
+ ['fruit','Fruit & spris','ፍራፍሬ እና ስፕሪስ',1,'',[['salad','Fruit Salad','',1],['hot','Spris','',1]]],
+ ['tibsb','Tibs & beer','ጥብስ እና ቢራ',1,'a',[['lunch','Tibs Firfir','',1],['cold','Beer','',1]]],
+ ['tibs','Tibs firfir','ጥብስ ፍርፍር',1,'',[['lunch','Tibs Firfir','',1],['hot','Macchiato','',1]]],
+ ['pastav','Veggie pasta','የአትክልት ፓስታ',1,'',[['pasta','Pasta with Vegetable','',1],['juice','Avocado Juice','',1]]],
+ ['lasa','Lasagna & soda','ላዛኛ',1,'',[['pizza','Lasagna','',1],['cold','Soft Drink','',1]]],
+ ['vegs','Veggie sandwich meal','የአትክልት ሳንድዊች',1,'',[['sandwich','Vegetable Sandwich','',1],['sandwich','French Fries','',1],['cold','Soft Drink','',1]]],
+ ['pastab','Pasta & juice','ፓስታ እና ጁስ',1,'',[['pasta','Pasta with Beef','',1],['juice','Mango Juice','',1]]],
+ ['salad','Fresh salad','ትኩስ ሰላጣ',1,'',[['salad','Mixed Salad','',1],['juice','Pineapple Juice','',1]]],
+ ['kit','Kitifo & tea','ክትፎ እና ሻይ',1,'',[['lunch','Kitifo','',1],['hot','Tea','',1]]],
+ ['little','Little champ','ትንሽ ጀግና',1,'k',[['burger','Mini Cheese Burger','',1],['sandwich','French Fries','',1],['cake','Ice Pop','',1]]],
+ ['shaw','Shawarma meal','ሻወርማ ምግብ',1,'',[['chicken','Shawarma','',1],['cold','Soft Drink','',1]]],
+ ['kitb','Kitifo & beer','ክትፎ እና ቢራ',1,'a',[['lunch','Kitifo','',1],['cold','Special Bedele Beer','',1]]],
+ ['club','Club sandwich meal','ክለብ ሳንድዊች',1,'',[['sandwich','Club Sandwich','',1],['sandwich','French Fries','',1],['cold','Soft Drink','',1]]],
+ ['burg2','Burger meal','በርገር ምግብ',1,'k',[['burger','Cheese Burger','',1],['sandwich','French Fries','',1],['cold','Soft Drink','',1]]],
+ ['fish','Fish & fries','አሳ እና ችፕስ',1,'',[['fish','Fish Cutlet','',1],['sandwich','French Fries','',1],['juice','Papaya Juice','',1]]],
+ ['burg3','Tower feast','ታወር ድግስ',1,'',[['burger','Tower Burger','',1],['sandwich','French Fries','',1],['juice','Mixed Juice','',1]]],
+ ['agel','Agelgel to share','አገልግል ለሁለት',2,'',[['lunch','Agelgel','Full',1],['hot','Tea','',2]]],
+ ['pizzav','Veggie pizza for two','አትክልት ፒዛ ለሁለት',2,'',[['pizza','Vegetable Pizza','',1],['cold','Amboha','',2]]],
+ ['pizzac','Chicken pizza for two','ቺክን ፒዛ ለሁለት',2,'k',[['pizza','Chicken Pizza','',1],['cold','Soft Drink','',2]]],
+ ['pizzad','Disney pizza for two','ዲዝኒ ፒዛ ለሁለት',2,'k',[['pizza','Disney Pizza','',1],['cold','Soft Drink','',2]]],
+ ['twoburg','Two burgers & fries','ሁለት በርገር እና ችፕስ',2,'k',[['burger','Cheese Burger','',2],['sandwich','French Fries','',1],['cold','Soft Drink','',2]]],
+ ['rch','Roast chicken for two','የተጠበሰ ዶሮ ለሁለት',2,'',[['chicken','Roast Chicken','Half',1],['sandwich','French Fries','',1],['cold','Soft Drink','',2]]],
+ ['shek','Shekla tibs feast','ሸክላ ጥብስ ለሦስት',3,'',[['goat','Shekla Tibs','½ kg',1],['extra','Extra Enjera','',3],['hot','Tea','',3]]],
+ ['rcf','Whole roast chicken','ሙሉ ዶሮ ለአራት',4,'',[['chicken','Roast Chicken','Full',1],['sandwich','French Fries','',2],['cold','Soft Drink','',4]]]
+];
+/* sweet treats added when there is money left over: [category, item name] */
+var ADDS=[['cake','Donut'],['cake','Ice Pop'],['cake','Donut with Chocolate'],['cake','English Cake'],['cake','Banana Cake'],['cake','Cupcake'],['cake','Ice Cream with Cup'],['cake','Tiramisu']];
+
+/* [English, Amharic, price, size] */
+var BASE=[
+ {id:'hot',ic:'hot',t:'Hot Drinks',am:'ትኩስ መጠጦች',items:[
+  ['Jebena Buna','ጀበና ቡና',60],['Machine Buna','ማሽን ቡና',80],['Milk','ወተት',150],['Tea','ሻይ',70],['Double Tea','ደብል ሻይ',120],['Lemon Tea','ሻይ በሎሚ',80],['Green Tea','አረንጓዴ ሻይ',100],['Special Tea','ስፔሻል ሻይ',250],['Lewiz Tea','የለውዝ ሻይ',230],['Keshir Tea','የቀሽር ሻይ',100],['Spris','ስፕሪስ',100],['Macchiato','ማኪያቶ',160],['Double Macchiato','ደብል ማኪያቶ',240],['Yetsom Macchiato','የጾም ማኪያቶ',160]]},
+ {id:'food',ic:'food',t:'Food & Breakfast',am:'ምግብ እና ቁርስ',items:[
+  ['Fetira','ፈጢራ',350],['Fetira Special','ፈጢራ ስፔሻል',400],['Full','ፉል',400],['Special Full','ስፔሻል ፉል',450],['Yetsom Firfir','የጾም ፍርፍር',400],['Dabo Firfir','ዳቦ ፍርፍር',400],['Chechebsa Bemar','ጨጨብሳ በማር',350],['Chechebsa Beqibe','ጨጨብሳ በቅቤ',400],['Rice with Vegetable','ሩዝ በአትክልት',400],['Rice with Beef','ሩዝ በስጋ',500],['Rice with Sauce','ሩዝ በሶስ',400],['Qunta Firfir','ቋንጣ ፍርፍር',550],['Tibs Firfir','ጥብስ ፍርፍር',550],['Melas Senbar','ምላስ ሰንበር',800,'0.5 kg'],['Dulet','ዱለት',500],['Special Dullet','ስፔሻል ዱለት',700],['Enkulal Selsi','እንቁላል ስልስ',400],['Enkulal Firfir','እንቁላል ፍርፍር',400],['Omelet','ኦምሌት',400],['Egg with Beef','እንቁላል በስጋ',500],['Egg Sandwich','እንቁላል ሳንድዊች',550]]},
+ {id:'lunch',ic:'lunch',t:'Lunch',am:'ምሳ',items:[
+  ['Chiqina Tibs','ጭቅና ጥብስ',800],['Qunta Firfir','ቋንጣ ፍርፍር',550],['Tibs Firfir','ጥብስ ፍርፍር',550],['Special Shiro','ስፔሻል ሽሮ',400],['Bozena Shiro','ቦዘና ሽሮ',450],['Tegabino with Butter','ተጋቢኖ በቅቤ',450],['Laga Tibs','ላጋ ጥብስ',1200],['Kitifo','ክትፎ',1000],['Special Kitifo','ስፔሻል ክትፎ',1200],['Dulet','ዱለት',500],['Special Dullet','ስፔሻል ዱለት',700],['Beyanetu','በየዓይነቱ',550],['Shiro Feses','ሽሮ ፈሰስ',350],['Tegabino','ተጋቢኖ',400],['Tuna Firfir','ቱና ፍርፍር',600],['Suf Fetfet','ሱፍ ፍትፍት',400],['Timatimi Lebleb','ቲማቲም ለብለብ',400],['Gomen Tibs','ጎመን ጥብስ',400],['Gomen Besiga','ጎመን በስጋ',500],['Agelgel','አገልግል',900,'Full'],['Kikil','ቅቅል',500]]},
+ {id:'pasta',ic:'food',t:'Pasta',am:'ፓስታ',items:[
+  ['Pasta with Sauce','ፓስታ በሶስ',400],['Pasta with Vegetable','ፓስታ በአትክልት',400],['Pasta with Beef','ፓስታ በስጋ',500],['Mokoroni Sose','መኮሮኒ ሶስ',400]]},
+ {id:'goat',ic:'goat',t:'Goat Meat',am:'የፍየል ስጋ',items:[
+  ['Shekla Tibs','ሸክላ ጥብስ',1200,'¼ kg'],['Gazlight','ጋዝ ላይት',1200,'¼ kg'],['Shekla Tibs','ሸክላ ጥብስ',2200,'½ kg'],['Gazlight','ጋዝ ላይት',2200,'½ kg'],['Tresega','ጥሬ ስጋ',1200,'¼ kg'],['Tresega','ጥሬ ስጋ',2200,'½ kg'],['Goden Tibs','ጎድን ጥብስ',2200,'½ kg']]},
+ {id:'chicken',ic:'chicken',t:'Chicken & Shawarma',am:'ዶሮ እና ሻወርማ',items:[
+  ['Roast Chicken','የተጠበሰ ዶሮ',2300,'Full'],['Roast Chicken','የተጠበሰ ዶሮ',1500,'Half'],['Shawarma','ሻወርማ',1000]]},
+ {id:'pizza',ic:'pizza',t:'Pizza & Wraps',am:'ፒዛ እና ራፕ',items:[
+  ['Disney Pizza','ዲዝኒ ፒዛ',1400],['Disney Wrap','ዲዝኒ ራፕ',1400],['Chicken Pizza','ቺክን ፒዛ',1300],['Chicken Wrap','ቺክን ራፕ',1300],['Beef Pizza','ቢፍ ፒዛ',1300],['Beef Wrap','ቢፍ ራፕ',1300],['Margherita Pizza','ማርገሪታ ፒዛ',1300],['Half Half Pizza','ሃፍ ሃፍ ፒዛ',1400],['Altuna Pizza','አልቱና ፒዛ',1300],['Calzone Pizza','ካልዞኔ ፒዛ',1100],['Tuna Pizza','ቱና ፒዛ',1300],['Vegetable Pizza','አትክልት ፒዛ',1000],['Vegetable Wrap','አትክልት ራፕ',1000],['Lasagna','ላዛኛ',700]]},
+ {id:'burger',ic:'burger',t:'Burger',am:'በርገር',items:[
+  ['Tower Burger','ታወር በርገር',800],['Cheese Burger','ቺዝ በርገር',750],['Plain Burger','ፕሌን በርገር',500],['Mini Cheese Burger','ሚኒ ቺዝ በርገር',600]]},
+ {id:'sandwich',ic:'sandwich',t:'Sandwich',am:'ሳንድዊች',items:[
+  ['Vegetable Sandwich','አትክልት ሳንድዊች',450],['Club Sandwich','ክለብ ሳንድዊች',700],['Tuna Sandwich','ቱና ሳንድዊች',800],['French Fries','ችፕስ',350],['Egg Sandwich','እንቁላል ሳንድዊች',550]]},
+ {id:'fish',ic:'fish',t:'Fish',am:'አሳ',items:[['Fish Cutlet','አሳ ኮትሌት',700],['Fish Gulash','አሳ ጉላሽ',750]]},
+ {id:'salad',ic:'salad',t:'Salad',am:'ሰላጣ',items:[['Mixed Salad','ሚክስ ሰላጣ',600],['Tuna Salad','ቱና ሰላጣ',650],['Fruit Salad','የፍራፍሬ ሰላጣ',550]]},
+ {id:'juice',ic:'juice',t:'Fresh Juice',am:'ጁስ',items:[['Avocado Juice','አቮካዶ ጁስ',350],['Mango Juice','ማንጎ ጁስ',400],['Papaya Juice','ፓፓያ ጁስ',350],['Pineapple Juice','አናናስ ጁስ',350],['Strawberry Juice','እንጆሪ ጁስ',500],['Mixed Juice','ሚክስ ጁስ',400]]},
+ {id:'shake',ic:'juice',t:'Shakes',am:'ሼክ',items:[['Milk Shake','ወተት ሼክ',400],['Mixed Shake','ሚክስ ሼክ',400],['Strawberry Shake','እንጆሪ ሼክ',500],['Banana Shake','ሙዝ ሼክ',400],['Ice Coffee','አይስ ቡና',400]]},
+ {id:'milk',ic:'cold',t:'Milk Products',am:'የወተት ምርቶች',items:[['Ergo','እርጎ',200],['Ergo Takeaway','እርጎ (ይዞ ለመሄድ)',220],['Milk','ወተት',100,'½ L'],['Milk','ወተት',200,'1 L']]},
+ {id:'cake',ic:'cake',t:'Cakes & Sweets',am:'ኬክ እና ጣፋጮች',items:[
+  ['Torta Cake','ቶርታ ኬክ',2200,'1 kg'],['English Cake','ኢንግሊሽ ኬክ',200],['Banana Cake','የሙዝ ኬክ',200],['Character Cake','ካራክተር ኬክ',250],['Cupcake','ካፕ ኬክ',200],['Black Forest','ብላክ ፎረስት',250],['Black Forest','ብላክ ፎረስት',2200,'1 kg'],['Tiramisu','ቲራሚሱ',250],['Donut with Chocolate','ዶናት በቸኮሌት',150],['Donut','ዶናት',80],['Cookies','ኩኪስ',500,'½ kg'],['Cookies','ኩኪስ',250,'¼ kg'],['Ice Pop','አይስ ፖፕ',130],['Ice Cream with Cup','አይስክሬም በካፕ',200]]},
+ {id:'cold',ic:'cold',t:'Cold Drinks',am:'ቀዝቃዛ መጠጦች',note:'Alcoholic drinks are for guests aged 18 and over.',items:[
+  ['Amboha','አምቦ ውሃ',100],['Water','ውሃ',70,'0.6 L'],['Water','ውሃ',90,'1 L'],['Soft Drink','ለስላሳ',100],['Beer','ቢራ',130],['Arada Beer','አራዳ ቢራ',150],['Special Bedele Beer','ስፔሻል በደሌ ቢራ',150],['Heineken Beer','ሄኒከን ቢራ',150],['Single Draft','ሲንግል ድራፍት',90],['Jambo','ጃምቦ',110]]},
+ {id:'wine',ic:'wine',t:'Wine & Spirits',am:'ወይን እና መጠጥ',note:'Alcoholic drinks are for guests aged 18 and over.',items:[
+  ['Acacia White','አካሺያ ነጭ',2200],['Acacia Rose','አካሺያ ሮዝ',2000],['Acacia Red','አካሺያ ቀይ',2000],['Askumite','አክሱሚት',1500],['Awash','አዋሽ',1400],['Awash Takashino','አዋሽ ታካሺኖ',1900],['Kemila','ከሚላ',1800],['Guder','ጉደር',1600],['Rift Valley White','ሪፍት ቫሊ ነጭ',2200],['Rift Valley Rose','ሪፍት ቫሊ ሮዝ',2000],['Rift Valley Red','ሪፍት ቫሊ ቀይ',2000],['Uzo','ኡዞ',1000],['Vodka','ቮድካ',10000],['Whisky','ውስኪ',15000]]},
+ {id:'extra',ic:'extra',t:'Extras',am:'ተጨማሪ',items:[
+  ['Extra Enjera','ተጨማሪ እንጀራ',25],['Extra Bread','ተጨማሪ ዳቦ',20],['Extra Tuna','ተጨማሪ ቱና',300],['Extra Chips','ተጨማሪ ችፕስ',150],['Extra Egg','ተጨማሪ እንቁላል',30],['Juice Box','የጁስ ማሸጊያ',50],['Extra Cheese','ተጨማሪ ቺዝ',250],['Aluminium Foil','አሉሚኒየም ፎይል',50],['Burger Box','የበርገር ሳጥን',120],['Pizza Box','የፒዛ ሳጥን',120],['Plastic Box','የፕላስቲክ ሳጥን',100]]}
+];
+
+/* ===================== APP ===================== */
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function icon(id){return '<svg class="i" aria-hidden="true"><use href="#i-'+id+'"/></svg>'}
+function money(n){return n.toLocaleString('en-US')+' ETB'}
+function norm(s){return String(s||'').toLowerCase().replace(/\s+/g,' ').trim()}
+function keyOf(cid,n,s){return cid+'|'+n+'|'+(s||'')}
+var TINTS=['#ffe9a6','#dcecff','#ffdcd5','#d8f3e0'];
+
+/* a clearly visible photo; tries three folders, shows an icon if none loads */
+function photo(file,id,alt,noZoom,onMiss){
+  var box=el('div','ph');
+  function miss(){box.innerHTML='<div class="miss">'+icon(id)+'</div>';if(onMiss)onMiss()}
+  if(!file){miss();return box}
+  var list=[IMG_PATH,'/images/','images/'].map(function(b){return b+encodeURI(file)}),i=0,im=new Image();
+  im.alt=alt;im.decoding='async';
+  im.onerror=function(){if(++i<list.length)im.src=list[i];else miss()};
+  if(!noZoom)im.onclick=function(){$('#zoomImg').src=im.src;$('#zoomImg').alt=alt;$('#zoom').hidden=false};
+  im.src=list[0];box.appendChild(im);return box;
+}
+
+/* ---- menu data: built-in list + optional Google Sheet ---- */
+var MENU=[],byKey={},cart={},fastOnly=false;
+function compose(rows){
+  MENU=BASE.map(function(c,ci){
+    return {id:c.id,ic:c.ic,t:c.t,am:c.am,note:c.note,photos:PHOTOS[c.id]||[],items:c.items.map(function(it){
+      return {n:it[0],a:it[1],p:it[2],s:it[3]||'',off:false,f:FASTING.indexOf(it[0])>-1,k:keyOf(c.id,it[0],it[3])};
+    })};
+  });
+  if(!rows)return;
+  rows.forEach(function(r){
+    var cat=MENU.filter(function(c){return norm(c.id)===norm(r.category)||norm(c.t)===norm(r.category)})[0];
+    if(!cat||!r.name)return;
+    var size=r.size||'',found=cat.items.filter(function(i){return norm(i.n)===norm(r.name)&&norm(i.s)===norm(size)})[0];
+    var price=parseInt(String(r.price||'').replace(/[^\d]/g,''),10);
+    var av=norm(r.available),off=/^(no|false|0|sold|sold out|finished|n)$/.test(av);
+    var fs=norm(r.fasting),fv=/^(yes|true|1|y)$/.test(fs)?true:(/^(no|false|0|n)$/.test(fs)?false:null);
+    if(!found){
+      if(!(price>0))return;
+      found={n:r.name,a:r.amharic||'',p:price,s:size,off:false,f:false,k:keyOf(cat.id,r.name,size)};cat.items.push(found);
+    }
+    if(price>0)found.p=price;
+    if(r.amharic)found.a=r.amharic;
+    found.off=off;if(fv!==null)found.f=fv;
+  });
+}
+function parseCsv(t){
+  var rows=[],r=[],f='',q=false,i,c;
+  for(i=0;i<t.length;i++){c=t.charAt(i);
+    if(q){if(c==='"'){if(t.charAt(i+1)==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===','){r.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t.charAt(i+1)==='\n')i++;r.push(f);f='';rows.push(r);r=[]}
+    else f+=c;
+  }
+  if(f!==''||r.length){r.push(f);rows.push(r)}
+  var head=(rows.shift()||[]).map(function(h){return norm(h)});
+  return rows.filter(function(x){return x.join('').trim()}).map(function(x){var o={};head.forEach(function(h,j){o[h]=(x[j]||'').trim()});return o});
+}
+
+/* ---- build the page from MENU ---- */
+function build(){
+  byKey={};$('#rail').innerHTML='';$('#cats').innerHTML='';
+  MENU.forEach(function(c,ci){
+    var files=c.photos;
+    var dot=el('a','dot');dot.href='#c-'+c.id;dot.dataset.c=c.id;
+    dot.appendChild(photo(files[0],c.ic,'',true));dot.appendChild(el('span','',esc(c.t)));
+    $('#rail').appendChild(dot);
+
+    var sec=el('section','cat'+(files.length?'':' nophoto'));sec.id='c-'+c.id;sec.dataset.c=c.id;
+    var ban=el('div',files.length?'banner':'');
+    if(files.length){var shots=el('div','shots'+(files.length>1?' two':''));var gone=0;files.forEach(function(f){shots.appendChild(photo(f,c.ic,c.t,false,function(){if(++gone===files.length&&shots.parentNode){ban.removeChild(shots);ban.className='';sec.classList.add('nophoto')}}))});ban.appendChild(shots)}
+    ban.appendChild(el('div','ttl','<span class="badge">'+icon(c.ic)+'</span><div><h2>'+esc(c.t)+'</h2><p>'+esc(c.am)+'</p></div><span class="num">'+c.items.length+'</span>'));
+    sec.appendChild(ban);
+
+    var list=el('div','items');
+    c.items.forEach(function(it){
+      byKey[it.k]=it;it.cat=c;
+      var pick=isPick(c.id,it.n);
+      var tags=(it.f?'<span class="tg f">Fasting · ጾም</span>':'')+(pick?'<span class="tg p">Chef pick</span>':'')+(it.off?'<span class="tg o">Sold out · አልቋል</span>':'');
+      var card=el('div','it'+(it.off?' off':''),'<div class="thumb" style="--tint:'+TINTS[ci%4]+'">'+icon(c.ic)+'</div><div class="t"><div class="en">'+esc(it.n)+(it.s?'<span class="size">'+esc(it.s)+'</span>':'')+'</div><div class="am">'+esc(it.a)+'</div>'+(DESC[it.n]?'<div class="desc">'+DESC[it.n]+'</div>':'')+(tags?'<div class="tags">'+tags+'</div>':'')+'<div class="price">'+it.p.toLocaleString('en-US')+'<small>ETB</small></div></div><div class="ctl"></div>');
+      card.dataset.k=it.k;card.dataset.f=it.f?'1':'';
+      card.dataset.s=(it.n+' '+it.a+' '+it.s+' '+c.t+' '+c.am).toLowerCase();
+      list.appendChild(card);
+    });
+    sec.appendChild(list);
+    if(c.note)sec.appendChild(el('p','note',esc(c.note)));
+    $('#cats').appendChild(sec);
+  });
+  Object.keys(cart).forEach(function(k){if(!byKey[k]||byKey[k].off)delete cart[k]});
+  paint();filter();measure();observeRv();
+}
+function isPick(cid,n){return SUP_FOOD.concat(SUP_DRINK).some(function(x){return x[0]===cid&&x[1]===n})}
+
+/* hero photo wall: traditional lunch first and large, then pizza and chicken */
+[['lunch','Traditional · ባህላዊ ምግብ','wide'],['pizza','Pizza · ፒዛ',''],['chicken','Chicken · ዶሮ','']].forEach(function(w){
+  var f=el('figure','shot '+w[2]);
+  f.appendChild(photo(PHOTOS[w[0]][0],w[0],w[1]));
+  f.appendChild(el('figcaption','','<a href="#c-'+w[0]+'">'+w[1]+'</a>'+(w[0]==='lunch'?'<button class="fpill" type="button" id="wallFast">Fasting dishes · የጾም ምግብ</button>':'')));
+  $('#wall').appendChild(f);
+});
+
+/* ---- order ---- */
+try{var saved=JSON.parse(localStorage.getItem('disney-order-v4')||'{}');Object.keys(saved).forEach(function(k){var q=parseInt(saved[k],10);if(q>0)cart[k]=Math.min(q,99)})}catch(e){}
+function totals(){var n=0,t=0;Object.keys(cart).forEach(function(k){if(byKey[k]){n+=cart[k];t+=cart[k]*byKey[k].p}});return{n:n,t:t}}
+function qtyHtml(k){return '<div class="qty"><button type="button" data-a="-1" aria-label="Remove one">−</button><b>'+cart[k]+'</b><button type="button" data-a="1" aria-label="Add one">+</button></div>'}
+function orderText(){
+  var tb=$('#table').value.trim();
+  return 'Order'+(tb?' - Table '+tb:'')+'\n'+Object.keys(cart).filter(function(k){return byKey[k]}).map(function(k){var i=byKey[k];return cart[k]+' x '+i.n+(i.s?' ('+i.s+')':'')+' = '+money(i.p*cart[k])}).join('\n')+'\nTotal: '+money(totals().t);
+}
+function paint(){
+  $$('.it').forEach(function(c){var k=c.dataset.k,it=byKey[k];if(!it)return;c.classList.toggle('has',!!cart[k]);c.querySelector('.ctl').innerHTML=it.off?'':(cart[k]?qtyHtml(k):'<button class="add" type="button" data-a="1" aria-label="Add '+esc(it.n)+'">+</button>')});
+  var s=totals(),keys=Object.keys(cart).filter(function(k){return byKey[k]});
+  $('#obC').textContent=s.n;$('#obT').textContent=money(s.t);$('#ob').hidden=!s.n;$('#shTot').textContent=money(s.t);
+  $('#lines').innerHTML=keys.length?keys.map(function(k){var i=byKey[k];return '<div class="ln" data-k="'+esc(k)+'"><div class="t">'+esc(i.n)+'<small>'+esc(i.a)+(i.s?' · '+esc(i.s):'')+' · '+i.p.toLocaleString('en-US')+'</small></div>'+qtyHtml(k)+'<div class="sum">'+(i.p*cart[k]).toLocaleString('en-US')+'</div><button class="rm" type="button" data-a="del" aria-label="Remove '+esc(i.n)+'">×</button></div>'}).join(''):'<p class="empty">Your order is empty.</p>';
+  $('#show').disabled=$('#copy').disabled=$('#clear').disabled=!keys.length;
+  var text=encodeURIComponent(orderText());
+  [['#wa',CONFIG.whatsapp&&'https://wa.me/'+CONFIG.whatsapp+'?text='+text],['#tg',CONFIG.telegram&&'https://t.me/'+CONFIG.telegram+'?text='+text]].forEach(function(x){var a=$(x[0]);a.hidden=!x[1]||!keys.length;if(x[1])a.href=x[1]});
+  try{localStorage.setItem('disney-order-v4',JSON.stringify(cart))}catch(e){}
+}
+function change(k,d){
+  if(d==='del'){delete cart[k]}else{var q=(cart[k]||0)+(+d);if(q<=0)delete cart[k];else cart[k]=Math.min(q,99)}
+  paint();
+  var c=$('.it[data-k="'+k+'"]');if(c&&cart[k]){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+  var o=$('#ob');o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump');
+}
+$('#cats').addEventListener('click',function(e){
+  var c=e.target.closest('.it');if(!c||c.classList.contains('off'))return;
+  var b=e.target.closest('[data-a]');
+  if(b)change(c.dataset.k,b.dataset.a);else if(!e.target.closest('.qty'))change(c.dataset.k,1);
+});
+$('#lines').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b)change(b.closest('.ln').dataset.k,b.dataset.a)});
+$('#table').addEventListener('input',paint);
+
+function openSheet(id,open){$(id).hidden=$('#veil').hidden=!open;document.body.style.overflow=open?'hidden':''}
+$('#ob').onclick=function(){openSheet('#sheet',true)};
+$('#shX').onclick=function(){openSheet('#sheet',false)};
+$('#supX').onclick=function(){stopSpin();openSheet('#surprise',false)};
+$('#veil').onclick=function(){stopSpin();$('#sheet').hidden=$('#surprise').hidden=$('#veil').hidden=true;document.body.style.overflow=''};
+$('#clear').onclick=function(){cart={};paint()};
+function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2500)}
+function copy(t){
+  function old(){var a=el('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'Copied':'Could not copy')}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('Copied')},old);else old();
+}
+$('#copy').onclick=function(){copy(orderText())};
+$('#show').onclick=function(){
+  var tb=$('#table').value.trim();
+  $('#wtH').textContent='Order'+(tb?' · Table '+tb:'');
+  $('#wtL').innerHTML=Object.keys(cart).filter(function(k){return byKey[k]}).map(function(k){var i=byKey[k];return '<li><b>'+cart[k]+'×</b><span>'+esc(i.n)+(i.s?' · '+esc(i.s):'')+'<br>'+esc(i.a)+'</span><em>'+(i.p*cart[k]).toLocaleString('en-US')+'</em></li>'}).join('');
+  $('#wtT').textContent=money(totals().t);$('#wt').hidden=false;
+};
+$('#wtX').onclick=function(){$('#wt').hidden=true};
+$('#zoomX').onclick=function(){$('#zoom').hidden=true};
+addEventListener('keydown',function(e){if(e.key==='Escape'){$$('.full').forEach(function(f){f.hidden=true});$('#veil').click()}});
+
+/* ---- Budget Surprise: budget + people -> dishes that go together ---- */
+var S={n:2,b:1000,custom:false,busy:false,list:[],min:0,noAlc:true,fast:false},spinT,rollT;
+function stopSpin(){clearInterval(spinT);clearTimeout(rollT);S.busy=false}
+function resolve(raw){
+  var items=[],cost=0,f=true,i,r,it;
+  for(i=0;i<raw[5].length;i++){
+    r=raw[5][i];it=byKey[keyOf(r[0],r[1],r[2])];
+    if(!it||it.off)return null;
+    items.push({it:it,q:r[3]});cost+=it.p*r[3];if(!it.f)f=false;
+  }
+  return {id:raw[0],l:raw[1],a:raw[2],serves:raw[3],alc:raw[4].indexOf('a')>-1,kid:raw[4].indexOf('k')>-1,items:items,cost:cost,f:f};
+}
+function resolveAdd(a){
+  var it=byKey[keyOf(a[0],a[1],'')];
+  return it&&!it.off?{id:'add-'+a[1],kind:'add',l:'Sweet treat',a:'ጣፋጭ',serves:0,items:[{it:it,q:1}],cost:it.p}:null;
+}
+function cpool(){return COMBOS.map(resolve).filter(function(c){return c&&!(S.noAlc&&c.alc)&&!(S.fast&&!c.f)})}
+/* cheapest possible cost to feed k people, for k = 0..n */
+function dpOf(P,n){
+  var d=[0],k,j;
+  for(k=1;k<=n;k++){d[k]=Infinity;for(j=0;j<P.length;j++){if(P[j].serves<=k&&d[k-P[j].serves]+P[j].cost<d[k])d[k]=d[k-P[j].serves]+P[j].cost}}
+  return d;
+}
+function sum(list){return list.reduce(function(a,e){return a+e.cost},0)}
+function planOnce(P,d,B,n){
+  var res=[],rem=B,left=n,last=null,cand,good,src,diff,pick,tgt;
+  while(left>0){
+    cand=P.filter(function(c){return c.serves<=left&&c.cost+d[left-c.serves]<=rem});
+    if(!cand.length)return null;
+    tgt=rem/left;
+    good=cand.filter(function(c){return c.cost/c.serves>=tgt*.65});
+    src=good.length?good:cand;
+    diff=src.filter(function(c){return c!==last});if(diff.length)src=diff;
+    pick=src[Math.floor(Math.random()*src.length)];
+    res.push(pick);rem-=pick.cost;left-=pick.serves;last=pick;
+  }
+  return res;
+}
+function bestPlan(P,d,B,n){
+  var best=null,bc=-1,t,r,c,ads,left,lim,ok,a;
+  for(t=0;t<40;t++){r=planOnce(P,d,B,n);if(r){c=sum(r);if(c>bc){bc=c;best=r}}}
+  if(!best)return [];
+  if(!S.fast){
+    ads=ADDS.map(resolveAdd).filter(Boolean);left=B-bc;lim=Math.min(n,3);
+    while(best.filter(function(e){return e.kind==='add'}).length<lim){
+      ok=ads.filter(function(x){return x.cost<=left&&best.indexOf(x)<0});
+      if(!ok.length)break;
+      a=ok[Math.floor(Math.random()*ok.length)];best.push(a);left-=a.cost;
+    }
+  }
+  return best;
+}
+function tier(ph){return ph<300?['Snack time','የመክሰስ ሰዓት']:ph<500?['Light meal','ቀለል ያለ ምግብ']:ph<800?['Proper meal','ሙሉ ምግብ']:ph<1200?['Tasty feast','ጣፋጭ ድግስ']:['Royal feast','የንጉሥ ድግስ']}
+function lineOf(e,am){return e.items.map(function(x){return (x.q>1?x.q+' × ':'')+esc(am&&x.it.a?x.it.a:x.it.n)+(x.it.s?' ('+esc(x.it.s)+')':'')}).join(' + ')}
+function draw(spin){
+  var v=$('#verdict'),pk=$('#pick'),i=1,html='',t=sum(S.list),b=$('#supAdd');
+  if(!(S.min<=S.b)){
+    v.innerHTML=isFinite(S.min)
+      ?'<b>A little low for '+S.n+' · ለ'+S.n+' ሰው ትንሽ ነው</b>The smallest set for '+S.n+' '+(S.n===1?'person':'people')+' is '+money(S.min)+'.<br><button class="btn sun" type="button" data-use="'+S.min+'">Use '+money(S.min)+' · ተጠቀም</button>'
+      :'<b>Nothing fits these choices · ምንም የለም</b>Try turning off a filter.';
+    pk.innerHTML='';$('#supTot').textContent=money(0);$('#supLeft').textContent='';b.disabled=true;return;
+  }
+  var tr=tier(S.b/S.n);
+  v.innerHTML='<b>'+tr[0]+' · '+tr[1]+'</b>'+money(Math.round(S.b/S.n))+' per person · ለአንድ ሰው';
+  S.list.forEach(function(e,k){
+    var label,c=e.items[0].it.cat;
+    if(e.kind==='add')label='Sweet treat · ጣፋጭ';
+    else{label=e.serves===1?'Person '+i+' · ሰው '+i:'People '+i+'–'+(i+e.serves-1)+' · ሰዎች '+i+'–'+(i+e.serves-1);i+=e.serves}
+    html+='<div class="sc'+(e.kind==='add'?' add':'')+(spin?' spin':'')+'" data-i="'+k+'"><div class="thumb" style="--tint:'+TINTS[k%4]+'">'+icon(c?c.ic:'food')+'</div><div class="st"><small>'+label+'</small><b>'+esc(e.l)+(e.kind==='add'?'':' · '+esc(e.a))+'</b><span>'+lineOf(e,false)+'</span><span>'+lineOf(e,true)+'</span></div><em>'+e.cost.toLocaleString('en-US')+' ETB</em><div class="pact"><button class="pb" type="button" data-p="swap" aria-label="Swap '+esc(e.l)+'">Swap · ቀይር</button>'+(e.kind==='add'?'<button class="pb rm" type="button" data-p="rm" aria-label="Remove '+esc(e.l)+'">Remove · አስወግድ</button>':'')+'</div></div>';
+  });
+  pk.innerHTML=html;
+  $('#supTot').textContent=money(t);
+  $('#supLeft').textContent=S.list.length?'Left from your budget · ከበጀትዎ ቀሪ: '+money(Math.max(0,S.b-t)):'';
+  b.disabled=!!spin||!S.list.length;
+}
+function roll(celebrate){
+  clearInterval(spinT);
+  var P=cpool(),d=dpOf(P,S.n),k=0,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  S.min=d[S.n];
+  if(!(S.min<=S.b)){S.list=[];S.busy=false;draw(false);return}
+  function fin(){S.list=bestPlan(P,d,S.b,S.n);S.busy=false;draw(false);if(celebrate)confetti(innerWidth/2,innerHeight*.4,50)}
+  if(reduce){fin();return}
+  S.busy=true;
+  spinT=setInterval(function(){S.list=planOnce(P,d,S.b,S.n)||[];draw(true);if(++k>=6){clearInterval(spinT);fin()}},100);
+}
+function later(){clearTimeout(rollT);rollT=setTimeout(function(){roll(false)},300)}
+function sync(){
+  var i,h='';
+  $('#pn').textContent=S.n;
+  for(i=0;i<Math.min(S.n,8);i++)h+=icon('user');
+  if(S.n>8)h+='+'+(S.n-8);
+  $('#ppl').innerHTML=h;
+  $$('#bchips .chip').forEach(function(c){c.setAttribute('aria-pressed',String(!S.custom&&+c.dataset.b===S.b))});
+}
+function openSurprise(){
+  openSheet('#surprise',true);
+  if(!$('#bchips').children.length)BUDGETS.forEach(function(b){$('#bchips').appendChild(el('button','chip','<span>'+b.toLocaleString('en-US')+'</span><small>ETB</small>')).dataset.b=b;$('#bchips').lastChild.type='button'});
+  sync();roll(true);
+}
+$('#pm').onclick=function(){if(S.n>1){S.n--;sync();roll(false)}};
+$('#pp').onclick=function(){if(S.n<20){S.n++;sync();roll(false)}};
+$('#bchips').addEventListener('click',function(e){
+  var c=e.target.closest('.chip');if(!c)return;
+  S.b=+c.dataset.b;S.custom=false;$('#bcustom').value='';sync();roll(false);
+});
+$('#bcustom').addEventListener('input',function(){
+  var v=parseInt(this.value,10);
+  if(v>0){S.b=Math.min(v,100000);S.custom=true;sync();later()}
+});
+$('#noAlc').onchange=function(){S.noAlc=this.checked;roll(false)};
+$('#fastOnly').onchange=function(){S.fast=this.checked;roll(false)};
+$('#verdict').addEventListener('click',function(e){
+  var u=e.target.closest('[data-use]');if(!u)return;
+  S.b=+u.dataset.use;S.custom=true;$('#bcustom').value=S.b;sync();roll(false);
+});
+$('#pick').addEventListener('click',function(e){
+  var b=e.target.closest('[data-p]');if(!b||S.busy)return;
+  var k=+b.closest('.sc').dataset.i,cur=S.list[k],room,c;
+  if(!cur)return;
+  if(b.dataset.p==='rm'){S.list.splice(k,1);draw(false);return}
+  room=S.b-(sum(S.list)-cur.cost);
+  if(cur.kind==='add')c=ADDS.map(resolveAdd).filter(function(a){return a&&a.id!==cur.id&&a.cost<=room&&!S.list.some(function(x){return x.id===a.id})});
+  else c=cpool().filter(function(x){return x.serves===cur.serves&&x.id!==cur.id&&x.cost<=room});
+  if(!c.length){toast('No other option in this budget · ሌላ የለም');return}
+  S.list[k]=c[Math.floor(Math.random()*c.length)];draw(false);
+});
+$('#supTop').onclick=$('#supMid').onclick=openSurprise;
+$('#supAgain').onclick=function(){roll(true)};
+$('#supAdd').onclick=function(){
+  if(!S.list.length||S.busy)return;
+  S.list.forEach(function(e){e.items.forEach(function(x){if(byKey[x.it.k])change(x.it.k,x.q)})});
+  openSheet('#surprise',false);toast('Added to your order · ታክሏል');confetti(innerWidth/2,innerHeight*.5,50);
+};
+
+/* ---- contacts / info ---- */
+if(CONFIG.phone){var c=$('#call');c.hidden=false;c.href='tel:'+CONFIG.phone.replace(/\s/g,'')}
+if(CONFIG.logo){var li=new Image();li.alt='Logo';li.onload=function(){$('#logo').innerHTML='';$('#logo').appendChild(li)};li.src=CONFIG.logo}
+(function(){
+  var r=[];
+  if(CONFIG.address)r.push('<li>'+esc(CONFIG.address)+'</li>');
+  if(CONFIG.hours)r.push('<li>'+esc(CONFIG.hours)+'</li>');
+  if(CONFIG.phone)r.push('<li><a class="btn" href="tel:'+esc(CONFIG.phone)+'">'+esc(CONFIG.phone)+'</a></li>');
+  if(CONFIG.map)r.push('<li><a class="btn blue" href="'+esc(CONFIG.map)+'" target="_blank" rel="noopener">Open map</a></li>');
+  $('#rows').innerHTML=r.join('')||'<li>Ask our waiters for anything you need.</li>';
+})();
+
+/* ---- search + fasting filter ---- */
+function measure(){document.documentElement.style.setProperty('--barH',$('#menu').offsetHeight+'px')}
+function toList(){window.scrollTo({top:$('#cats').getBoundingClientRect().top+window.scrollY-$('#menu').offsetHeight-8})}
+function filter(){
+  var v=$('#q').value.trim().toLowerCase(),any=false;
+  $$('.cat').forEach(function(c){
+    var n=0;c.querySelectorAll('.it').forEach(function(i){var ok=i.dataset.s.indexOf(v)>-1&&(!fastOnly||i.dataset.f==='1');i.hidden=!ok;if(ok)n++});
+    c.hidden=!n;var sh=c.querySelector('.banner .shots');if(sh)sh.hidden=!!v;
+    c.querySelector('.num').textContent=n;if(n)any=true;
+    var d=$('.dot[data-c="'+c.dataset.c+'"]');if(d)d.hidden=!n;
+  });
+  $('#none').hidden=any;
+}
+$('#q').addEventListener('input',function(){filter();if(this.value)toList()});
+$('#fast').onclick=function(){fastOnly=!fastOnly;this.setAttribute('aria-pressed',fastOnly);filter();toList()};
+var wf=$('#wallFast');if(wf)wf.onclick=function(){if(!fastOnly)$('#fast').click();else toList()};
+$('#rail').addEventListener('click',function(){var q=$('#q');if(q.value){q.value='';filter()}});
+addEventListener('resize',measure);addEventListener('load',measure);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+
+/* current category highlight */
+var spyWait=false;
+addEventListener('scroll',function(){
+  if(spyWait)return;spyWait=true;
+  requestAnimationFrame(function(){
+    spyWait=false;var cur2='',lim=$('#menu').offsetHeight+40;
+    $$('.cat').forEach(function(c){if(!c.hidden&&c.getBoundingClientRect().top<lim)cur2=c.dataset.c});
+    $$('.dot').forEach(function(d){var on=d.dataset.c===cur2;if(on&&!d.classList.contains('on')){var r=$('#rail');r.scrollTo({left:d.offsetLeft-r.offsetLeft-r.clientWidth/2+34,behavior:'smooth'})}d.classList.toggle('on',on)});
+  });
+},{passive:true});
+
+/* ---- comments ---- */
+$('#cform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#cname').value.trim(),text=$('#ctext').value.trim(),msg=$('#cmsg'),btn=$('#send');
+  if(!text){msg.textContent='Please write a comment first.';return}
+  var full='Disney Junior Playground menu comment\n'+(name?'From: '+name+'\n':'')+text;
+  function openChat(){
+    var a=el('a');a.href='https://t.me/+'+COMMENT_PHONE+'?text='+encodeURIComponent(full);a.target='_blank';a.rel='noopener';a.textContent='Open Telegram';a.className='btn blue';
+    msg.textContent='Press send in Telegram to deliver your comment. ';msg.appendChild(a);return a;
+  }
+  if(!COMMENT_URL){openChat().click();return}
+  btn.disabled=true;msg.textContent='Sending…';
+  fetch(COMMENT_URL,{method:'POST',body:JSON.stringify({text:full})}).then(function(r){
+    if(!r.ok)throw 0;$('#cform').reset();msg.textContent='Thank you! Your comment was sent. እናመሰግናለን';
+  }).catch(openChat).then(function(){btn.disabled=false});
+});
+
+/* ---- QR code ---- */
+function menuLink(){return MENU_URL||(/^https?:$/.test(location.protocol)?location.href.split('#')[0]:'')}
+var qrLib;
+function loadQr(){
+  if(!qrLib)qrLib=new Promise(function(ok,no){var s=el('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=ok;s.onerror=function(){qrLib=null;s.remove();no()};document.head.appendChild(s)});
+  return qrLib;
+}
+function drawQr(box){
+  var url=menuLink();
+  if(!url){box.textContent='Upload this page online first (or set MENU_URL), then tap Get QR.';return}
+  box.textContent='Making QR code…';
+  function backup(){
+    var im=new Image(220,220);im.alt='QR code of the menu';
+    im.onload=function(){box.innerHTML='';box.appendChild(im)};
+    im.onerror=function(){box.textContent='QR could not load. Menu link: '+url};
+    im.src='https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=20&data='+encodeURIComponent(url);
+  }
+  loadQr().then(function(){box.innerHTML='';new QRCode(box,{text:url,width:220,height:220,colorDark:'#18213d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})},backup).catch(backup);
+}
+$('#getQr').onclick=function(){drawQr($('#qrBox'))};
+$('#openPoster').onclick=function(){$('#poster').hidden=false;drawQr($('#posterQr'))};
+$('#posterX').onclick=function(){$('#poster').hidden=true};
+$('#print').onclick=function(){window.print()};
+
+/* ---- fun: wordmark, intro, balloons, confetti, reveal ---- */
+var COLORS=['#f0503c','#ffc51f','#1565e0','#168a4a','#8a4fff','#ff8a1f'];
+function mark(t){'Disney'.split('').forEach(function(ch,i){var s=el('span','l','<span class="in"><span class="bb" aria-hidden="true"></span><span class="ch"></span></span>');s.querySelector('.ch').textContent=ch;s.style.cssText='--c:'+COLORS[i]+';--d:'+(i*.13)+'s';t.appendChild(s)})}
+function confetti(x,y,n,cols){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!document.body.animate)return;
+  cols=cols||COLORS;
+  for(var i=0;i<n;i++){
+    var p=el('i'),s=6+Math.random()*8,a=Math.random()*Math.PI*2,d=80+Math.random()*240;
+    p.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+(s*1.4)+'px;background:'+cols[i%cols.length]+';border-radius:2px;z-index:300;pointer-events:none';
+    document.body.appendChild(p);
+    p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d+280)+'px) rotate('+Math.random()*720+'deg)',opacity:0}],{duration:1400+Math.random()*900,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=(function(q){return function(){q.remove()}})(p);
+  }
+}
+var rvio=null;
+function observeRv(){
+  var els=$$('.banner:not(.in),.it:not(.in),.card:not(.in),.sup:not(.in)');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  if(!rvio)rvio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rvio.unobserve(e.target)}})},{rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(e){e.classList.add('rv');rvio.observe(e)});
+}
+mark($('#heroWm'));mark($('#posterWm'));mark($('#introWm'));
+(function(){
+  var hero=$('.hero'),i,b;
+  for(i=0;i<8;i++){b=el('i','bl','<svg viewBox="0 0 34 54" aria-hidden="true"><ellipse cx="17" cy="19" rx="14" ry="18" fill="currentColor"/><path d="M17 37l-3 5h6z" fill="currentColor"/><path d="M17 42c-3 4 3 7 0 11" fill="none" stroke="#18213d" stroke-opacity=".5" stroke-width="1.5"/><ellipse cx="11" cy="12" rx="3.5" ry="6" fill="#fff" opacity=".35"/></svg>');
+    b.style.cssText='left:'+(4+i*12.5)+'%;--c:'+COLORS[i%6]+';animation-duration:'+(11+(i%4)*3)+'s;animation-delay:-'+(i*2.3)+'s';hero.insertBefore(b,hero.firstChild);
+  }
+  var it=$('#intro'),done=false;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){it.hidden=true;return}
+  document.body.style.overflow='hidden';
+  function end(){if(done)return;done=true;it.classList.add('out');document.body.style.overflow='';setTimeout(function(){it.hidden=true;confetti(innerWidth/2,innerHeight*.3,80)},550)}
+  it.onclick=end;setTimeout(function(){confetti(innerWidth/2,innerHeight*.35,40)},1200);setTimeout(end,4200);
+})();
+
+/* ---- balloon letters: letters inflate like balloons near the cursor or finger, tap to pop ---- */
+(function(){
+  var hero=$('.hero'),cb=$('#cb'),pt=$('#popt'),hw=$('#heroWm');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var L=$$('#heroWm .l').map(function(l,i){return {l:l,n:l.querySelector('.in'),b:0,z:true,gone:false,c:COLORS[i%6]}});
+  var P={x:null,y:null},pops=0,vis=true,run=false,tick=0,idle=-1,idleEnd=0,nextIdle=performance.now()+4800,bx=0,by=0,cbOn=false;
+
+  function pop(o){
+    var r=o.l.getBoundingClientRect();
+    o.gone=true;o.b=0;o.z=false;o.n.style.transform='';o.l.classList.remove('big');o.n.classList.remove('re');o.n.classList.add('gone');
+    confetti(r.left+r.width/2,r.top+r.height/2,26,[o.c,'#ffffff',o.c,'#ffc51f']);
+    if(navigator.vibrate){try{navigator.vibrate(15)}catch(e){}}
+    pops++;pt.textContent='Pops: '+pops+' · ፍንዳታ: '+pops;cb.style.color=o.c;
+    if(L.every(function(q){return q.gone})){toast('You popped them all! · ሁሉንም አፈነዳህ!');confetti(innerWidth/2,innerHeight*.3,120)}
+    setTimeout(function(){o.gone=false;o.n.classList.remove('gone');o.n.classList.add('re');setTimeout(function(){o.n.classList.remove('re')},700)},1600);
+  }
+  hw.addEventListener('click',function(e){
+    var l=e.target.closest('.l');if(!l)return;
+    L.forEach(function(o){if(o.l===l&&!o.gone)pop(o)});
+  });
+
+  function move(e){P.x=e.clientX;P.y=e.clientY}
+  function off(e){if(e.pointerType!=='mouse')P.x=null}
+  addEventListener('pointermove',move,{passive:true});
+  addEventListener('pointerdown',move,{passive:true});
+  addEventListener('pointerup',off);addEventListener('pointercancel',off);
+  document.documentElement.addEventListener('mouseleave',function(){P.x=null});
+  hero.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!reduce){cbOn=true;cb.classList.add('on')}});
+  hero.addEventListener('pointerleave',function(){cbOn=false;cb.classList.remove('on')});
+
+  function step(t){
+    var rs=L.map(function(o){return o.l.getBoundingClientRect()}),i,o,r,cx,cy,dx,dy,tb,ax,ay,d,R,b,ok;
+    if(P.x===null){
+      if(t>nextIdle){
+        ok=L.filter(function(q){return !q.gone});
+        if(ok.length){idle=L.indexOf(ok[Math.floor(Math.random()*ok.length)]);idleEnd=t+1500}
+        nextIdle=t+2800+Math.random()*1500;
+      }
+      if(t>idleEnd)idle=-1;
+    }else idle=-1;
+    for(i=0;i<L.length;i++){
+      o=L[i];if(o.gone)continue;
+      r=rs[i];cx=r.left+r.width/2;cy=r.top+r.height/2;dx=0;dy=0;tb=0;
+      if(P.x!==null){
+        ax=P.x-cx;ay=P.y-cy;d=Math.sqrt(ax*ax+ay*ay);R=Math.max(140,r.height*1.8);
+        tb=Math.max(0,1-d/R);tb=tb*tb*(3-2*tb);
+        if(d>1){dx=-ax/d;dy=-ay/d}
+      }else if(i===idle)tb=1;
+      o.b+=(tb-o.b)*.16;
+      b=(tb===0&&o.b<.01)?0:o.b;
+      if(b===0)o.b=0;
+      if(b===0&&o.z)continue;
+      o.z=(b===0);
+      o.n.style.transform=b?'translate('+(dx*30*b).toFixed(1)+'px,'+(dy*20*b-14*b).toFixed(1)+'px) scale('+(1+.3*b).toFixed(3)+')':'';
+      o.n.style.setProperty('--b',b.toFixed(3));
+      o.l.classList.toggle('big',b>.3);
+    }
+    if(cbOn&&P.x!==null){
+      bx+=(P.x+16-bx)*.14;by+=(P.y-52-by)*.14;
+      cb.style.transform='translate('+bx.toFixed(1)+'px,'+by.toFixed(1)+'px) rotate('+Math.max(-22,Math.min(22,(P.x+16-bx)*.5)).toFixed(1)+'deg)';
+    }
+  }
+  function go(){
+    if(reduce||run||!vis||document.hidden)return;
+    run=true;tick++;var id=tick;
+    function f(t){if(!run||id!==tick)return;try{step(t)}catch(e){}requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  }
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)go();else run=false}).observe(hero);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)run=false;else go()});
+  go();
+})();
+
+/* ---- start: built-in prices first, then the Google Sheet ---- */
+var cached=null;
+try{cached=JSON.parse(localStorage.getItem('disney-sheet')||'null')}catch(e){}
+compose(cached);build();
+if(SHEET_CSV_URL){
+  fetch(SHEET_CSV_URL+(SHEET_CSV_URL.indexOf('?')>-1?'&':'?')+'t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var rows=parseCsv(t);if(!rows.length)return;
+    try{localStorage.setItem('disney-sheet',JSON.stringify(rows))}catch(e){}
+    compose(rows);build();
+  }).catch(function(){});
+}
+</script>
+</body>
+</html>
