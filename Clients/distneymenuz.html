@@ -68,6 +68,9 @@ h1{margin:0}
 .btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn:disabled{opacity:.45}
+@keyframes beat{0%,100%{transform:none}50%{transform:scale(1.06)}}
+#supTop,#supMid{animation:beat 2.6s ease-in-out infinite}
+#supTop:active,#supMid:active{animation:none;transform:scale(.97)}
 
 /* photos */
 .ph{position:relative;width:100%;overflow:hidden;background:linear-gradient(135deg,var(--sun2),var(--sky));border-radius:18px}
@@ -80,6 +83,8 @@ h1{margin:0}
 .shot figcaption a{display:block;padding:6px 0 3px;font:800 1.05rem var(--fd)}
 .shot.wide{grid-column:1/-1}
 .shot.wide .ph{aspect-ratio:16/10}
+.fpill{display:inline-flex;align-items:center;min-height:38px;margin:2px 0 6px;padding:0 16px;border-radius:99px;border:2px solid var(--leaf);background:#e0f4e6;color:var(--leaf);font:800 .9rem/1.2 var(--fd)}
+.fpill:active{transform:scale(.97)}
 @media(min-width:720px){.wall{grid-template-columns:2fr 1fr 1fr;align-items:stretch}.shot.wide{grid-column:auto}.shot.wide .ph,.shot .ph{aspect-ratio:1}}
 
 /* sticky bar: solid so nothing shows through it */
@@ -190,15 +195,27 @@ footer a{color:var(--blue);font-weight:800}
 @media(min-width:720px){.acts{grid-template-columns:1fr 1fr}.acts .sun{grid-column:1/-1}}
 
 /* surprise result */
-.pick{display:grid;gap:10px;margin:14px 0}
-.pc{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px}
+.pick{display:grid;gap:10px;margin:14px 0 8px}
+.pc{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px}
 .pc .thumb{width:60px;height:60px}
 .pc small{display:block;color:var(--muted);font:700 .72rem var(--fb);letter-spacing:.06em;text-transform:uppercase}
 .pc b{display:block;font:800 1.1rem/1.25 var(--fb);overflow-wrap:anywhere}
 .pc span{color:var(--muted)}
 .pc em{margin-left:auto;font:800 1.1rem var(--fd);color:var(--leaf);font-style:normal;white-space:nowrap}
+.pc:nth-child(2){animation-delay:.14s}
 .pc.spin{animation:wob .18s linear infinite}
 @keyframes wob{50%{transform:translateY(-3px)}}
+.pc.gone{animation:gone .26s ease-in forwards}
+@keyframes gone{to{opacity:0;transform:translateX(70px) scale(.92)}}
+.pc.empty{border-style:dashed;background:#fffcef}
+.pc.empty b{color:var(--muted)}
+.pact{flex:1 0 100%;display:flex;gap:8px}
+.pb{flex:1;min-height:42px;padding:0 10px;border-radius:99px;border:2px solid var(--line);background:#fff;font:800 .9rem/1.15 var(--fd)}
+.pb:active{transform:scale(.96)}
+.pb.rm{color:#c8321f;border-color:#f3c9c2;background:#fff5f3}
+.hint{margin:0 0 4px;text-align:center;color:var(--muted);font-size:.85rem}
+#surprise .sh h2{display:inline-block;transform-origin:left center;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,60%,100%{transform:none}70%{transform:rotate(-3deg) scale(1.06)}82%{transform:rotate(2deg)}}
 .chk{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.9rem;color:var(--muted);margin:4px 0 10px}
 .chk input{width:20px;height:20px}
 
@@ -352,6 +369,7 @@ footer a{color:var(--blue);font-weight:800}
 <section class="sheet" id="surprise" role="dialog" aria-modal="true" aria-label="Surprise me" hidden>
   <div class="sh"><h2>Surprise! · ድንቅ ምርጫ</h2><button class="x" type="button" id="supX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="pick" id="pick"></div>
+  <p class="hint">Not your taste? Swap it or remove it. · ካልወደዱት ይቀይሩ ወይም ያስወግዱ</p>
   <div class="total"><span>Together · ድምር</span><b id="supTot">0 ETB</b></div>
   <label class="chk"><input type="checkbox" id="noAlc"> No alcohol please (alcohol is for guests 18+)</label>
   <div class="acts">
@@ -552,11 +570,11 @@ function build(){
 }
 function isPick(cid,n){return SUP_FOOD.concat(SUP_DRINK).some(function(x){return x[0]===cid&&x[1]===n})}
 
-/* hero photo wall */
-[['pizza','Pizza · ፒዛ','wide'],['burger','Burger · በርገር',''],['chicken','Chicken · ዶሮ','']].forEach(function(w){
+/* hero photo wall: traditional lunch first and large, then pizza and chicken */
+[['lunch','Traditional · ባህላዊ ምግብ','wide'],['pizza','Pizza · ፒዛ',''],['chicken','Chicken · ዶሮ','']].forEach(function(w){
   var f=el('figure','shot '+w[2]);
   f.appendChild(photo(PHOTOS[w[0]][0],w[0],w[1]));
-  f.appendChild(el('figcaption','','<a href="#c-'+w[0]+'">'+w[1]+'</a>'));
+  f.appendChild(el('figcaption','','<a href="#c-'+w[0]+'">'+w[1]+'</a>'+(w[0]==='lunch'?'<button class="fpill" type="button" id="wallFast">Fasting dishes · የጾም ምግብ</button>':'')));
   $('#wall').appendChild(f);
 });
 
@@ -595,8 +613,8 @@ $('#table').addEventListener('input',paint);
 function openSheet(id,open){$(id).hidden=$('#veil').hidden=!open;document.body.style.overflow=open?'hidden':''}
 $('#ob').onclick=function(){openSheet('#sheet',true)};
 $('#shX').onclick=function(){openSheet('#sheet',false)};
-$('#supX').onclick=function(){openSheet('#surprise',false)};
-$('#veil').onclick=function(){$('#sheet').hidden=$('#surprise').hidden=$('#veil').hidden=true;document.body.style.overflow=''};
+$('#supX').onclick=function(){clearInterval(spinT);busy=false;openSheet('#surprise',false)};
+$('#veil').onclick=function(){clearInterval(spinT);busy=false;$('#sheet').hidden=$('#surprise').hidden=$('#veil').hidden=true;document.body.style.overflow=''};
 $('#clear').onclick=function(){cart={};paint()};
 function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2500)}
 function copy(t){
@@ -614,32 +632,57 @@ $('#wtX').onclick=function(){$('#wt').hidden=true};
 $('#zoomX').onclick=function(){$('#zoom').hidden=true};
 addEventListener('keydown',function(e){if(e.key==='Escape'){$$('.full').forEach(function(f){f.hidden=true});$('#veil').click()}});
 
-/* ---- Surprise me ---- */
-var cur=[null,null],spinT;
+/* ---- Surprise me: one meal + one drink; each can be swapped or removed ---- */
+var cur=[null,null],spinT,busy=false,SLOTS=[SUP_FOOD,SUP_DRINK];
 function find(p){return byKey[keyOf(p[0],p[1],'')]||MENU.reduce(function(a,c){return a||(c.id===p[0]?c.items.filter(function(i){return i.n===p[1]&&!i.off})[0]:null)},null)}
 function pool(list,noAlc){return list.map(find).filter(function(i){return i&&!i.off&&!(noAlc&&ALCOHOL.indexOf(i.n)>-1)})}
 function rnd(a,not){if(!a.length)return null;var x,n=0;do{x=a[Math.floor(Math.random()*a.length)]}while(x===not&&a.length>1&&++n<20);return x}
-function pcard(label,it){return it?'<div class="pc"><div class="thumb" style="--tint:#ffe9a6">'+icon(it.cat.ic)+'</div><div><small>'+label+'</small><b>'+it.n+(it.s?' · '+it.s:'')+'</b><span>'+it.a+'</span></div><em>'+it.p.toLocaleString('en-US')+' ETB</em></div>':''}
+function pcard(label,it,i){
+  if(!it)return '<div class="pc empty" data-i="'+i+'"><div class="thumb" style="--tint:#eee">'+icon(i?'hot':'food')+'</div><div><small>'+label+'</small><b>Removed · ተወግዷል</b></div><div class="pact"><button class="pb" type="button" data-p="swap">Pick one for me · ምረጥልኝ</button></div></div>';
+  return '<div class="pc" data-i="'+i+'"><div class="thumb" style="--tint:#ffe9a6">'+icon(it.cat.ic)+'</div><div><small>'+label+'</small><b>'+it.n+(it.s?' · '+it.s:'')+'</b><span>'+it.a+'</span></div><em>'+it.p.toLocaleString('en-US')+' ETB</em><div class="pact"><button class="pb" type="button" data-p="swap" aria-label="Swap '+it.n+'">Swap · ቀይር</button><button class="pb rm" type="button" data-p="rm" aria-label="Remove '+it.n+'">Remove · አስወግድ</button></div></div>';
+}
 function showPick(spin){
-  $('#pick').innerHTML=pcard('Meal · ምግብ',cur[0])+pcard('Drink · መጠጥ',cur[1]);
-  $$('#pick .pc').forEach(function(p){p.classList.toggle('spin',!!spin)});
+  $('#pick').innerHTML=pcard('Meal · ምግብ',cur[0],0)+pcard('Drink · መጠጥ',cur[1],1);
+  $$('#pick .pc').forEach(function(p,i){p.classList.toggle('spin',spin===true||spin===i)});
+  var n=(cur[0]?1:0)+(cur[1]?1:0),b=$('#supAdd');
   $('#supTot').textContent=money((cur[0]?cur[0].p:0)+(cur[1]?cur[1].p:0));
-  $('#supAdd').disabled=!!spin||(!cur[0]&&!cur[1]);
+  b.disabled=!!spin||!n;
+  b.textContent=n===2?'Add both to my order':(n===1?'Add this one to my order':'Nothing to add yet');
 }
 function surprise(){
   var na=$('#noAlc').checked,f=pool(SUP_FOOD,na),d=pool(SUP_DRINK,na),n=0;
-  openSheet('#surprise',true);clearInterval(spinT);
+  openSheet('#surprise',true);clearInterval(spinT);busy=true;
   var lastF=cur[0],lastD=cur[1],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function final(){cur=[rnd(f,lastF),rnd(d,lastD)];showPick(false);confetti(innerWidth/2,innerHeight*.45,60)}
+  function final(){cur=[rnd(f,lastF),rnd(d,lastD)];busy=false;showPick(false);confetti(innerWidth/2,innerHeight*.45,60)}
   if(reduce){final();return}
   spinT=setInterval(function(){
     cur=[rnd(f),rnd(d)];showPick(true);
     if(++n>=8){clearInterval(spinT);final()}
   },110);
 }
+function reroll(i){
+  if(busy)return;
+  var na=$('#noAlc').checked,p=pool(SLOTS[i],na),last=cur[i],n=0,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!p.length){toast('Nothing available · የለም');return}
+  busy=true;clearInterval(spinT);
+  function final(){cur[i]=rnd(p,last);busy=false;showPick(false);confetti(innerWidth/2,innerHeight*.5,30)}
+  if(reduce){final();return}
+  spinT=setInterval(function(){cur[i]=rnd(p);showPick(i);if(++n>=6){clearInterval(spinT);final()}},100);
+}
+function drop(i){
+  if(busy)return;
+  var c=$('#pick .pc[data-i="'+i+'"]');if(c)c.classList.add('gone');
+  busy=true;
+  setTimeout(function(){cur[i]=null;busy=false;showPick(false)},260);
+}
+$('#pick').addEventListener('click',function(e){
+  var b=e.target.closest('[data-p]');if(!b)return;
+  var i=+b.closest('.pc').dataset.i;
+  if(b.dataset.p==='rm')drop(i);else reroll(i);
+});
 $('#supTop').onclick=$('#supMid').onclick=$('#supAgain').onclick=surprise;
 $('#noAlc').onchange=surprise;
-$('#supAdd').onclick=function(){cur.forEach(function(it){if(it)change(it.k,1)});openSheet('#surprise',false);toast('Added to your order · ታክሏል')};
+$('#supAdd').onclick=function(){var n=0;cur.forEach(function(it){if(it){change(it.k,1);n++}});if(!n)return;openSheet('#surprise',false);toast('Added to your order · ታክሏል')};
 
 /* ---- contacts / info ---- */
 if(CONFIG.phone){var c=$('#call');c.hidden=false;c.href='tel:'+CONFIG.phone.replace(/\s/g,'')}
@@ -668,6 +711,7 @@ function filter(){
 }
 $('#q').addEventListener('input',function(){filter();if(this.value)toList()});
 $('#fast').onclick=function(){fastOnly=!fastOnly;this.setAttribute('aria-pressed',fastOnly);filter();toList()};
+var wf=$('#wallFast');if(wf)wf.onclick=function(){if(!fastOnly)$('#fast').click();else toList()};
 $('#rail').addEventListener('click',function(){var q=$('#q');if(q.value){q.value='';filter()}});
 addEventListener('resize',measure);addEventListener('load',measure);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
@@ -677,9 +721,9 @@ var spyWait=false;
 addEventListener('scroll',function(){
   if(spyWait)return;spyWait=true;
   requestAnimationFrame(function(){
-    spyWait=false;var cur='',lim=$('#menu').offsetHeight+40;
-    $$('.cat').forEach(function(c){if(!c.hidden&&c.getBoundingClientRect().top<lim)cur=c.dataset.c});
-    $$('.dot').forEach(function(d){var on=d.dataset.c===cur;if(on&&!d.classList.contains('on')){var r=$('#rail');r.scrollTo({left:d.offsetLeft-r.offsetLeft-r.clientWidth/2+34,behavior:'smooth'})}d.classList.toggle('on',on)});
+    spyWait=false;var cur2='',lim=$('#menu').offsetHeight+40;
+    $$('.cat').forEach(function(c){if(!c.hidden&&c.getBoundingClientRect().top<lim)cur2=c.dataset.c});
+    $$('.dot').forEach(function(d){var on=d.dataset.c===cur2;if(on&&!d.classList.contains('on')){var r=$('#rail');r.scrollTo({left:d.offsetLeft-r.offsetLeft-r.clientWidth/2+34,behavior:'smooth'})}d.classList.toggle('on',on)});
   });
 },{passive:true});
 
