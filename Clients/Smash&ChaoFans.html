@@ -84,6 +84,36 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 .sh-f{padding:12px 18px 16px}.sh-t{display:flex;justify-content:space-between;font-size:19px;font-weight:700}
 .sh-n{color:var(--mu);font-size:12px;text-align:center;margin:8px 0 2px}
 .sh-f .clr{display:block;margin:4px auto 0;border:0;font:600 13px inherit;font-family:inherit;cursor:pointer;text-decoration:underline}
+.sbtn{position:relative;z-index:1;margin-top:14px;border:0;border-radius:14px;padding:13px 24px;font:800 16px inherit;font-family:inherit;background:var(--r);color:#fff;cursor:pointer;animation:gl 2s infinite;box-shadow:0 6px 0 #9d1a20}
+.sbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #9d1a20}
+.sbtn i,.top .sun i{display:inline-block;font-style:normal;animation:dc 2.4s ease-in-out infinite}
+.top .sun{background:var(--r);color:#fff}
+@keyframes gl{0%{box-shadow:0 6px 0 #9d1a20,0 0 0 0 rgba(224,38,45,.55)}70%,100%{box-shadow:0 6px 0 #9d1a20,0 0 0 18px rgba(224,38,45,0)}}
+@keyframes dc{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-25deg) scale(1.2)}85%{transform:rotate(20deg) scale(1.2)}}
+#su{z-index:12}
+#sb2{overflow:auto;padding:0 18px;flex:1}
+.chs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.chs button{border:0;border-radius:99px;padding:7px 13px;font:600 12px inherit;font-family:inherit;background:rgba(128,128,128,.2);color:var(--tx);cursor:pointer}
+.chs button.on{background:var(--y);color:var(--ink)}
+.chs small{align-self:center;color:var(--mu);font-size:11px;margin-right:2px}
+.rl{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:10px 12px;margin-bottom:8px;border-left:4px solid var(--y);position:relative;overflow:hidden;min-height:78px}
+.rl:nth-of-type(2){border-left-color:var(--r)}
+.rl.spin{box-shadow:inset 0 0 0 1px var(--y)}
+.rl.spin .rb b,.rl.spin .re{filter:blur(1.6px);transform:translateY(2px)}
+.rl.spin::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),transparent 30%,transparent 70%,var(--bg));pointer-events:none;opacity:.9}
+.re{font-size:30px;width:38px;text-align:center;flex:none}
+.rb{flex:1;min-width:0}.rb small{display:block;color:var(--mu);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.rb b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.rb span{display:block;color:var(--mu);font-size:12px}
+.rp{font-weight:800;color:var(--y);min-width:36px;text-align:right}
+.hd{border:1px solid var(--mu);background:transparent;color:var(--mu);border-radius:8px;padding:5px 9px;font:600 11px inherit;font-family:inherit;cursor:pointer;flex:none}
+.hd.on{background:var(--r);border-color:var(--r);color:#fff}
+.rl.land{animation:ld .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ld{from{transform:translateY(-14px) scale(.96);opacity:.4}}
+.sa{display:flex;gap:10px;margin-top:12px}
+.sa button{flex:1;border:0;border-radius:12px;padding:13px 10px;font:800 14px inherit;font-family:inherit;cursor:pointer}
+.sa button:disabled{opacity:.45}
+.sg{background:var(--r);color:#fff}.sd{background:var(--y);color:var(--ink)}
+.tst{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--y);color:var(--ink);font-weight:700;font-size:14px;padding:10px 18px;border-radius:99px;z-index:30;animation:up .3s both;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -91,11 +121,12 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 <header class="hero"><div class="fl" aria-hidden="true"><i>🍔</i><i>🍚</i><i>🔥</i><i>🍟</i><i>🥢</i><i>🌶️</i></div>
 <h1><span>Smash</span> Burgers<br><b>+ Chao Fan</b></h1>
 <p id="tag">Smashed fresh. Wok-fired hot. Tap a price to keep your total.</p>
-<div class="pill" id="hrs">Burgers 11 AM – 10 PM</div>
+<div class="pill" id="hrs">Burgers 11 AM – 10 PM</div><br><button class="sbtn" id="sb"><i>🎲</i> <span id="sbt">Surprise me</span></button>
 </header>
 <nav class="top">
 <button class="on" data-t="burg" id="nb">Burgers</button>
 <button data-t="chao" id="nc">Chao Fan</button>
+<button class="sun" id="nsu"><i>🎲</i> <span id="nsut">Surprise me</span></button>
 <button class="lang" id="lg">አማ</button>
 </nav>
 
@@ -105,14 +136,17 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 
 <div class="ov hide" id="ov"></div>
 <div class="sheet" id="sh"><div class="sh-h"><h3 id="sht">Your cart</h3><button id="cls" aria-label="Close">✕</button></div><div id="lst"></div><div class="sh-f"><div class="sh-t"><span id="stl">Total</span><b id="sum"></b></div><p class="sh-n" id="shn">Show this to your waiter to order.</p><button class="clr" id="clr">Clear</button></div></div>
+<div class="sheet" id="su" role="dialog" aria-modal="true"><div class="sh-h"><h3 id="sut">Surprise me</h3><button id="suc" aria-label="Close">✕</button></div>
+<div id="sb2"><div class="chs" id="mch"></div><div class="chs" id="bch"></div><div id="rls"><div class="rl" id="rl0"></div><div class="rl" id="rl1"></div><div class="rl" id="rl2"></div></div></div>
+<div class="sh-f"><div class="sh-t"><span id="sul">Total</span><b id="sus"></b></div><div class="sa"><button class="sg" id="sag">Spin again</button><button class="sd" id="sad">Add to cart</button></div></div></div>
 <div class="bar hide" id="bar">
 <div class="t"><span id="cnt">0</span> <span id="it">items</span><small id="tot"></small></div>
 <button class="vw" id="vw">View cart</button>
 </div>
 
 <script>
-var L={en:{b:"Burgers",c:"Chao Fan",tag:"Smashed fresh. Wok-fired hot. Tap a price to keep your total.",hrs:"Burgers 11 AM – 10 PM",vat:"Prices in birr and include 15% VAT & 5% service charge.",it:"items",clr:"Clear",call:"Call",s:"Single",d:"Double",t:"Triple",r:"Regular",l:"Large",dips:"Dips",dn:"50 each",ex:"Extras",ad:"Add-ons",total:"Total",hi:"Hi! I'd like to order:",birr:"birr",fr:"Chao Fan – Fried Rice"},
-am:{b:"በርገር",c:"ቻው ፋን",tag:"ትኩስ ተሰምቶ፣ በእሳት ተጠብሶ። ዋጋውን ነክተው ትዕዛዝዎን ይምረጡ።",hrs:"በርገር ከ5 ሰዓት – 4 ሰዓት",vat:"ዋጋዎች በብር ሲሆኑ 15% ቫት እና 5% የአገልግሎት ክፍያን ያካትታሉ።",it:"ዕቃዎች",clr:"አጽዳ",call:"ደውል",s:"ነጠላ",d:"ድርብ",t:"ሶስትዮሽ",r:"መደበኛ",l:"ትልቅ",dips:"ዲፕ",dn:"እያንዳንዱ 50",ex:"ተጨማሪ",ad:"ተጨማሪ ምግብ",total:"ጠቅላላ",hi:"ሰላም! ማዘዝ እፈልጋለሁ፦",birr:"ብር",fr:"ቻው ፋን – የተጠበሰ ሩዝ"}};
+var L={en:{b:"Burgers",c:"Chao Fan",tag:"Smashed fresh. Wok-fired hot. Tap a price to keep your total.",hrs:"Burgers 11 AM – 10 PM",vat:"Prices in birr and include 15% VAT & 5% service charge.",it:"items",clr:"Clear",call:"Call",s:"Single",d:"Double",t:"Triple",r:"Regular",l:"Large",dips:"Dips",dn:"50 each",ex:"Extras",ad:"Add-ons",total:"Total",hi:"Hi! I'd like to order:",birr:"birr",fr:"Chao Fan – Fried Rice",su:"Surprise me",again:"Spin again",add:"Add to cart",hold:"Hold",held:"Held",any:"Any",m:"Main",dp:"Dip",tp:"Topping",xt:"Extra",none:"No extra",added:"Added to your cart",bd:"Budget"},
+am:{b:"በርገር",c:"ቻው ፋን",tag:"ትኩስ ተሰምቶ፣ በእሳት ተጠብሶ። ዋጋውን ነክተው ትዕዛዝዎን ይምረጡ።",hrs:"በርገር ከ5 ሰዓት – 4 ሰዓት",vat:"ዋጋዎች በብር ሲሆኑ 15% ቫት እና 5% የአገልግሎት ክፍያን ያካትታሉ።",it:"ዕቃዎች",clr:"አጽዳ",call:"ደውል",s:"ነጠላ",d:"ድርብ",t:"ሶስትዮሽ",r:"መደበኛ",l:"ትልቅ",dips:"ዲፕ",dn:"እያንዳንዱ 50",ex:"ተጨማሪ",ad:"ተጨማሪ ምግብ",total:"ጠቅላላ",hi:"ሰላም! ማዘዝ እፈልጋለሁ፦",birr:"ብር",fr:"ቻው ፋን – የተጠበሰ ሩዝ",su:"አስገርመኝ",again:"እንደገና",add:"ወደ ጋሪ ጨምር",hold:"ያዝ",held:"ተይዟል",any:"ሁሉም",m:"ዋና",dp:"ዲፕ",tp:"ተጨማሪ ምግብ",xt:"ተጨማሪ",none:"ተጨማሪ የለም",added:"ወደ ጋሪ ተጨምሯል",bd:"በጀት"}};
 var lang="en",cart={};
 var B=[["Beef Burger","beef, house sauce, ketchup, lettuce, tomato, onion",[680,840]],["Cheese","beef, cheese, house sauce, ketchup, lettuce, tomato, onion",[750,880]],["BBQ Cheese","beef, cheese, BBQ sauce, house sauce, ketchup, lettuce, tomato, onion",[780,900]],["Malmö Smash","beef, cheese, smash mayo, pickles, caramelized onion",[950]],["Loqito Bandito","beef, cheese, chili mayo, pico de gallo, pickled red onions",[950]],["Chili","beef, cheese, chili mayo, jalapeño",[780,900]],["Sausage","beef, sausage, house sauce, ketchup, tomato, onion",[780,950]],["Hillbilly BBQ","beef, cheese, BBQ mayo, jalapeno, tomato, caramelized onion",[950]],["Triple","beef x3, cheese, house sauce, ketchup, lettuce, tomato, onion",[1200],"t"]];
 var DIPS=["Smash Mayo","Chili Mayo","BBQ Mayo","House Sauce","BBQ Sauce"];
@@ -136,7 +170,7 @@ C.forEach(function(x){var ps="";x[2].forEach(function(p,i){ps+=pb(x[0],p,i?t.l:t
 h+='<div class="box"><h3>'+t.ad+'</h3>';
 AD.forEach(function(d){h+='<div class="row"><span>'+d[0]+'</span><button data-n="'+d[0]+'" data-p="'+d[1]+'">+ '+d[1]+'</button></div>'});
 $("chao").innerHTML=h+'</div>';
-$("nb").textContent=t.b;$("nc").textContent=t.c;$("tag").textContent=t.tag;$("hrs").textContent=t.hrs;$("vat").textContent=t.vat;$("clr").textContent=t.clr;$("it").textContent=t.it;$("vw").textContent=lang==="en"?"View cart":"ጋሪ ይመልከቱ";$("sht").textContent=lang==="en"?"Your cart":"የእርስዎ ጋሪ";$("shn").textContent=lang==="en"?"Show this to your waiter to order.":"ለማዘዝ ይህን ለአስተናጋጁ ያሳዩ።";$("stl").textContent=t.total;document.querySelectorAll(".item,.box").forEach(function(el,i){el.style.animationDelay=(i%12)*70+"ms"});
+$("nb").textContent=t.b;$("nc").textContent=t.c;$("tag").textContent=t.tag;$("hrs").textContent=t.hrs;$("vat").textContent=t.vat;$("clr").textContent=t.clr;$("it").textContent=t.it;$("vw").textContent=lang==="en"?"View cart":"ጋሪ ይመልከቱ";$("sht").textContent=lang==="en"?"Your cart":"የእርስዎ ጋሪ";$("shn").textContent=lang==="en"?"Show this to your waiter to order.":"ለማዘዝ ይህን ለአስተናጋጁ ያሳዩ።";$("stl").textContent=t.total;$("sbt").textContent=t.su;$("nsut").textContent=t.su;$("sut").textContent="🎲 "+t.su;$("sul").textContent=t.total;$("sag").textContent=t.again;$("sad").textContent=t.add;document.querySelectorAll(".item,.box").forEach(function(el,i){el.style.animationDelay=(i%12)*70+"ms"});
 upd();
 }
 function upd(){
@@ -155,11 +189,95 @@ else if(b.dataset.t){["burg","chao"].forEach(function(i){$(i).classList.toggle("
 function pop(b){b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");var f=document.createElement("span"),r=b.getBoundingClientRect();f.className="fly";f.textContent="+1";f.style.left=(r.left+r.width/2-10)+"px";f.style.top=r.top+"px";document.body.appendChild(f);setTimeout(function(){f.remove()},800);var c=$("cnt");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
 function renderCart(n,s){var h="";Object.keys(cart).forEach(function(k){var c=cart[k],q=k.replace(/"/g,"&quot;");h+='<div class="cr"><div class="cn"><b>'+k+'</b><small>'+c.p+' × '+c.q+'</small></div><div class="st"><button data-k="'+q+'" data-a="-1">−</button><span>'+c.q+'</span><button data-k="'+q+'" data-a="1">+</button></div><div class="cp">'+(c.p*c.q)+'</div></div>'});$("lst").innerHTML=h;$("sum").textContent=s+" "+L[lang].birr;if(!n)closeCart()}
 function openCart(){$("sh").classList.add("open");$("ov").classList.remove("hide")}
-function closeCart(){$("sh").classList.remove("open");$("ov").classList.add("hide")}
-$("vw").onclick=openCart;$("cls").onclick=closeCart;$("ov").onclick=closeCart;document.querySelector(".bar .t").onclick=openCart;
+function closeCart(){$("sh").classList.remove("open");if(!$("su").classList.contains("open"))$("ov").classList.add("hide")}
+$("vw").onclick=openCart;$("cls").onclick=closeCart;$("ov").onclick=function(){closeCart();closeSu()};document.querySelector(".bar .t").onclick=openCart;
 $("lst").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k;cart[k].q+=+b.dataset.a;if(cart[k].q<=0)delete cart[k];upd()});
 $("lg").onclick=function(){lang=lang==="en"?"am":"en";$("lg").textContent=lang==="en"?"አማ":"EN";render()};
 $("clr").onclick=function(){cart={};upd()};
+
+/* ---------- Surprise me: slot machine ---------- */
+var SU={mode:"any",cap:0,held:[0,0,0],cur:[null,null,null],busy:false,iv:[],to:[]};
+var CAPS=[0,800,1000,1500];
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function mains(mode){
+  var out=[],t=L[lang];
+  if(mode!=="chao")B.forEach(function(x){var two=x[2].length>1;x[2].forEach(function(p,i){out.push({n:x[0],p:p,l:x[3]?t.t:(two?(i?t.d:t.s):""),ty:"b",e:"🍔"})})});
+  if(mode!=="burg")C.forEach(function(x){x[2].forEach(function(p,i){out.push({n:x[0],p:p,l:i?t.l:t.r,ty:"c",e:"🍚"})})});
+  return out;
+}
+function sides(ty){return ty==="b"?DIPS.map(function(d){return{n:d,p:50,l:"",e:"🥫"}}):AD.filter(function(a){return a[0]!=="Extra Egg"&&a[0]!=="Take away"}).map(function(a){return{n:a[0],p:a[1],l:"",e:"🍗"}})}
+function extras(ty){return ty==="b"?EX.map(function(x){return{n:x[0],p:x[1],l:"",e:x[0]==="French Fries"?"🍟":(x[0]==="Cheese"?"🧀":"🥩")}}):[{n:"Extra Egg",p:40,l:"",e:"🥚"}]}
+function sum(a){var s=0;a.forEach(function(x){if(x)s+=x.p});return s}
+function keep(i,pool){var c=SU.cur[i];if(!SU.held[i]||!c)return null;return pool.filter(function(x){return x.n===c.n&&x.l===c.l})[0]||null}
+function roll(){
+  var i,m,s,x,all=mains(SU.mode);
+  for(i=0;i<80;i++){
+    m=keep(0,all)||rnd(all);
+    s=keep(1,sides(m.ty))||rnd(sides(m.ty));
+    x=keep(2,extras(m.ty))||rnd(extras(m.ty));
+    if(!SU.cap||sum([m,s,x])<=SU.cap)return[m,s,x];
+    if(sum([m,s])<=SU.cap)return[m,s,null];
+    if(sum([m,x])<=SU.cap)return[m,null,x];
+  }
+  var cheap=all.filter(function(a){return a.p<=SU.cap});
+  if(!cheap.length)cheap=[all.sort(function(a,b){return a.p-b.p})[0]];
+  return[rnd(cheap),null,null];
+}
+function paintReel(i,it,ty){
+  var t=L[lang],lb=[t.m,ty==="c"?t.tp:t.dp,t.xt][i];
+  $("rl"+i).innerHTML='<div class="re">'+(it?it.e:"✨")+'</div><div class="rb"><small>'+lb+'</small><b>'+(it?it.n:"—")+'</b><span>'+(it?(it.l||"\u00a0"):t.none)+'</span></div><div class="rp">'+(it?it.p:"")+'</div><button class="hd'+(SU.held[i]?" on":"")+'" data-h="'+i+'">'+(SU.held[i]?t.held:t.hold)+'</button>';
+}
+function clearT(){SU.iv.forEach(clearInterval);SU.to.forEach(clearTimeout);SU.iv=[];SU.to=[]}
+function conf(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches||!document.body.animate)return;
+  var cols=["#ffd000","#e0262d","#fff","#ff8a1f"],i,p,s,a,d,x=innerWidth/2,y=innerHeight*.45;
+  for(i=0;i<60;i++){p=document.createElement("i");s=6+Math.random()*7;a=Math.random()*6.283;d=70+Math.random()*230;
+    p.style.cssText="position:fixed;left:"+x+"px;top:"+y+"px;width:"+s+"px;height:"+s*1.4+"px;background:"+cols[i%4]+";border-radius:2px;z-index:40;pointer-events:none";document.body.appendChild(p);
+    p.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:"translate("+Math.cos(a)*d+"px,"+(Math.sin(a)*d+240)+"px) rotate("+Math.random()*720+"deg)",opacity:0}],{duration:1200+Math.random()*800,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=(function(q){return function(){q.remove()}})(p);}
+}
+function spin(){
+  if(SU.busy)return;
+  var fin=roll(),ty=fin[0].ty,rd=matchMedia("(prefers-reduced-motion:reduce)").matches,done=0,pools;
+  [0,1,2].forEach(function(i){if(SU.held[i]&&!(SU.cur[i]&&fin[i]&&fin[i].n===SU.cur[i].n&&fin[i].l===SU.cur[i].l))SU.held[i]=0});
+  pools=[mains(SU.mode),sides(ty),extras(ty)];
+  SU.busy=true;$("sag").disabled=$("sad").disabled=true;$("sus").textContent="…";clearT();
+  function end(){if(++done<3)return;SU.cur=fin;SU.busy=false;$("sag").disabled=$("sad").disabled=false;$("sus").textContent=sum(fin)+" "+L[lang].birr;conf()}
+  [0,1,2].forEach(function(i){
+    var rw=$("rl"+i);
+    if(SU.held[i]){paintReel(i,fin[i],ty);end();return}
+    rw.classList.add("spin");
+    if(!rd)SU.iv.push(setInterval(function(){paintReel(i,rnd(pools[i]),ty)},75));
+    SU.to.push(setTimeout(function(){
+      clearInterval(SU.iv[i]);rw.classList.remove("spin");SU.cur[i]=fin[i];paintReel(i,fin[i],ty);
+      rw.classList.remove("land");void rw.offsetWidth;rw.classList.add("land");
+      if(navigator.vibrate)try{navigator.vibrate(25)}catch(x){}
+      end();
+    },rd?0:800+i*480));
+  });
+}
+function chips(){
+  var t=L[lang],h="";
+  [["any",t.any],["burg",t.b],["chao",t.c]].forEach(function(m){h+='<button data-m="'+m[0]+'" class="'+(SU.mode===m[0]?"on":"")+'">'+m[1]+'</button>'});
+  $("mch").innerHTML=h;h='<small>'+t.bd+'</small>';
+  CAPS.forEach(function(c){h+='<button data-b="'+c+'" class="'+(SU.cap===c?"on":"")+'">'+(c?"≤ "+c:t.any)+'</button>'});
+  $("bch").innerHTML=h;
+}
+function openSu(){SU.held=[0,0,0];SU.cur=[null,null,null];SU.busy=false;chips();$("ov").classList.remove("hide");$("su").classList.add("open");spin()}
+function closeSu(){clearT();SU.busy=false;$("su").classList.remove("open");if(!$("sh").classList.contains("open"))$("ov").classList.add("hide");document.querySelectorAll(".rl").forEach(function(r){r.classList.remove("spin")})}
+function tst(m){var e=document.createElement("div");e.className="tst";e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove()},1900)}
+$("sb").onclick=$("nsu").onclick=openSu;$("suc").onclick=closeSu;$("sag").onclick=spin;
+$("su").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||SU.busy)return;
+  if(b.dataset.h!==undefined){var i=+b.dataset.h;if(SU.cur[i]){SU.held[i]=SU.held[i]?0:1;paintReel(i,SU.cur[i],SU.cur[0].ty)}}
+  else if(b.dataset.m){SU.mode=b.dataset.m;SU.held=[0,0,0];chips();spin()}
+  else if(b.dataset.b!==undefined){SU.cap=+b.dataset.b;SU.held=[0,0,0];chips();spin()}
+});
+$("sad").onclick=function(){
+  if(SU.busy)return;
+  SU.cur.forEach(function(it){if(!it)return;var k=it.n+(it.l?" ("+it.l+")":"");cart[k]=cart[k]||{q:0,p:it.p};cart[k].q++});
+  upd();closeSu();tst(L[lang].added);var c=$("cnt");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");
+};
+addEventListener("keydown",function(e){if(e.key==="Escape"){closeSu();closeCart()}});
 render();
 </script>
 </body>
