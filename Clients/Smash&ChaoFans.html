@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Smash Burgers & Chao Fan – Menu</title>
-<meta name="claude:search" content="Digital QR restaurant menu for Smash Burgers and Chao Fan fried rice. Browse burgers, dips, extras and fried rice, tap prices to keep a running total of your picks at the table. Dark and yellow with red accents, like a street-food menu.">
+<meta name="claude:search" content="Digital QR restaurant menu for Smash Burgers and Chao Fan fried rice. Browse burgers, vegan burgers, dips, extras and fried rice, tap prices to keep a running total of your picks at the table. Dark and yellow with red accents, like a street-food menu.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#0e0e10;--card:#19191d;--tx:#f6f3ea;--mu:#a8a59b;--y:#ffd000;--r:#e0262d;--ink:#111;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -40,6 +40,7 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 .chao .row{border-color:rgba(255,255,255,.25)}
 .row button{border:0;background:var(--ink);color:#fff;border-radius:8px;padding:6px 12px;font:700 13px inherit;font-family:inherit;cursor:pointer}
 .note{color:var(--mu);font-size:11px;text-align:center;margin:22px 16px 0}
+.credit{margin-top:8px}.credit a{color:var(--r);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);box-shadow:0 -6px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;z-index:9}
 .bar .t{flex:1;font-weight:700;font-size:15px}.bar .t small{display:block;color:var(--mu);font-weight:500;font-size:11px}
 .bar a,.bar button{border:0;border-radius:12px;padding:12px 16px;font:700 14px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
@@ -133,6 +134,7 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 <section class="burg" id="burg"></section>
 <section class="chao hide" id="chao"></section>
 <p class="note" id="vat">Prices in birr and include 15% VAT & 5% service charge.</p>
+<p class="note credit">Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Zeki</a></p>
 
 <div class="ov hide" id="ov"></div>
 <div class="sheet" id="sh"><div class="sh-h"><h3 id="sht">Your cart</h3><button id="cls" aria-label="Close">✕</button></div><div id="lst"></div><div class="sh-f"><div class="sh-t"><span id="stl">Total</span><b id="sum"></b></div><p class="sh-n" id="shn">Show this to your waiter to order.</p><button class="clr" id="clr">Clear</button></div></div>
@@ -148,9 +150,9 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 var L={en:{b:"Burgers",c:"Chao Fan",tag:"Smashed fresh. Wok-fired hot. Tap a price to keep your total.",hrs:"Burgers 11 AM – 10 PM",vat:"Prices in birr and include 15% VAT & 5% service charge.",it:"items",clr:"Clear",call:"Call",s:"Single",d:"Double",t:"Triple",r:"Regular",l:"Large",dips:"Dips",dn:"50 each",ex:"Extras",ad:"Add-ons",total:"Total",hi:"Hi! I'd like to order:",birr:"birr",fr:"Chao Fan – Fried Rice",su:"Surprise me",again:"Spin again",add:"Add to cart",hold:"Hold",held:"Held",any:"Any",m:"Main",dp:"Dip",tp:"Topping",xt:"Extra",none:"No extra",added:"Added to your cart",bd:"Budget"},
 am:{b:"በርገር",c:"ቻው ፋን",tag:"ትኩስ ተሰምቶ፣ በእሳት ተጠብሶ። ዋጋውን ነክተው ትዕዛዝዎን ይምረጡ።",hrs:"በርገር ከ5 ሰዓት – 4 ሰዓት",vat:"ዋጋዎች በብር ሲሆኑ 15% ቫት እና 5% የአገልግሎት ክፍያን ያካትታሉ።",it:"ዕቃዎች",clr:"አጽዳ",call:"ደውል",s:"ነጠላ",d:"ድርብ",t:"ሶስትዮሽ",r:"መደበኛ",l:"ትልቅ",dips:"ዲፕ",dn:"እያንዳንዱ 50",ex:"ተጨማሪ",ad:"ተጨማሪ ምግብ",total:"ጠቅላላ",hi:"ሰላም! ማዘዝ እፈልጋለሁ፦",birr:"ብር",fr:"ቻው ፋን – የተጠበሰ ሩዝ",su:"አስገርመኝ",again:"እንደገና",add:"ወደ ጋሪ ጨምር",hold:"ያዝ",held:"ተይዟል",any:"ሁሉም",m:"ዋና",dp:"ዲፕ",tp:"ተጨማሪ ምግብ",xt:"ተጨማሪ",none:"ተጨማሪ የለም",added:"ወደ ጋሪ ተጨምሯል",bd:"በጀት"}};
 var lang="en",cart={};
-var B=[["Beef Burger","beef, house sauce, ketchup, lettuce, tomato, onion",[680,840]],["Cheese","beef, cheese, house sauce, ketchup, lettuce, tomato, onion",[750,880]],["BBQ Cheese","beef, cheese, BBQ sauce, house sauce, ketchup, lettuce, tomato, onion",[780,900]],["Malmö Smash","beef, cheese, smash mayo, pickles, caramelized onion",[950]],["Loqito Bandito","beef, cheese, chili mayo, pico de gallo, pickled red onions",[950]],["Chili","beef, cheese, chili mayo, jalapeño",[780,900]],["Sausage","beef, sausage, house sauce, ketchup, tomato, onion",[780,950]],["Hillbilly BBQ","beef, cheese, BBQ mayo, jalapeno, tomato, caramelized onion",[950]],["Triple","beef x3, cheese, house sauce, ketchup, lettuce, tomato, onion",[1200],"t"]];
+var B=[["Beef Burger","beef, house sauce, ketchup, lettuce, tomato, onion",[680,840]],["Cheese","beef, cheese, house sauce, ketchup, lettuce, tomato, onion",[750,880]],["BBQ Cheese","beef, cheese, BBQ sauce, house sauce, ketchup, lettuce, tomato, onion",[780,900]],["Malmö Smash","beef, cheese, smash mayo, pickles, caramelized onion",[950]],["Loqito Bandito","beef, cheese, chili mayo, pico de gallo, pickled red onions",[950]],["Chili","beef, cheese, chili mayo, jalapeño",[780,900]],["Sausage","beef, sausage, house sauce, ketchup, tomato, onion",[780,950]],["Hillbilly BBQ","beef, cheese, BBQ mayo, jalapeno, tomato, caramelized onion",[950]],["Vegan Burger","falafel, vegan sauce, lettuce, tomato",[400,500]],["Vegan Burger with BBQ","falafel, vegan sauce, BBQ sauce, lettuce, tomato",[450,580]],["Triple","beef x3, cheese, house sauce, ketchup, lettuce, tomato, onion",[1200],"t"]];
 var DIPS=["Smash Mayo","Chili Mayo","BBQ Mayo","House Sauce","BBQ Sauce"];
-var EX=[["Beef Patty",110],["Cheese",30],["French Fries",160]];
+var EX=[["Beef Patty",280],["Cheese",80],["French Fries",300]];
 var C=[["Chicken Chaofan","Classic fried rice with tender chicken, egg and vegetables.",[600,700]],["Beef Chaofan","Savory fried rice with tender beef, egg and vegetables.",[570,650]],["Egg Chaofan","Simple, tasty and satisfying fried rice with egg and vegetables.",[400,500]],["Veggie Chaofan","Fresh vegetables and aromatic fried rice.",[370,465]]];
 var AD=[["Chicken Thigh",350],["Orange Chicken",350],["Seoul Chicken",350],["Beijing Beef",300],["Extra Egg",40],["Take away",50]];
 function $(i){return document.getElementById(i)}
