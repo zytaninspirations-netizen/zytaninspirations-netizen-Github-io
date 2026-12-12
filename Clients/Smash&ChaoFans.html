@@ -115,6 +115,16 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 .sa button:disabled{opacity:.45}
 .sg{background:var(--r);color:#fff}.sd{background:var(--y);color:var(--ink)}
 .tst{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--y);color:var(--ink);font-weight:700;font-size:14px;padding:10px 18px;border-radius:99px;z-index:30;animation:up .3s both;white-space:nowrap}
+.fbx{margin-top:26px}.fbx h2{color:var(--tx)}
+.fbx .stars{display:flex;gap:4px;margin:6px 0 10px}
+.fbx .stars button{border:0;background:none;font-size:34px;line-height:1;color:rgba(128,128,128,.45);cursor:pointer;padding:2px}
+.fbx .stars button.on{color:var(--y)}
+.fbx input,.fbx textarea{width:100%;display:block;margin-bottom:8px;background:var(--card);color:var(--tx);border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:12px 14px;font:500 15px inherit;font-family:inherit;resize:vertical}
+.fbx input:focus,.fbx textarea:focus{outline:2px solid var(--y);outline-offset:1px}
+.fbx .two{display:flex;gap:8px}.fbx .two input:first-child{flex:2}.fbx .two input:last-child{flex:1}
+.fsend{width:100%;border:0;border-radius:14px;padding:14px;font:800 16px inherit;font-family:inherit;background:var(--r);color:#fff;cursor:pointer;box-shadow:0 5px 0 #9d1a20}
+.fsend:active{transform:translateY(3px);box-shadow:0 2px 0 #9d1a20}.fsend:disabled{opacity:.5}
+.fr{min-height:20px;margin-top:10px;text-align:center;font-weight:600;font-size:14px}.fr.ok{color:#1f9d55}.fr.er{color:var(--r)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -122,7 +132,7 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 <header class="hero"><div class="fl" aria-hidden="true"><i>🍔</i><i>🍚</i><i>🔥</i><i>🍟</i><i>🥢</i><i>🌶️</i></div>
 <h1><span>Smash</span> Burgers<br><b>+ Chao Fan</b></h1>
 <p id="tag">Smashed fresh. Wok-fired hot. Tap a price to keep your total.</p>
-<div class="pill" id="hrs">Burgers 08:30 AM – 02:30 PM</div><br><button class="sbtn" id="sb"><i>🎲</i> <span id="sbt">Surprise me</span></button>
+<div class="pill" id="hrs">Burgers 11 AM – 10 PM</div><br><button class="sbtn" id="sb"><i>🎲</i> <span id="sbt">Surprise me</span></button>
 </header>
 <nav class="top">
 <button class="on" data-t="burg" id="nb">Burgers</button>
@@ -133,6 +143,12 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 
 <section class="burg" id="burg"></section>
 <section class="chao hide" id="chao"></section>
+<section class="fbx" id="fbx"><h2 id="fbt">Leave a comment</h2><p class="sub" id="fbs">Tell us how we did. Your comment goes straight to our team.</p>
+<div class="stars" id="stars" role="group" aria-label="Rating"><button type="button" data-s="1" aria-label="1 star">★</button><button type="button" data-s="2" aria-label="2 stars">★</button><button type="button" data-s="3" aria-label="3 stars">★</button><button type="button" data-s="4" aria-label="4 stars">★</button><button type="button" data-s="5" aria-label="5 stars">★</button></div>
+<div class="two"><input id="fn" maxlength="40" placeholder="Name (optional)" autocomplete="off" aria-label="Name"><input id="ft" maxlength="12" placeholder="Table" autocomplete="off" aria-label="Table"></div>
+<textarea id="fm" maxlength="500" rows="4" placeholder="Your comment" aria-label="Your comment"></textarea>
+<input id="fh" class="hide" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="fsend" id="fs" type="button">Send comment</button><p class="fr" id="fr" role="status" aria-live="polite"></p></section>
 <p class="note" id="vat">Prices in birr and include 15% VAT & 5% service charge.</p>
 <p class="note credit">Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Zeki</a></p>
 
@@ -147,8 +163,11 @@ h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:upp
 </div>
 
 <script>
-var L={en:{b:"Burgers",c:"Chao Fan",tag:"Smashed fresh. Wok-fired hot. Tap a price to keep your total.",hrs:"Burgers 11 AM – 10 PM",vat:"Prices in birr and include 15% VAT & 5% service charge.",it:"items",clr:"Clear",call:"Call",s:"Single",d:"Double",t:"Triple",r:"Regular",l:"Large",dips:"Dips",dn:"50 each",ex:"Extras",ad:"Add-ons",total:"Total",hi:"Hi! I'd like to order:",birr:"birr",fr:"Chao Fan – Fried Rice",su:"Surprise me",again:"Spin again",add:"Add to cart",hold:"Hold",held:"Held",any:"Any",m:"Main",dp:"Dip",tp:"Topping",xt:"Extra",none:"No extra",added:"Added to your cart",bd:"Budget"},
-am:{b:"በርገር",c:"ቻው ፋን",tag:"ትኩስ ተሰምቶ፣ በእሳት ተጠብሶ። ዋጋውን ነክተው ትዕዛዝዎን ይምረጡ።",hrs:"በርገር ከ5 ሰዓት – 4 ሰዓት",vat:"ዋጋዎች በብር ሲሆኑ 15% ቫት እና 5% የአገልግሎት ክፍያን ያካትታሉ።",it:"ዕቃዎች",clr:"አጽዳ",call:"ደውል",s:"ነጠላ",d:"ድርብ",t:"ሶስትዮሽ",r:"መደበኛ",l:"ትልቅ",dips:"ዲፕ",dn:"እያንዳንዱ 50",ex:"ተጨማሪ",ad:"ተጨማሪ ምግብ",total:"ጠቅላላ",hi:"ሰላም! ማዘዝ እፈልጋለሁ፦",birr:"ብር",fr:"ቻው ፋን – የተጠበሰ ሩዝ",su:"አስገርመኝ",again:"እንደገና",add:"ወደ ጋሪ ጨምር",hold:"ያዝ",held:"ተይዟል",any:"ሁሉም",m:"ዋና",dp:"ዲፕ",tp:"ተጨማሪ ምግብ",xt:"ተጨማሪ",none:"ተጨማሪ የለም",added:"ወደ ጋሪ ተጨምሯል",bd:"በጀት"}};
+var L={en:{b:"Burgers",c:"Chao Fan",tag:"Smashed fresh. Wok-fired hot. Tap a price to keep your total.",hrs:"Burgers 11 AM – 10 PM",vat:"Prices in birr and include 15% VAT & 5% service charge.",it:"items",clr:"Clear",call:"Call",s:"Single",d:"Double",t:"Triple",r:"Regular",l:"Large",dips:"Dips",dn:"50 each",ex:"Extras",ad:"Add-ons",total:"Total",hi:"Hi! I'd like to order:",birr:"birr",fr:"Chao Fan – Fried Rice",su:"Surprise me",again:"Spin again",add:"Add to cart",hold:"Hold",held:"Held",any:"Any",m:"Main",dp:"Dip",tp:"Topping",xt:"Extra",none:"No extra",added:"Added to your cart",bd:"Budget",fbt:"Leave a comment",fbs:"Tell us how we did. Your comment goes straight to our team.",fbn:"Name (optional)",fbtb:"Table",fbm:"Your comment",fbsend:"Send comment",fbsending:"Sending…",fbok:"Thank you! Your comment was sent.",fber:"Sorry, we could not send it. Please tell your waiter.",fbwait:"Please wait a moment before sending another comment.",fbempty:"Please write a comment or pick a rating."},
+am:{b:"በርገር",c:"ቻው ፋን",tag:"ትኩስ ተሰምቶ፣ በእሳት ተጠብሶ። ዋጋውን ነክተው ትዕዛዝዎን ይምረጡ።",hrs:"በርገር ከ5 ሰዓት – 4 ሰዓት",vat:"ዋጋዎች በብር ሲሆኑ 15% ቫት እና 5% የአገልግሎት ክፍያን ያካትታሉ።",it:"ዕቃዎች",clr:"አጽዳ",call:"ደውል",s:"ነጠላ",d:"ድርብ",t:"ሶስትዮሽ",r:"መደበኛ",l:"ትልቅ",dips:"ዲፕ",dn:"እያንዳንዱ 50",ex:"ተጨማሪ",ad:"ተጨማሪ ምግብ",total:"ጠቅላላ",hi:"ሰላም! ማዘዝ እፈልጋለሁ፦",birr:"ብር",fr:"ቻው ፋን – የተጠበሰ ሩዝ",su:"አስገርመኝ",again:"እንደገና",add:"ወደ ጋሪ ጨምር",hold:"ያዝ",held:"ተይዟል",any:"ሁሉም",m:"ዋና",dp:"ዲፕ",tp:"ተጨማሪ ምግብ",xt:"ተጨማሪ",none:"ተጨማሪ የለም",added:"ወደ ጋሪ ተጨምሯል",bd:"በጀት",fbt:"አስተያየት ይስጡ",fbs:"እንዴት እንደነበርን ይንገሩን። አስተያየትዎ በቀጥታ ወደ ቡድናችን ይደርሳል።",fbn:"ስም (አማራጭ)",fbtb:"ጠረጴዛ",fbm:"አስተያየትዎ",fbsend:"አስተያየት ላክ",fbsending:"በመላክ ላይ…",fbok:"አመሰግናለን! አስተያየትዎ ተልኳል።",fber:"ይቅርታ፣ መላክ አልተቻለም። እባክዎ አስተናጋጁን ይንገሩ።",fbwait:"ሌላ አስተያየት ከመላክዎ በፊት እባክዎ ትንሽ ይጠብቁ።",fbempty:"እባክዎ አስተያየት ይጻፉ ወይም ደረጃ ይስጡ።"}};
+/* ===== COMMENTS -> TELEGRAM =====
+   token: from @BotFather (create a bot for this menu). chat: the numeric chat id of the person who receives the comments. */
+var TG={token:"",chat:""};
 var lang="en",cart={};
 var B=[["Beef Burger","beef, house sauce, ketchup, lettuce, tomato, onion",[680,840]],["Cheese","beef, cheese, house sauce, ketchup, lettuce, tomato, onion",[750,880]],["BBQ Cheese","beef, cheese, BBQ sauce, house sauce, ketchup, lettuce, tomato, onion",[780,900]],["Malmö Smash","beef, cheese, smash mayo, pickles, caramelized onion",[950]],["Loqito Bandito","beef, cheese, chili mayo, pico de gallo, pickled red onions",[950]],["Chili","beef, cheese, chili mayo, jalapeño",[780,900]],["Sausage","beef, sausage, house sauce, ketchup, tomato, onion",[780,950]],["Hillbilly BBQ","beef, cheese, BBQ mayo, jalapeno, tomato, caramelized onion",[950]],["Vegan Burger","falafel, vegan sauce, lettuce, tomato",[400,500]],["Vegan Burger with BBQ","falafel, vegan sauce, BBQ sauce, lettuce, tomato",[450,580]],["Triple","beef x3, cheese, house sauce, ketchup, lettuce, tomato, onion",[1200],"t"]];
 var DIPS=["Smash Mayo","Chili Mayo","BBQ Mayo","House Sauce","BBQ Sauce"];
@@ -172,7 +191,7 @@ C.forEach(function(x){var ps="";x[2].forEach(function(p,i){ps+=pb(x[0],p,i?t.l:t
 h+='<div class="box"><h3>'+t.ad+'</h3>';
 AD.forEach(function(d){h+='<div class="row"><span>'+d[0]+'</span><button data-n="'+d[0]+'" data-p="'+d[1]+'">+ '+d[1]+'</button></div>'});
 $("chao").innerHTML=h+'</div>';
-$("nb").textContent=t.b;$("nc").textContent=t.c;$("tag").textContent=t.tag;$("hrs").textContent=t.hrs;$("vat").textContent=t.vat;$("clr").textContent=t.clr;$("it").textContent=t.it;$("vw").textContent=lang==="en"?"View cart":"ጋሪ ይመልከቱ";$("sht").textContent=lang==="en"?"Your cart":"የእርስዎ ጋሪ";$("shn").textContent=lang==="en"?"Show this to your waiter to order.":"ለማዘዝ ይህን ለአስተናጋጁ ያሳዩ።";$("stl").textContent=t.total;$("sbt").textContent=t.su;$("nsut").textContent=t.su;$("sut").textContent="🎲 "+t.su;$("sul").textContent=t.total;$("sag").textContent=t.again;$("sad").textContent=t.add;document.querySelectorAll(".item,.box").forEach(function(el,i){el.style.animationDelay=(i%12)*70+"ms"});
+$("nb").textContent=t.b;$("nc").textContent=t.c;$("tag").textContent=t.tag;$("hrs").textContent=t.hrs;$("vat").textContent=t.vat;$("clr").textContent=t.clr;$("it").textContent=t.it;$("vw").textContent=lang==="en"?"View cart":"ጋሪ ይመልከቱ";$("sht").textContent=lang==="en"?"Your cart":"የእርስዎ ጋሪ";$("shn").textContent=lang==="en"?"Show this to your waiter to order.":"ለማዘዝ ይህን ለአስተናጋጁ ያሳዩ።";$("stl").textContent=t.total;$("sbt").textContent=t.su;$("nsut").textContent=t.su;$("sut").textContent="🎲 "+t.su;$("sul").textContent=t.total;$("sag").textContent=t.again;$("sad").textContent=t.add;$("fbt").textContent=t.fbt;$("fbs").textContent=t.fbs;$("fn").placeholder=t.fbn;$("ft").placeholder=t.fbtb;$("fm").placeholder=t.fbm;$("fs").textContent=t.fbsend;document.querySelectorAll(".item,.box").forEach(function(el,i){el.style.animationDelay=(i%12)*70+"ms"});
 upd();
 }
 function upd(){
@@ -278,6 +297,28 @@ $("sad").onclick=function(){
   if(SU.busy)return;
   SU.cur.forEach(function(it){if(!it)return;var k=it.n+(it.l?" ("+it.l+")":"");cart[k]=cart[k]||{q:0,p:it.p};cart[k].q++});
   upd();closeSu();tst(L[lang].added);var c=$("cnt");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");
+};
+/* ---------- comments ---------- */
+var rate=0;
+function paintStars(){document.querySelectorAll("#stars button").forEach(function(b){b.classList.toggle("on",+b.dataset.s<=rate)})}
+$("stars").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;rate=rate===+b.dataset.s?0:+b.dataset.s;paintStars()});
+function fmsg(m,ok){var r=$("fr");r.textContent=m;r.className="fr "+(ok?"ok":"er")}
+$("fs").onclick=function(){
+  var t=L[lang],msg=$("fm").value.trim(),last=0;
+  if($("fh").value)return fmsg(t.fbok,1);
+  if(!msg&&!rate)return fmsg(t.fbempty,0);
+  try{last=+localStorage.getItem("fbt")||0}catch(x){}
+  if(Date.now()-last<30000)return fmsg(t.fbwait,0);
+  var nm=$("fn").value.trim(),tb=$("ft").value.trim();
+  var text="New comment: Smash Burgers & Chao Fan"+(rate?"\nRating: "+"★".repeat(rate)+"☆".repeat(5-rate)+" ("+rate+"/5)":"")+(nm?"\nName: "+nm:"")+(tb?"\nTable: "+tb:"")+(msg?"\n\n"+msg:"");
+  if(!TG.token||!TG.chat)return fmsg(t.fber,0);
+  $("fs").disabled=true;fmsg(t.fbsending,1);
+  fetch("https://api.telegram.org/bot"+TG.token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:TG.chat,text:text})})
+  .then(function(r){return r.json()}).then(function(j){
+    if(!j.ok)throw 0;
+    try{localStorage.setItem("fbt",Date.now())}catch(x){}
+    $("fm").value="";$("fn").value="";$("ft").value="";rate=0;paintStars();fmsg(t.fbok,1);
+  }).catch(function(){fmsg(t.fber,0)}).then(function(){$("fs").disabled=false});
 };
 addEventListener("keydown",function(e){if(e.key==="Escape"){closeSu();closeCart()}});
 render();
