@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /products/{id} {
+      function supplier() { return request.auth != null && request.auth.token.email == 'zeki6king@gmail.com'; }
+      function shop() { return request.auth != null && request.auth.token.email == 'zeki8king@gmail.com'; }
+      allow read: if supplier() || shop();
+      allow write: if supplier();
+      allow update: if shop() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['shopQty','incoming']);
+    }
+  }
+}
