@@ -489,6 +489,9 @@ var PHOTOS = {
 /* fasting (ጾም) dishes. Please confirm with the kitchen. The Google Sheet can override this. */
 var FASTING=['Jebena Buna','Machine Buna','Tea','Double Tea','Lemon Tea','Green Tea','Special Tea','Keshir Tea','Spris','Yetsom Macchiato','Yetsom Firfir','Rice with Vegetable','Rice with Sauce','Beyanetu','Shiro Feses','Tegabino','Suf Fetfet','Timatimi Lebleb','Gomen Tibs','Pasta with Sauce','Pasta with Vegetable','Mokoroni Sose','Vegetable Wrap','Vegetable Sandwich','French Fries','Mixed Salad','Fruit Salad','Avocado Juice','Mango Juice','Papaya Juice','Pineapple Juice','Strawberry Juice','Mixed Juice','Amboha','Water','Soft Drink','Extra Enjera','Extra Bread','Extra Chips'];
 
+/* dishes no longer served: hidden even if the Google Sheet still has a row for them */
+var HIDDEN=['Calzone Pizza'];
+
 /* ingredients shown under a dish */
 var DESC={'Mixed Juice':'Strawberry, avocado, papaya<br>እንጆሪ፣ አቮካዶ፣ ፓፓያ',
  "Disney Pizza":"Pizza sauce, fried minced beef, mushroom, chicken, mozzarella cheese, sliced olive and oregano",
@@ -560,7 +563,7 @@ var BASE=[
  {id:'chicken',ic:'chicken',t:'Chicken & Shawarma',am:'ዶሮ እና ሻወርማ',items:[
   ['Roast Chicken','የተጠበሰ ዶሮ',2300,'Full'],['Roast Chicken','የተጠበሰ ዶሮ',1500,'Half'],['Shawarma','ሻወርማ',1000]]},
  {id:'pizza',ic:'pizza',t:'Pizza & Wraps',am:'ፒዛ እና ራፕ',note:"Wraps are served with French fries.",items:[
-  ['Disney Pizza','ዲዝኒ ፒዛ',1400],['Disney Wrap','ዲዝኒ ራፕ',1400],['Chicken Pizza','ቺክን ፒዛ',1300],['Chicken Wrap','ቺክን ራፕ',1300],['Beef Pizza','ቢፍ ፒዛ',1300],['Beef Wrap','ቢፍ ራፕ',1300],['Margherita Pizza','ማርገሪታ ፒዛ',1300],['Half Half Pizza','ሃፍ ሃፍ ፒዛ',1400],['Altuna Pizza','አልቱና ፒዛ',1300],['Calzone Pizza','ካልዞኔ ፒዛ',1100],['Tuna Pizza','ቱና ፒዛ',1300],['Vegetable Pizza','አትክልት ፒዛ',1000],['Vegetable Wrap','አትክልት ራፕ',1000],['Lasagna','ላዛኛ',700]]},
+  ['Disney Pizza','ዲዝኒ ፒዛ',1400],['Disney Wrap','ዲዝኒ ራፕ',1400],['Chicken Pizza','ቺክን ፒዛ',1300],['Chicken Wrap','ቺክን ራፕ',1300],['Beef Pizza','ቢፍ ፒዛ',1300],['Beef Wrap','ቢፍ ራፕ',1300],['Margherita Pizza','ማርገሪታ ፒዛ',1300],['Half Half Pizza','ሃፍ ሃፍ ፒዛ',1400],['Altuna Pizza','አልቱና ፒዛ',1300],['Tuna Pizza','ቱና ፒዛ',1300],['Vegetable Pizza','አትክልት ፒዛ',1000],['Vegetable Wrap','አትክልት ራፕ',1000],['Lasagna','ላዛኛ',700]]},
  {id:'burger',ic:'burger',t:'Burger',am:'በርገር',note:"Burgers are served with French fries.",items:[
   ['Tower Burger','ታወር በርገር',800],['Cheese Burger','ቺዝ በርገር',750],['Plain Burger','ፕሌን በርገር',500],['Mini Cheese Burger','ሚኒ ቺዝ በርገር',600]]},
  {id:'sandwich',ic:'sandwich',t:'Sandwich',am:'ሳንድዊች',note:"Sandwiches are served with French fries.",items:[
@@ -616,6 +619,7 @@ function compose(rows){
   rows.forEach(function(r){
     var cat=MENU.filter(function(c){return norm(c.id)===norm(r.category)||norm(c.t)===norm(r.category)})[0];
     if(!cat||!r.name)return;
+    if(HIDDEN.some(function(h){return norm(h)===norm(r.name)}))return;
     var size=r.size||'',found=cat.items.filter(function(i){return norm(i.n)===norm(r.name)&&norm(i.s)===norm(size)})[0];
     var price=parseInt(String(r.price||'').replace(/[^\d]/g,''),10);
     var av=norm(r.available),off=/^(no|false|0|sold|sold out|finished|n)$/.test(av);
