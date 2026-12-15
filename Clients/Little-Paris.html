@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little Paris Restaurant · Menu</title>
+<meta name="description" content="Digital menu of Little Paris restaurant, Addis Ababa. Pizza, pasta, burgers, Ethiopian dishes and cocktails. Browse or let us build a meal for your budget.">
+<meta name="theme-color" content="#16263f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600;1,700&family=Jost:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16263f;--navy2:#22385a;--gold:#b8862b;--gold2:#e2b75a;--ivory:#fbf6ea;--paper:#fffdf7;--ink:#1d2433;--mute:#6b7184;--red:#b43a3a;--line:#e6dcc3}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{font:16px/1.5 Jost,"Noto Sans Ethiopic",sans-serif;background:var(--ivory);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+/* splash: striped awning that lifts */
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--navy);color:var(--ivory);text-align:center;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+#splash.go{transform:translateY(-100%)}
+#splash .awn{position:absolute;top:0;left:0;right:0;height:22vh;background:repeating-linear-gradient(90deg,var(--ivory) 0 42px,var(--red) 42px 84px);clip-path:polygon(0 0,100% 0,100% 82%,95% 100%,90% 82%,85% 100%,80% 82%,75% 100%,70% 82%,65% 100%,60% 82%,55% 100%,50% 82%,45% 100%,40% 82%,35% 100%,30% 82%,25% 100%,20% 82%,15% 100%,10% 82%,5% 100%,0 82%)}
+#splash h1{font-size:clamp(3rem,15vw,6rem);font-style:italic;color:var(--gold2);line-height:1;animation:rise 1s .2s both}
+#splash p{opacity:.85;margin:.6rem 0 1.6rem;animation:rise 1s .5s both}
+#splash button{background:var(--gold);color:#fff;padding:.8rem 2rem;border-radius:99px;font-weight:600;animation:rise 1s .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+/* hero */
+.hero{background:var(--navy);color:var(--ivory);text-align:center;padding:0 1rem 2.5rem}
+.hero .awn{height:46px;margin:0 -1rem 2rem;background:repeating-linear-gradient(90deg,var(--ivory) 0 30px,var(--red) 30px 60px);clip-path:polygon(0 0,100% 0,100% 70%,96% 100%,92% 70%,88% 100%,84% 70%,80% 100%,76% 70%,72% 100%,68% 70%,64% 100%,60% 70%,56% 100%,52% 70%,48% 100%,44% 70%,40% 100%,36% 70%,32% 100%,28% 70%,24% 100%,20% 70%,16% 100%,12% 70%,8% 100%,4% 70%,0 100%)}
+.hero h1{font-size:clamp(3.2rem,16vw,5.5rem);font-style:italic;color:var(--gold2);line-height:1}
+.hero .sub{letter-spacing:.04em;opacity:.9;margin-top:.4rem}
+.hero .am{font-size:.95rem;opacity:.75}
+.hero .cta{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
+.btn{padding:.7rem 1.4rem;border-radius:99px;font-weight:600;display:inline-block;text-decoration:none}
+.btn.g{background:var(--gold);color:#fff}.btn.o{border:1.5px solid var(--gold2);color:var(--gold2)}
+/* controls */
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:.6rem .8rem .4rem}
+.row{display:flex;gap:.5rem;align-items:center;max-width:900px;margin:0 auto}
+.row input{flex:1;min-width:0;padding:.6rem 1rem;border:1.5px solid var(--line);border-radius:99px;background:#fff;font:inherit}
+.fast{padding:.55rem 1rem;border-radius:99px;border:1.5px solid var(--gold);color:var(--gold);font-weight:600;white-space:nowrap}
+.fast[aria-pressed=true]{background:var(--gold);color:#fff}
+.chips{display:flex;gap:.4rem;overflow-x:auto;padding:.55rem 0 .2rem;max-width:900px;margin:0 auto;scrollbar-width:none}
+.chips a{flex:none;padding:.3rem .9rem;border-radius:99px;background:var(--navy);color:var(--ivory);text-decoration:none;font-size:.9rem}
+.chips a.on{background:var(--gold)}
+/* menu */
+main{max-width:900px;margin:0 auto;padding:1rem}
+section{margin:1.6rem 0}
+section h2{font-size:2rem;color:var(--navy);border-bottom:2px solid var(--gold);display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+section h2 small{font:500 .95rem "Noto Sans Ethiopic",sans-serif;color:var(--mute)}
+.it{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:.75rem 0;border-bottom:1px dashed var(--line);animation:fade .35s both}
+@keyframes fade{from{opacity:0}}
+.it b{font-weight:600;font-size:1.05rem}
+.it .d{grid-column:1;color:var(--mute);font-size:.9rem}
+.pr{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font:700 1.25rem "Cormorant Garamond",serif;color:var(--gold)}
+.pr small{display:block;font:400 .7rem Jost,sans-serif;color:var(--mute)}
+.tag{display:inline-block;font-size:.7rem;background:#e6f1df;color:#3d6b2b;border-radius:6px;padding:0 .4rem;margin-left:.4rem;vertical-align:middle}
+.add{margin-top:.3rem;font-size:.85rem;color:var(--navy);border:1.5px solid var(--navy);border-radius:99px;padding:.1rem .8rem}
+.add:active{transform:scale(.94);background:var(--navy);color:#fff}
+.empty{text-align:center;color:var(--mute);padding:2rem}
+/* cards */
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:1.3rem;margin:1.6rem 0}
+.card h2{font-size:1.8rem;color:var(--navy)}
+.card p{color:var(--mute);margin:.2rem 0 .8rem}
+.card input,.card textarea{width:100%;padding:.7rem 1rem;border:1.5px solid var(--line);border-radius:12px;font:inherit;margin-bottom:.6rem;background:#fff}
+.plan{margin-top:1rem;display:none}.plan.on{display:block}
+.plan li{list-style:none;display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px dashed var(--line)}
+.tot{font-weight:700;display:flex;justify-content:space-between;padding-top:.6rem}
+#msg{margin-top:.5rem;font-weight:500}
+/* tray */
+#tray{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,160%);background:var(--navy);color:#fff;border-radius:99px;padding:.7rem 1.4rem;z-index:30;box-shadow:0 8px 24px rgba(22,38,63,.35);transition:transform .35s cubic-bezier(.3,1.4,.5,1);white-space:nowrap}
+#tray.on{transform:translate(-50%,0)}
+#tray b{color:var(--gold2)}
+footer{background:var(--navy);color:var(--ivory);text-align:center;padding:2rem 1rem calc(5rem + env(safe-area-inset-bottom));font-size:.9rem}
+footer a{color:var(--gold2)}
+.promo{max-width:520px;margin:0 auto 1.2rem;border:1px dashed var(--gold2);border-radius:14px;padding:1rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="awn"></div><div><h1>Little Paris</h1><p>Restaurant · ሬስቶራንት</p><button id="enter">Tap to enter · ግባ</button></div></div>
+
+<header class="hero">
+<div class="awn"></div>
+<h1>Little Paris</h1>
+<div class="sub">Brick-oven pizza, pasta, steaks and Ethiopian favorites</div>
+<div class="am">ሊትል ፓሪስ ሬስቶራንት · አዲስ አበባ</div>
+<div class="cta"><a class="btn g" href="#menu">See the menu · ሜኑ</a><button class="btn o" id="surprise">Surprise me · አስገርመኝ</button></div>
+</header>
+
+<div class="bar" id="menu">
+<div class="row"><input id="q" type="search" placeholder="Search the menu · ፈልግ" aria-label="Search"><button class="fast" id="fast" aria-pressed="false">Fasting · ጾም</button></div>
+<nav class="chips" id="chips" aria-label="Categories"></nav>
+</div>
+
+<main>
+<div id="list"></div>
+
+<div class="card" id="budget">
+<h2>Can't decide? · ማን ልምረጥ?</h2>
+<p>Tell us your budget. We build a meal that goes together.</p>
+<input id="bud" type="number" inputmode="numeric" min="200" placeholder="Budget in birr · በብር" aria-label="Budget">
+<button class="btn g" id="build">Surprise me</button>
+<div class="plan" id="plan"></div>
+</div>
+
+<div class="card" id="comments">
+<h2>Leave a comment · አስተያየት ይስጡ</h2>
+<p>Tell us how it was. Your note goes straight to the restaurant.</p>
+<input id="cn" placeholder="Your name (optional) · ስም" aria-label="Name">
+<textarea id="ct" rows="4" placeholder="Your comment · አስተያየትዎ" aria-label="Comment"></textarea>
+<button class="btn g" id="send">Send comment · ላክ</button>
+<div id="msg" role="status"></div>
+</div>
+
+<div class="card">
+<h2>Visit us · ይጎብኙን</h2>
+<p>Little Paris Restaurant, Addis Ababa. Prices are in Ethiopian birr. Your waiter confirms the final bill.</p>
+</div>
+</main>
+
+<footer>
+<div class="promo"><b>Want your own QR menu like this?</b><br>Over 50 clients already use our QR menu service.<br><a href="https://zaytan.site">zaytan.site</a> · <a href="https://t.me/ZAYTANS">Telegram @ZAYTANS</a> · <a href="https://wa.me/251923231497?text=Hello%20Zaytan%20Inspirations%2C%20I%20want%20a%20QR%20menu.">WhatsApp</a> · <a href="tel:+251923231497">Call</a></div>
+Developed by Zaytan Inspirations<br>Coded by <a href="https://zaytan.site/Portfolio/zeki.html">Zeki</a>
+</footer>
+<div id="tray" role="status"></div>
+
+<script>
+/* ===== SETTINGS ===== */
+// Live prices: File > Share > Publish to web > CSV in Google Sheets, paste the link here. Leave "" to use the built-in menu below.
+const SHEET_CSV_URL = "";
+// Comments to Telegram: make a bot with @BotFather, send it a message from the owner's account, then fill both. Until then the comment is copied and Telegram opens.
+const BOT_TOKEN = "", CHAT_ID = "";
+const TG_PHONE = ["+251","922","784","470"].join("");
+
+/* ===== MENU DATA: category | name | price | details | fasting(1) ===== */
+const CATS = {
+"Main Dishes":"ዋና ዋና ምግቦች","Pizza":"ፒዛ","Sandwich & Burger":"ሳንድዊች እና በርገር","Wraps":"ራፕ","Pasta":"ፓስታ","Ethiopian Dishes":"ባህላዊ ምግቦች","Salads":"ሰላጣ","Soups":"ሾርባ","Cocktails":"ኮክቴል","Mocktails":"ሞክቴል"};
+const RAW = `
+Main Dishes|Fish Chill|430|Tilapia fish, onion, tomato, chili felix and rice|
+Main Dishes|Honey Chicken|700|Chicken leg, honey, egg, delouses pepper sauce and your choice of side dish|
+Main Dishes|Hashibara Nile Perch|800|Nile perch fish, pesto sauce and your choice of side dish|
+Main Dishes|Special Hot Canapé|900|Chicken breast, beef, Nile perch, onion, tomato, hot sauce and your choice of side dish|
+Main Dishes|Chicken Pa|700|Chicken breast, BBQ sauce and your choice of side dish|
+Main Dishes|Papillote Nile Perch|880|Nile perch fish, cherry tomato, leek, red wine, orange|
+Main Dishes|Protein Board|1900|Chicken breast, beef, fish, boiled egg and your choice of side dish|
+Main Dishes|Half Protein Board|1100|Chicken breast, beef, fish, boiled egg and your choice of side dish|
+Main Dishes|Chicken Wing|570|Six pieces of chicken wing with BBQ sauce|
+Main Dishes|Zebra Steak|800|Filet beef, delouses pepper sauce, provolone cheese and your choice of side dish|
+Main Dishes|Filet Steak|690|Filet beef and your choice of side dish|
+Main Dishes|Pepper Steak|800|Filet beef, delouses pepper sauce and your choice of side dish|
+Main Dishes|Chicken Golden Blue|750||
+Main Dishes|Family Combo|5500|Chicken breast, chicken wing, beef, fish, mini burger and your choice of side|
+Pizza|Little Paris Pizza|620|Tomato sauce, boiled chicken, mixed beef, beef sausage, mushroom, beef mortadella, black olive, boiled egg, our special blend of cheese|
+Pizza|Beef Lover Pizza|560|Tomato sauce, mixed beef, beef sausage, beef mortadella, chopped onion, tomato, chili, special blend of cheese|
+Pizza|Chicken Lover Pizza|570|Tomato sauce, chicken sausage, chicken, mortadella, onion, tomato, chili, our special cheese|
+Pizza|Margherita Pizza|500|Tomato sauce, salt, black pepper, special blend of cheese|
+Pizza|Fasting Tuna Pizza|480|Tomato sauce, tuna flakes, diced onion, tomato, chili, sweet corn|1
+Pizza|Al Tuna Pizza|530|Tomato sauce, tuna, diced onion, tomato, chili, sweet corn, our special cheese|
+Pizza|Vegetable Fasting Pizza|350|Tomato sauce, seasoning, vegetables, mushroom|1
+Pizza|Vegetable with Cheese Pizza|390|Tomato sauce, seasonal vegetables, mushroom, our special cheese|
+Sandwich & Burger|Chicken Nugget|500|Breaded chicken, egg, bread crumbs, French fries on the side|
+Sandwich & Burger|Tuna Sandwich|400|Tuna, onion, tomato, chili, sweet corn with baguette bread|
+Sandwich & Burger|Grilled Vegetable Sandwich|300|Seasonal vegetables with baguette bread|1
+Sandwich & Burger|Cheese Burger|480|Patty, cheddar cheese, provolone cheese, homemade sauce|
+Sandwich & Burger|Beef Burger|420|Patty, purple cabbage, ring onion, sliced tomato, lettuce, homemade sauce|
+Sandwich & Burger|Little Paris Special Burger|600|Double patty, provolone cheese, cheddar cheese, beef mortadella, chopped red cabbage, lettuce, onion, tomato, homemade sauce|
+Sandwich & Burger|Cheese Steak Sandwich|390|Filet beef, chopped onion, tomato, chili, cheese with baguette bread|
+Wraps|Chicken Shawarma|500|Julienne chicken, onion, tomato, chili, cheese, mayo sauce. Served with fries|
+Wraps|Beef Wrap|450|Mixed beef, onion, tomato, chili, cheese, mayo sauce. Served with fries|
+Wraps|Tuna Wrap|530|Tuna flakes, onion, tomato, chili, sweet corn, pasta sauce. Served with fries|
+Wraps|Veg Wrap|400|Seasonal vegetables, chili, pasta sauce. Served with fries|1
+Pasta|Spaghetti Data|350|Spaghetti, tomato sauce, pesto sauce|
+Pasta|Spaghetti Arrabiata|300|Spaghetti, chili flakes, tomato sauce|1
+Pasta|Bolognese Sauce|390|Spaghetti, meat sauce, fresh cream|
+Pasta|Fettuccine Alfredo|420|Spaghetti, chicken breast, egg, mozzarella cheese|
+Pasta|Vegan Pasta|300|Spaghetti, tomato sauce and vegetables|1
+Pasta|Homemade Lasagna|650|Lasagna sheets, bolognese sauce with cheese|
+Pasta|Tagliatelle with Pesto Sauce|520|Tagliatelle, cream and pesto sauce|
+Pasta|Tuna Pasta|560|Spaghetti, tomato sauce and tuna|
+Ethiopian Dishes|Fillet Tibs|500||
+Ethiopian Dishes|Lamb Tibs|600||
+Ethiopian Dishes|Qanta Firfir|370||
+Ethiopian Dishes|Tibs Firfir|350||
+Ethiopian Dishes|Shiro|250||1
+Ethiopian Dishes|Tegabino|300||1
+Ethiopian Dishes|Fasting Combo|550||1
+Ethiopian Dishes|Fasting Firfir|300||1
+Salads|Special Smoked Chicken Salad with Bowl|680||
+Salads|Chicken Salad|430||
+Salads|Mixed Green Salad with Bowl|580||1
+Salads|Mixed Green Salad|350||1
+Salads|Tuna Salad with Bowl|650||
+Salads|Tuna Salad|450||
+Salads|Cupric Salad with Bowl|580||
+Salads|Cupric Salad|350||
+Soups|Chicken Cream Soup|350||
+Soups|Vegetable Soup|250||1
+Soups|Little Paris Soup|400||
+Soups|Tomato Soup|200||1
+Cocktails|Espresso Martini|800|Vodka, espresso coffee, Kahlúa, simple syrup|
+Cocktails|Mojito|800|Rum, brown sugar, mint leaves, lemon and simple syrup|
+Cocktails|Sex on the Beach|800|Vodka, orange juice, cranberry juice, lemon juice|
+Cocktails|Gin and Tonic|800|Gin, tonic water, lime juice, simple syrup|
+Cocktails|Whisky Sour|1000|Bourbon, lemon juice, orange juice, simple syrup|
+Cocktails|Little Paris Hard|1000|Gin, vodka, pineapple juice, strawberry juice, lime juice and simple syrup|
+Cocktails|Little Paris D.Hard|1200|Gin, vodka, tequila, orange juice, pineapple juice, cranberry juice and lime juice|
+Cocktails|Long Island|1200|Vodka, gin, tequila, rum, lime juice and soda|
+Cocktails|Hawaiian Ice Tea|1200|Vodka, gin, rum, tequila, pineapple juice, orange juice, lemon juice|
+Mocktails|Virgin Mojito|400||1
+Mocktails|Strawberry Mojito|400||1
+Mocktails|Pineapple Mojito|400||1
+Mocktails|Special Mocktail|500||1`;
+const parse = t => t.trim().split("\n").map(l => { const [c,n,p,d,f] = l.split("|"); return {c,n,p:+p,d:d||"",f:!!(f||"").trim()}; });
+let items = parse(RAW), cart = [], fastOn = false;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const slug = s => s.toLowerCase().replace(/[^a-z]+/g,"-");
+
+function render(){
+  const q = $("q").value.trim().toLowerCase();
+  let out = "", shown = [];
+  for (const cat of Object.keys(CATS)){
+    const rows = items.filter(i => i.c===cat && (!fastOn || i.f) && (!q || (i.n+" "+i.d).toLowerCase().includes(q)));
+    if (!rows.length) continue; shown.push(cat);
+    out += `<section id="${slug(cat)}"><h2>${cat}<small>${CATS[cat]}</small></h2>` + rows.map(i =>
+      `<div class="it"><b>${esc(i.n)}${i.f?'<span class="tag">fasting</span>':""}</b><div class="d">${esc(i.d)}<br><button class="add" data-n="${esc(i.n)}" data-p="${i.p}">+ Add to my order</button></div><div class="pr">${i.p}<small>birr</small></div></div>`).join("") + "</section>";
+  }
+  $("list").innerHTML = out || `<div class="empty">Nothing found. Try another word. · ምንም አልተገኘም</div>`;
+  $("chips").innerHTML = shown.map(c => `<a href="#${slug(c)}">${c}</a>`).join("");
+}
+$("list").addEventListener("click", e => { const b = e.target.closest(".add"); if(!b) return; cart.push({n:b.dataset.n,p:+b.dataset.p}); tray(); });
+function tray(){ const t = cart.reduce((a,x)=>a+x.p,0), el = $("tray"); el.innerHTML = `${cart.length} item${cart.length>1?"s":""} · <b>${t} birr</b> · show this to your waiter`; el.classList.add("on"); }
+$("q").addEventListener("input", render);
+$("fast").addEventListener("click", e => { fastOn = !fastOn; e.currentTarget.setAttribute("aria-pressed", fastOn); render(); });
+$("enter").addEventListener("click", () => { $("splash").classList.add("go"); setTimeout(()=>$("splash").remove(),1000); });
+/* active chip on scroll */
+addEventListener("scroll", () => { let cur=""; document.querySelectorAll("main section").forEach(s => { if(s.getBoundingClientRect().top < 160) cur = s.id; }); document.querySelectorAll(".chips a").forEach(a => a.classList.toggle("on", a.getAttribute("href")==="#"+cur)); }, {passive:true});
+
+/* budget builder: one main + optional side + drink within budget */
+function build(){
+  const B = +$("bud").value; const plan = $("plan");
+  if (!B || B < 300){ plan.className="plan on"; plan.innerHTML = "<p>Enter at least 300 birr.</p>"; return; }
+  const pick = (cats, max) => { const l = items.filter(i => cats.includes(i.c) && i.p <= max && !i.d.includes("Vodka") && !i.d.includes("Gin")); return l[Math.floor(Math.random()*l.length)]; };
+  let left = B, meal = [];
+  const main = pick(["Main Dishes","Pizza","Pasta","Sandwich & Burger","Wraps","Ethiopian Dishes"], left*0.7 || 0) || pick(["Soups","Salads"], left);
+  if (main){ meal.push(main); left -= main.p; }
+  const soup = left>=200 && pick(["Soups"], left*0.5); if (soup){ meal.push(soup); left -= soup.p; }
+  const dr = left>=400 && pick(["Mocktails"], left); if (dr){ meal.push(dr); left -= dr.p; }
+  const tot = meal.reduce((a,x)=>a+x.p,0);
+  plan.className = "plan on";
+  plan.innerHTML = "<ul>" + meal.map(m=>`<li><span>${esc(m.n)}</span><span>${m.p}</span></li>`).join("") + `</ul><div class="tot"><span>Total</span><span>${tot} birr</span></div>`;
+}
+$("build").addEventListener("click", build);
+$("surprise").addEventListener("click", () => { $("bud").value = $("bud").value || 800; document.getElementById("budget").scrollIntoView({behavior:"smooth"}); build(); });
+
+/* comments -> Telegram */
+$("send").addEventListener("click", async () => {
+  const t = $("ct").value.trim(), n = $("cn").value.trim() || "Guest", m = $("msg");
+  if (!t){ m.textContent = "Please write a comment first. · አስተያየት ይጻፉ"; return; }
+  const text = `💬 Little Paris menu comment\nFrom: ${n}\n\n${t}`;
+  if (BOT_TOKEN && CHAT_ID){
+    try {
+      const r = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:CHAT_ID,text})});
+      if (!r.ok) throw 0;
+      m.textContent = "Sent. Thank you! · አመሰግናለሁ"; $("ct").value = ""; return;
+    } catch(e){ m.textContent = "Could not send. Check your connection and try again."; return; }
+  }
+  try { await navigator.clipboard.writeText(text); } catch(e){}
+  m.textContent = "Comment copied. Telegram is opening: paste and send. · ቴሌግራም ይከፈታል";
+  open("https://t.me/" + TG_PHONE, "_blank");
+});
+
+/* optional live prices from a published Google Sheet (category,name,size,price,amharic,available,fasting) */
+async function loadSheet(){
+  if (!SHEET_CSV_URL) return;
+  try {
+    const rows = (await (await fetch(SHEET_CSV_URL)).text()).trim().split(/\r?\n/).slice(1).map(l => l.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(c => c.replace(/,$/,"").replace(/^"|"$/g,"").replace(/""/g,'"')));
+    const live = rows.filter(r => r[1] && r[5]!=="no").map(r => ({c:r[0],n:r[1]+(r[2]?` (${r[2]})`:""),p:+r[3],d:"",f:/^y/i.test(r[6]||"")}));
+    if (live.length){ const old = Object.fromEntries(items.map(i=>[i.n,i.d])); live.forEach(i=>i.d=old[i.n]||""); items = live; Object.keys(CATS).length; render(); }
+  } catch(e){}
+}
+render(); loadSheet();
+</script>
+</body>
+</html>
