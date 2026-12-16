@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chu Chu Food Corner · Menu</title>
-<meta name="description" content="Digital menu of Chu Chu Food Corner, Addis Ababa. Breakfast, pizza, pasta, grills, juice and coffee. Browse, tap to order, or let us build a meal for your budget.">
+<title>Food Corner · Menu</title>
+<meta name="description" content="Digital menu of Food Corner, Addis Ababa. Breakfast, pizza, pasta, grills, juice and coffee. Browse, tap to order, or let us build a meal for your budget.">
 <meta name="theme-color" content="#101c33">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Montserrat:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
@@ -26,14 +26,14 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 #splash.go{opacity:0;visibility:hidden}
 .frame{border:1.5px solid var(--gold);outline:1px solid var(--line);outline-offset:7px;padding:2.4rem 1.6rem;margin:1.2rem;max-width:420px;animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 38px rgba(224,172,63,.25)}}
-.frame h1{font-size:clamp(2.6rem,13vw,4rem);line-height:1.05;color:var(--gold2);letter-spacing:.02em;animation:rise 1s .2s both}
+.frame h1{font-size:clamp(2.2rem,10vw,3.4rem);line-height:1.05;color:var(--gold2);letter-spacing:.02em;animation:rise 1s .2s both}
 .frame .t{font:500 .85rem Cinzel,serif;letter-spacing:.35em;margin:.5rem 0 1.2rem;animation:rise 1s .45s both}
 .frame .orn{animation:rise 1s .6s both}
 .frame button{margin-top:1.6rem;background:var(--gold);color:var(--navy);font-weight:600;padding:.8rem 2rem;border-radius:99px;animation:rise 1s .85s both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 /* hero */
 .hero{text-align:center;padding:2.4rem 1rem 1.6rem}
-.hero h1{font-size:clamp(2.4rem,11vw,4.2rem);color:var(--gold2);line-height:1.05}
+.hero h1{font-size:clamp(2rem,9vw,3.6rem);color:var(--gold2);line-height:1.05}
 .hero .t{font:500 .9rem Cinzel,serif;letter-spacing:.4em;margin:.5rem 0 1rem}
 .hero p{color:var(--mute);max-width:34ch;margin:1rem auto 0}
 .cta{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.3rem}
@@ -87,11 +87,11 @@ footer a{color:var(--gold2)}
 </style>
 </head>
 <body>
-<div id="splash"><div class="frame"><h1>Chu Chu</h1><div class="t">FOOD CORNER</div><div class="orn"><i></i></div><button id="enter">Tap to enter · ግባ</button></div></div>
+<div id="splash"><div class="frame"><h1>Food Corner</h1><div class="t">À LA CARTE</div><div class="orn"><i></i></div><button id="enter">Tap to enter · ግባ</button></div></div>
 
 <header class="hero">
-<h1>Chu Chu</h1><div class="t">FOOD CORNER</div><div class="orn"><i></i></div>
-<p>À la carte. Breakfast, pizza, pasta, grills, fresh juice and coffee. · ጮጮ ፉድ ኮርነር</p>
+<h1>Food Corner</h1><div class="t">À LA CARTE</div><div class="orn"><i></i></div>
+<p>À la carte. Breakfast, pizza, pasta, grills, fresh juice and coffee. · ፉድ ኮርነር</p>
 <div class="cta"><a class="btn g" href="#bar">See the menu · ሜኑ</a><button class="btn o" id="sur">Surprise me · አስገርመኝ</button></div>
 </header>
 
@@ -136,9 +136,9 @@ Developed by Zaytan Inspirations<br>Coded by <a href="https://zaytan.site/Portfo
 <script>
 /* ===== SETTINGS ===== */
 const SHEET = "https://docs.google.com/spreadsheets/d/1bRe9pSevMimbY9RnjeqxKo4tb1-7Pm0yoroVZJp-JzY/gviz/tq?tqx=out:csv";
-// Comments to Telegram: create a bot with @BotFather, message it once from the owner's account, then fill both. Until then the comment is copied and Telegram opens.
+// Comments go straight to Telegram (+251911489369) through a bot: create it with @BotFather, send it one message from that account, then paste its token and the chat id here.
+// Until both are filled, the comment section stays hidden.
 const BOT_TOKEN = "", CHAT_ID = "";
-const TG_PHONE = ["+251","911","489","369"].join("");
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -200,18 +200,18 @@ function build(){
 $("build").addEventListener("click", build);
 $("sur").addEventListener("click", () => { if(!$("bud").value) $("bud").value=1200; $("budget").scrollIntoView({behavior:"smooth"}); build(); });
 
-/* comments -> Telegram */
+/* comments -> Telegram, sent directly (no copy and paste) */
+if(!BOT_TOKEN||!CHAT_ID) $("comments").hidden=true;
 $("send").addEventListener("click", async () => {
-  const t=$("ct").value.trim(), n=$("cn").value.trim()||"Guest", m=$("cm");
+  const b=$("send"), m=$("cm"), t=$("ct").value.trim().slice(0,1000), n=$("cn").value.trim().slice(0,60)||"Guest";
   if(!t){ m.textContent="Please write a comment first. · አስተያየት ይጻፉ"; return; }
-  const text=`💬 Chu Chu Food Corner menu comment\nFrom: ${n}\n\n${t}`;
-  if(BOT_TOKEN&&CHAT_ID){
-    try{ const r=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:CHAT_ID,text})}); if(!r.ok) throw 0; m.textContent="Sent. Thank you! · አመሰግናለሁ"; $("ct").value=""; }
-    catch(e){ m.textContent="Could not send. Check your connection and try again."; } return;
-  }
-  try{ await navigator.clipboard.writeText(text); }catch(e){}
-  m.textContent="Comment copied. Telegram is opening: paste and send. · ቴሌግራም ይከፈታል";
-  open("https://t.me/"+TG_PHONE,"_blank");
+  b.disabled=true; m.textContent="Sending… · በመላክ ላይ";
+  try{
+    const r=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:CHAT_ID,text:`💬 Food Corner menu comment\nFrom: ${n}\n\n${t}`})});
+    if(!r.ok) throw 0;
+    m.textContent="Sent. Thank you! · አመሰግናለሁ"; $("ct").value=""; $("cn").value="";
+    setTimeout(()=>{b.disabled=false;},20000);
+  }catch(e){ m.textContent="Could not send. Please try again. · አልተላከም፣ እንደገና ይሞክሩ"; b.disabled=false; }
 });
 render(); load();
 </script>
