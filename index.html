@@ -12,7 +12,9 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://zaytan.site/images/image-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2316120e'/%3E%3Cpath d='M7 10h18L16 25z' fill='%23ff4b1f'/%3E%3C/svg%3E">
+<link rel="icon" type="image/webp" href="images/cut-logo.webp">
+<link rel="apple-touch-icon" href="images/cut-logo.webp">
+<link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2316120e'/%3E%3Cpath d='M7 10h18L16 25z' fill='%23ff4b1f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
@@ -525,6 +527,51 @@ html.xmas .hills{display:block}
 .plaque .box.cut{background:radial-gradient(circle at 50% 45%,rgba(255,170,60,.5),transparent 62%),linear-gradient(160deg,#1c3a32,#0a1512)}
 .plaque .box.cut .logo-fb{display:none}
 .plaque .box.cut img{object-fit:contain;padding:9%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+
+/* logo */
+.mark.haslogo{width:42px;background:#fbf4ea;overflow:hidden;border:1px solid var(--line)}
+.mark.haslogo img{width:100%;height:100%;object-fit:contain;padding:2px;mix-blend-mode:multiply}
+.mark.haslogo svg{display:none}
+.pre-logo{position:absolute;left:clamp(20px,4vw,48px);top:clamp(20px,4vw,48px);width:110px;background:#fbf4ea;border-radius:18px;padding:8px}
+.foot-logo{width:120px;margin:34px auto 0;background:#fbf4ea;border-radius:22px;padding:10px}
+.coded{text-align:center;margin-top:30px;color:var(--muted);font-size:.9rem}
+.coded a{color:var(--accent-t);font-weight:700;text-decoration:underline}
+/* White-background photos: "multiply" makes white take the card colour */
+.ph.cut,[data-palette] .ph.cut,.plaque .box.cut{background:#fbf4ea;isolation:isolate}
+.ph.cut img,.plaque .box.cut img{mix-blend-mode:multiply;filter:brightness(1.05) contrast(1.05)}
+/* packages */
+.offer{display:inline-block;margin-bottom:18px;padding:9px 18px;border:1.5px dashed var(--accent);border-radius:999px;font-weight:600;font-size:.9rem;color:var(--accent-t)}
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pkg{display:flex;flex-direction:column;gap:16px;padding:clamp(22px,2.6vw,34px);border:1.5px solid var(--line2);border-radius:var(--r);background:var(--surface)}
+.pkg.hot{border-color:var(--accent);box-shadow:var(--shadow)}
+.pkg .k{font:500 .76rem var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-t)}
+.pkg ul{display:grid;gap:8px}
+.pkg li::before{content:"✓ ";color:var(--accent-t)}
+.pkg p{color:var(--muted)}
+.pkg .then{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.pkg .then b{color:var(--text)}
+.fine{margin:20px 0 64px;color:var(--muted);max-width:75ch}
+.sub{margin-bottom:24px}
+@media (max-width:1020px){.pkgs{grid-template-columns:1fr}}
+/* sample phone */
+.m-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.m-head button,#mFast{padding:5px 11px;border-radius:999px;background:var(--m-chip);font:600 .72rem var(--fb);color:var(--m-text);white-space:nowrap}
+.m-head button[hidden],#mSearch[hidden]{display:none}
+#mFast{margin-left:auto}
+#mFast[aria-pressed="true"]{background:#1f8a62;color:#fff}
+.m-tools{display:flex;gap:8px;padding:0 16px}
+#mSearch,.m-box input{min-width:0;width:100%;padding:6px 11px;border-radius:12px;border:1px solid var(--m-chip);background:var(--m-card);color:var(--m-text);font:400 .76rem var(--fb)}
+.m-body{flex:1;overflow:auto;min-height:0}
+.m-body .m-list{overflow:visible}
+.m-list small{display:block;line-height:1.3}
+.m-list li.none{display:block;font-size:.8rem}
+.m-promo,.m-box{margin:4px 16px 8px;padding:10px 12px;border-radius:16px;background:var(--m-card);font-size:.76rem}
+.m-promo{background:var(--m-acc);color:var(--m-onacc)}
+.m-promo b,.m-box b{display:block;font-size:.84rem}
+.m-box input{margin-top:6px}
+.m-box button{margin:6px 6px 0 0;padding:6px 11px;border-radius:999px;background:var(--m-acc);color:var(--m-onacc);font:600 .72rem var(--fb)}
+.m-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.m-gal i{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--m-emo);font-style:normal;font-size:1.4rem}
 </style>
 </head>
 <body>
@@ -543,7 +590,7 @@ html.xmas .hills{display:block}
 
 <a class="sr skip" href="#about">Skip to content</a>
 
-<div id="pre" aria-hidden="true"><i></i><div><span class="pre-n"><span id="preN">0</span><small>%</small></span><b>Zaytan Inspirations</b></div></div>
+<div id="pre" aria-hidden="true"><i></i><img class="pre-logo" src="images/cut-logo.webp" alt="" onerror="this.remove()"><div><span class="pre-n"><span id="preN">0</span><small>%</small></span><b>Zaytan Inspirations</b></div></div>
 <div class="bar" id="bar"></div>
 
 <!-- Announcement bar: set CONFIG.announcement.text in the script to show a campaign message -->
@@ -554,7 +601,7 @@ html.xmas .hills{display:block}
 
 <header class="nav" id="nav">
   <a href="#home" class="brand" aria-label="Zaytan Inspirations — home">
-    <span class="mark"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1 1h14L8 13z" fill="var(--accent)"/></svg></span>
+    <span class="mark haslogo"><img src="images/cut-logo.webp" alt="" onerror="this.parentNode.classList.remove('haslogo');this.remove()"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1 1h14L8 13z" fill="var(--accent)"/></svg></span>
     <span>ZAYTAN<small>INSPIRATIONS</small></span>
   </a>
   <nav class="links" aria-label="Primary">
@@ -593,6 +640,7 @@ html.xmas .hills{display:block}
       <div class="hero-top mono fade" style="--i:0"><span><b>●</b> <span data-i="pill">Founder-led digital company</span></span></div>
       <p class="greet fade" style="--i:1">መልካም ገና &nbsp; Merry Christmas</p>
       <h1 class="fade" style="--i:1"><span data-i="h1a">We design and build</span> <span class="rot" id="rot"><span class="on" data-i="w1">digital brands</span><span data-i="w2">QR menus</span><span data-i="w3">ad videos</span><span data-i="w4">smart systems</span></span> <span data-i="h1b">that last.</span></h1>
+      <a class="offer fade" style="--i:2" href="#pricing">New: digital menu packages from 6,000 ETB →</a>
       <p class="lead fade" style="--i:2" data-i="hero_sub">Zaytan Inspirations helps businesses grow with digital marketing, advertising videos, QR digital menus and smart systems — built with discipline, creativity and accountability.</p>
       <div class="cta fade" style="--i:3">
         <a class="btn primary mag" href="#start"><span data-i="hero_cta1">Start a project</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
@@ -743,12 +791,13 @@ html.xmas .hills{display:block}
     <div class="rv">
       <span class="lab">(04) Digital menus</span>
       <h2 data-i="h_menus">Digital menus for cafés</h2>
-      <p class="lead" style="margin:22px 0 0">Replace paper menus with a clean, modern menu that opens with one scan. Try the live demo: pick a style, switch tabs and add items.</p>
+      <p class="lead" style="margin:22px 0 0">Replace paper menus with a modern menu that opens with one scan. Pick a package and try its sample on the phone.</p>
       <ol>
         <li><span><b>Share your menu</b> — items, prices, photos and logo.</span></li>
         <li><span><b>We design it</b> — a menu that matches your brand.</span></li>
         <li><span><b>Get your QR code</b> — print it for tables, cups and doors.</span></li>
       </ol>
+      <div class="skins" id="pkgs" role="group" aria-label="Sample package"><span>Sample</span><button class="skin" type="button" data-pkg="0" aria-pressed="true">Starter</button><button class="skin" type="button" data-pkg="1" aria-pressed="false">Business</button><button class="skin" type="button" data-pkg="2" aria-pressed="false">Premium</button></div>
       <div class="skins" id="skins" role="group" aria-label="Menu colour style">
         <span>Menu style</span>
         <button class="skin" type="button" data-skin="sand" aria-pressed="true"><i style="background:#ff4b1f"></i>Sand</button>
@@ -764,9 +813,10 @@ html.xmas .hills{display:block}
     <div class="phone-wrap rv">
       <div class="phone tilt">
         <div class="screen" id="screen" data-skin="sand">
-          <div class="m-head"><b>Sample Café</b><small>Demo menu · tap + to add</small></div>
-          <div class="m-tabs" id="mTabs" role="tablist"><button class="on" role="tab" data-c="Juice">Juice</button><button role="tab" data-c="Coffee">Coffee</button><button role="tab" data-c="Food">Food</button></div>
-          <ul class="m-list" id="mList"></ul>
+          <div class="m-head"><div><b id="mName"></b><small id="mSub"></small></div><button type="button" id="mLang" hidden>አማ</button></div>
+          <div class="m-tools"><input id="mSearch" type="search" placeholder="Search food…" aria-label="Search the sample menu" hidden><button type="button" id="mFast" aria-pressed="false">ጾም Fasting</button></div>
+          <div class="m-tabs" id="mTabs"></div>
+          <div class="m-body"><div id="mTop"></div><ul class="m-list" id="mList"></ul><div id="mExtra"></div></div>
           <div class="m-bar"><div><span id="mCount">0 items</span><br><b id="mTotal">0 ETB</b></div><button id="mGo" type="button">Order</button></div>
         </div>
       </div>
@@ -777,12 +827,15 @@ html.xmas .hills{display:block}
 <!-- ============ WAYS TO WORK TOGETHER ============ -->
 <section id="pricing" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="lab">(05) Prices</span><h2>What it <em>costs</em></h2></div><p>All prices are in Ethiopian birr (ETB). They are a starting guide. The final price depends on your project.</p></div>
+    <div class="sec-head rv"><div><span class="lab">(05) Prices</span><h2>Digital menu <em>packages</em></h2></div><p>Your menu lives on zaytan.site. All prices are in Ethiopian birr (ETB).</p></div>
+    <div class="pkgs rv"><article class="pkg"><span class="k">01 Starter</span><div class="price"><small>One-time</small>6,000 ETB</div><p>For small cafés and coffee shops.</p><ul><li>QR code and mobile menu</li><li>Categories, photos, prices, descriptions</li><li>Fasting (ጾም) filter</li><li>Logo, contact and map link</li><li>Basic design</li></ul><p class="then">30 days free support · 1 revision<br><b>Then 500 ETB / month</b></p><div class="tm-btns"><a class="btn sm primary" href="#start" data-pick="Digital Menu" data-note="Package: Starter (6,000 ETB)">Choose Starter</a><a class="btn sm" href="#menus" data-sample="0">See sample</a></div></article><article class="pkg hot"><span class="k">02 Business</span><div class="price"><small>One-time</small>8,000 ETB</div><p>For growing cafés and restaurants.</p><ul><li>Everything in Starter</li><li>Amharic / English menu</li><li>Special offers and About us</li><li>Photo gallery and social links</li><li>WhatsApp order, comments, Google review button</li></ul><p class="then">60 days free support · 2 revisions<br><b>Then 500 ETB / month</b></p><div class="tm-btns"><a class="btn sm primary" href="#start" data-pick="Digital Menu" data-note="Package: Business (8,000 ETB)">Choose Business</a><a class="btn sm" href="#menus" data-sample="1">See sample</a></div></article><article class="pkg"><span class="k">03 Premium</span><div class="price"><small>One-time</small>10,000 ETB</div><p>Premium digital menu for established places.</p><ul><li>Everything in Business</li><li>Food search and featured dishes</li><li>Table order sent to WhatsApp</li><li>Table booking request</li><li>Extra galleries and basic SEO</li></ul><p class="then">90 days free support · 3 revisions<br><b>Then 500 ETB / month</b></p><div class="tm-btns"><a class="btn sm primary" href="#start" data-pick="Digital Menu" data-note="Package: Premium (10,000 ETB)">Choose Premium</a><a class="btn sm" href="#menus" data-sample="2">See sample</a></div></article></div>
+    <p class="fine">After the free period, 500 ETB a month covers hosting, support and up to 2 menu or price updates. A domain of your own is quoted separately. Menu size and languages are agreed before work starts.</p>
+    <h3 class="sub rv">Websites, events and films</h3>
     <div class="price-grid">
-      <article class="way rv"><span class="k">Websites &amp; systems</span><div class="price"><small>From – to</small>25,000 – 75,000 ETB</div><p>Every website and system we build falls in this range depending on size and features.</p></article>
+      <article class="way rv"><span class="k">Your own website &amp; systems</span><div class="price"><small>From – to</small>25,000 – 75,000 ETB</div><p>A website on your own domain, or a custom system. The price depends on size and features.</p></article>
       <article class="way rv" style="--d:.06s"><span class="k">Ceremonies &amp; events</span><div class="price"><small>Minimum</small>10,000 ETB</div><p>Videography and photography for weddings, ceremonies and events. The price depends on the event: its length, size and what you need delivered.</p></article>
       <article class="way rv" style="--d:.12s"><span class="k">Documentaries &amp; films</span><div class="price"><small>Starting at</small>Over 100,000 ETB</div><p>Documentaries, long videos and films. These are larger productions, so we agree the scope and price together.</p></article>
-      <article class="way rv" style="--d:.18s"><span class="k">Everything else</span><div class="price"><small>Price</small>Depends on the job</div><p>Advertising videos, café promotions, social media content, menus and other work are priced by what you need.</p></article>
+      <article class="way rv" style="--d:.18s"><span class="k">Everything else</span><div class="price"><small>Price</small>Depends on the job</div><p>Advertising videos, café promotions, social media content and other work are priced by what you need.</p></article>
     </div>
     <div class="price-note rv">
       <p><b>Prices can change from project to project.</b> Please contact the founders directly for the exact price of your project.</p>
@@ -816,9 +869,9 @@ html.xmas .hills{display:block}
         <button class="tm" role="tab" aria-selected="false"><span>03</span>Teddros Aman</button>
       </div>
       <div>
-        <article class="tm-p on"><div class="cut ph"><img src="images/cut-zeki.webp" alt="Zeki Abebe" onerror="this.onerror=function(){this.remove()};this.parentNode.classList.remove('cut');this.src='images/image-13.jpg'"></div><div><div class="role mono">Co-founder · Web Developer &amp; AI Engineer</div><h3>Zeki Abebe</h3><div class="also mono">Founder &amp; CEO, ZEVIC (private company)</div><p>Leads technology, financial systems, company operations and advertising video production. A web developer and AI engineer who builds immersive 3D websites.</p><div class="tm-btns"><a class="btn sm primary" href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">View Zeki's portfolio <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn sm" href="https://wa.me/251923231497" target="_blank" rel="noopener">Message the team</a></div></div></article>
-        <article class="tm-p"><div class="cut ph"><img src="images/cut-yakob.webp" alt="Yakob Belete" onerror="this.onerror=function(){this.remove()};this.parentNode.classList.remove('cut');this.src='images/image-14.jpg'"></div><div><div class="role mono">Co-founder · Film Director</div><h3>Yakob Belete</h3><div class="also mono">Former Founder &amp; CEO, Kush Films</div><p>Drives creative direction, content creation and client acquisition. A film director with a background in the film industry.</p><div class="tm-btns"><a class="btn sm primary" href="https://zaytan.site/Portfolio/jacob.html" target="_blank" rel="noopener">View Yakob's portfolio <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn sm" href="https://wa.me/251923231497" target="_blank" rel="noopener">Message the team</a></div></div></article>
-        <article class="tm-p"><div class="cut ph"><img src="images/cut-teddros.webp" alt="Teddros Aman" onerror="this.onerror=function(){this.remove()};this.parentNode.classList.remove('cut');this.src='images/image-15.jpg'"></div><div><div class="role mono">Co-founder · CEO</div><h3>Teddros Aman</h3><p>Focuses on capital development, trading, and personal and business growth. Also creates video content with the team.</p><div class="tm-btns"><a class="btn sm primary" href="https://zaytan.site/Portfolio/teddros.html" target="_blank" rel="noopener">View Teddros's portfolio <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn sm" href="https://wa.me/251923231497" target="_blank" rel="noopener">Message the team</a></div></div></article>
+        <article class="tm-p on"><div class="cut ph"><img src="images/cut-zeki.webp" alt="Zeki Abebe" onerror="this.onerror=function(){this.remove()};this.parentNode.classList.remove('cut');this.src='images/image-13.jpg'"></div><div><div class="role mono">Co-founder &amp; CEO · Web Developer &amp; AI Engineer</div><h3>Zeki Abebe</h3><div class="also mono">Founder &amp; CEO, ZEVIC (private company)</div><p>Leads technology, financial systems, and company operations. A web developer and AI engineer who builds immersive 3D websites.</p><div class="tm-btns"><a class="btn sm primary" href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">View Zeki's portfolio <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn sm" href="https://wa.me/251923231497" target="_blank" rel="noopener">Message the team</a></div></div></article>
+        <article class="tm-p"><div class="cut ph"><img src="images/cut-yakob.webp" alt="Yakob Belete" onerror="this.onerror=function(){this.remove()};this.parentNode.classList.remove('cut');this.src='images/image-14.jpg'"></div><div><div class="role mono">Co-founder · Creative Director</div><h3>Yakob Belete</h3><div class="also mono">Former Founder &amp; CEO, Kush Films</div><p>Leads everything on camera: creative direction, filming, content and promotion. A film director with a background in the film industry.</p><div class="tm-btns"><a class="btn sm" href="https://wa.me/251923231497" target="_blank" rel="noopener">Message the team</a></div></div></article>
+        <article class="tm-p"><div class="cut ph"><img src="images/cut-teddros.webp" alt="Teddros Aman" onerror="this.onerror=function(){this.remove()};this.parentNode.classList.remove('cut');this.src='images/image-15.jpg'"></div><div><div class="role mono">Co-founder · Head of Sales</div><h3>Teddros Aman</h3><p>Leads sales: meets businesses, finds what they need and brings in new clients.</p><div class="tm-btns"><a class="btn sm" href="https://wa.me/251923231497" target="_blank" rel="noopener">Message the team</a></div></div></article>
       </div>
     </div>
   </div>
@@ -925,7 +978,8 @@ html.xmas .hills{display:block}
     <div class="sec-head rv"><div><span class="lab">(10) FAQ</span><h2>Good to <em>know</em></h2></div></div>
     <div class="faq rv">
       <details open><summary>How do I order a service?</summary><p>Use the project builder above: choose your services, tell us about your business and needs. The site prepares a message that you review and send on WhatsApp or Telegram.</p></details>
-      <details><summary>Can I see samples of your work?</summary><p>We don't publish client work on this website. Message us on WhatsApp or Telegram and ask, and we will tell you what we can share.</p></details>
+      <details><summary>Can I see a sample menu?</summary><p>Yes. Try the <a class="link" href="#menus">Starter, Business and Premium samples</a> above.</p></details>
+      <details><summary>What happens after the free support period?</summary><p>It is 500 ETB a month for hosting, support and up to 2 menu or price updates.</p></details>
       <details><summary>What do you need to make my café's digital menu?</summary><p>Your items, prices, photos and logo. We design the menu in your brand style and give you a QR code to print and place on tables, cups or doors.</p></details>
       <details><summary>Do you work with businesses other than restaurants?</summary><p>Yes. We offer digital marketing, advertising videos, websites and systems for many kinds of businesses.</p></details>
       <details><summary>Does the website send my message by itself?</summary><p>No. Nothing is sent until you press send in WhatsApp or Telegram, so you stay in full control of what we receive.</p></details>
@@ -961,6 +1015,8 @@ html.xmas .hills{display:block}
       <span>© <span id="yr"></span> Zaytan Inspirations. All rights reserved.</span>
       <nav aria-label="Footer"><a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Prices</a><a href="#team">Team</a><a href="#start">Start</a></nav>
     </div>
+    <p class="coded">መልካም ገና · Merry Christmas · Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Zeki</a></p>
+    <img class="foot-logo" src="images/cut-logo.webp" alt="Zaytan Inspirations" loading="lazy" onerror="this.remove()">
     <div class="giant" aria-hidden="true">Zaytan</div>
   </div>
 </footer>
@@ -1149,39 +1205,70 @@ var tabs=$$('.tm'),panels=$$('.tm-p');
 function pickTeam(i){tabs.forEach(function(t,k){t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});panels.forEach(function(p,k){p.classList.toggle('on',k===i)})}
 tabs.forEach(function(t,i){t.addEventListener('click',function(){pickTeam(i)});if(fine)t.addEventListener('mouseenter',function(){pickTeam(i)})});
 
-/* ---------- Digital menu demo ---------- */
-var MENU={
-  Juice:[['🍊','Orange Juice',90],['🥭','Mango Juice',110],['🥑','Avocado Juice',120]],
-  Coffee:[['☕','Macchiato',60],['🫖','Spiced Tea',45],['🧊','Iced Latte',95]],
-  Food:[['🥪','Club Sandwich',210],['🍔','Chicken Burger',240],['🌯','Veggie Wrap',180]]
-};
-var cat='Juice',qty={},mList=$('#mList');
-function renderMenu(){
-  mList.innerHTML=MENU[cat].map(function(it,i){
-    var k=cat+i,q=qty[k]||0;
-    return '<li><span class="e">'+it[0]+'</span><div><b>'+it[1]+'</b><small>'+it[2]+' ETB</small></div><div class="qt"><button type="button" data-k="'+k+'" data-d="-1" aria-label="Remove one '+it[1]+'">−</button><span>'+q+'</span><button type="button" data-k="'+k+'" data-d="1" aria-label="Add one '+it[1]+'">+</button></div></li>';
-  }).join('');
-  totals();
-}
-function totals(){
-  var n=0,t=0;
-  Object.keys(MENU).forEach(function(c){MENU[c].forEach(function(it,i){var q=qty[c+i]||0;n+=q;t+=q*it[2]})});
+/* ---------- Digital menu samples (one per package) ---------- */
+/* item: [icon, English, Amharic, price, fasting 1/0, description] */
+var SHOPS=[
+ {name:'Sample Café',sub:'Starter sample · Bole',cats:{
+  Juice:[['🍊','Orange Juice','የብርቱካን ጭማቂ',90,1,'Fresh pressed'],['🥑','Avocado Juice','የአቮካዶ ጭማቂ',120,1,'Thick and cold'],['🥛','Banana Milkshake','ሙዝ ሚልክሼክ',130,0,'With milk']],
+  Coffee:[['☕','Macchiato','ማኪያቶ',60,0,'Espresso with milk'],['🫖','Spiced Tea','ቅመም ሻይ',45,1,'Cinnamon and clove']],
+  Food:[['🥪','Club Sandwich','ክለብ ሳንድዊች',210,0,'Chicken and egg'],['🌯','Veggie Wrap','የአትክልት ራፕ',180,1,'No dairy, no egg']]}},
+ {name:'Sample Burger House',sub:'Business sample · 4 Kilo',cats:{
+  Burgers:[['🍔','Beef Burger','የበሬ በርገር',280,0,'Cheese and house sauce'],['🍗','Chicken Burger','የዶሮ በርገር',260,0,'Crispy chicken'],['🥬','Veggie Burger','የአትክልት በርገር',220,1,'Lentil patty']],
+  Sides:[['🍟','Fries','ድንች ጥብስ',110,1,'Salted'],['🥗','Salad','ሰላጣ',130,1,'Lemon dressing']],
+  Drinks:[['🥤','Soft Drink','ለስላሳ',50,1,'300 ml']]}},
+ {name:'Sample Restaurant',sub:'Premium sample · Kazanchis',cats:{
+  Traditional:[['🍲','Doro Wot','ዶሮ ወጥ',520,0,'With injera and egg'],['🫓','Beyaynetu','በያይነቱ',260,1,'Fasting platter'],['🥘','Shiro','ሽሮ',180,1,'With injera'],['🥩','Tibs','ጥብስ',450,0,'Sizzling beef']],
+  Pizza:[['🍕','Margherita','ማርጋሪታ',340,0,'Tomato and cheese'],['🍕','Fasting Pizza','የጾም ፒዛ',300,1,'Vegetables only']],
+  Drinks:[['🥭','Mango Juice','የማንጎ ጭማቂ',110,1,'Fresh'],['☕','Buna','ቡና',40,1,'Traditional coffee']]}}
+];
+var pk=0,cat='Juice',qty={},fast=false,am=false,mList=$('#mList');
+var CATAM={Juice:'ጭማቂ',Coffee:'ቡና',Food:'ምግብ',Burgers:'በርገር',Sides:'ተጨማሪ',Drinks:'መጠጥ',Traditional:'ባህላዊ',Pizza:'ፒዛ'};
+function eachItem(fn){var c=SHOPS[pk].cats;Object.keys(c).forEach(function(k){c[k].forEach(function(it,i){fn(it,pk+k+i,k)})})}
+function renderItems(){
+  var q=$('#mSearch').value.trim().toLowerCase(),html='';
+  eachItem(function(it,k,c){
+    if(q?(it[1]+' '+it[2]).toLowerCase().indexOf(q)<0:c!==cat)return;
+    if(fast&&!it[4])return;
+    html+='<li><span class="e">'+it[0]+'</span><div><b>'+(am?it[2]:it[1])+'</b><small>'+it[3]+' ETB · '+it[5]+'</small></div><div class="qt"><button type="button" data-k="'+k+'" data-d="-1" aria-label="Remove one '+it[1]+'">−</button><span>'+(qty[k]||0)+'</span><button type="button" data-k="'+k+'" data-d="1" aria-label="Add one '+it[1]+'">+</button></div></li>';
+  });
+  mList.innerHTML=html||'<li class="none">Nothing found here.</li>';
+  var n=0,t=0;eachItem(function(it,k){var q=qty[k]||0;n+=q;t+=q*it[3]});
   $('#mCount').textContent=n+(n===1?' item':' items');$('#mTotal').textContent=t+' ETB';
 }
-mList.addEventListener('click',function(e){
-  var b=e.target.closest('button[data-k]');if(!b)return;
-  var k=b.dataset.k;qty[k]=Math.max(0,(qty[k]||0)+(+b.dataset.d));renderMenu();
+function renderShop(){
+  var s=SHOPS[pk],top='',ex='';
+  $('#mName').textContent=s.name;$('#mSub').textContent=s.sub;
+  $('#mLang').hidden=pk<1;$('#mLang').textContent=am?'EN':'አማ';$('#mSearch').hidden=pk<2;
+  $('#mTabs').innerHTML=Object.keys(s.cats).map(function(c){return '<button type="button" data-c="'+c+'" class="'+(c===cat?'on':'')+'">'+(am?CATAM[c]:c)+'</button>'}).join('');
+  if(pk===1)top='<div class="m-promo"><b>Today’s offer</b>Burger + fries + drink · 390 ETB</div>';
+  if(pk===2)top='<div class="m-promo"><b>★ Chef’s pick</b>Doro Wot · 520 ETB</div>';
+  if(pk>0)ex+='<div class="m-box"><b>Gallery</b><div class="m-gal"><i>🍽️</i><i>🪑</i><i>👨‍🍳</i></div></div><div class="m-box"><b>About us</b>Your story, opening hours and social links go here.</div><div class="m-box"><b>Comment</b><input id="mCom" placeholder="Tell us what you think" aria-label="Comment"><button type="button" data-say="Demo: the comment would be sent to the owner">Send</button><button type="button" data-say="Demo: opens your Google review page">★ Review us on Google</button></div>';
+  if(pk===2)ex+='<div class="m-box"><b>Book a table</b><input type="datetime-local" aria-label="Date and time"><input type="number" min="1" placeholder="Guests" aria-label="Guests"><button type="button" data-say="Demo: sends a booking request to the restaurant on WhatsApp">Request booking</button></div>';
+  ex+='<div class="m-box"><b>Find us</b>📍 Google Maps · 📞 Call</div>';
+  $('#mTop').innerHTML=top;$('#mExtra').innerHTML=ex;
+  $('#mGo').textContent=['Show waiter','WhatsApp order','Send table order'][pk];
+  renderItems();
+}
+function pickPkg(i){pk=i;cat=Object.keys(SHOPS[i].cats)[0];am=false;fast=false;$('#mSearch').value='';$('#mFast').setAttribute('aria-pressed','false');
+  $$('#pkgs button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.pkg===i)});renderShop();$('.m-body').scrollTop=0}
+$$('#pkgs button').forEach(function(b){b.addEventListener('click',function(){pickPkg(+b.dataset.pkg)})});
+$$('[data-sample]').forEach(function(a){a.addEventListener('click',function(){pickPkg(+a.dataset.sample)})});
+mList.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;var k=b.dataset.k;qty[k]=Math.max(0,(qty[k]||0)+(+b.dataset.d));renderItems()});
+$('#mTabs').addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b)return;cat=b.dataset.c;$('#mSearch').value='';renderShop()});
+$('#mSearch').addEventListener('input',renderItems);
+$('#mFast').addEventListener('click',function(){fast=!fast;this.setAttribute('aria-pressed',fast);renderItems()});
+$('#mLang').addEventListener('click',function(){am=!am;renderShop()});
+$('#mExtra').addEventListener('click',function(e){var b=e.target.closest('button[data-say]');if(b)toast(b.dataset.say)});
+$('#mGo').addEventListener('click',function(){
+  var lines=[];eachItem(function(it,k){if(qty[k])lines.push(qty[k]+'× '+it[1])});
+  if(!lines.length){toast('Add something with + first');return}
+  toast('Demo: '+['show this list to your waiter — ','WhatsApp message — ','WhatsApp message, Table 4 — '][pk]+lines.join(', '));
 });
-$('#mTabs').addEventListener('click',function(e){
-  var b=e.target.closest('button[data-c]');if(!b)return;cat=b.dataset.c;
-  $$('#mTabs button').forEach(function(x){x.classList.toggle('on',x===b)});renderMenu();
-});
-$('#mGo').addEventListener('click',function(){toast('Demo only — your real menu shows your own dishes & prices')});
 $$('#skins .skin').forEach(function(b){b.addEventListener('click',function(){
   $$('#skins .skin').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
   $('#screen').dataset.skin=b.dataset.skin;
 })});
-renderMenu();
+renderShop();
 
 /* QR code (loaded when the menu section is near) */
 var qio=new IntersectionObserver(function(es){
@@ -1224,7 +1311,7 @@ $('#sendTg').addEventListener('click',function(){
   else{m.select();try{document.execCommand('copy')}catch(e){}toast('Message copied — paste it in Telegram');open()}
 });
 $$('[data-pick]').forEach(function(a){a.addEventListener('click',function(){
-  var v=a.dataset.pick;$$('input[name="svc"]',wiz).forEach(function(i){if(i.value===v)i.checked=true});showStep(1);
+  var v=a.dataset.pick;if(a.dataset.note)$('#wReq').value=a.dataset.note;$$('input[name="svc"]',wiz).forEach(function(i){if(i.value===v)i.checked=true});showStep(1);
 })});
 
 /* ---------- Command palette (Ctrl/⌘ + K) ---------- */
