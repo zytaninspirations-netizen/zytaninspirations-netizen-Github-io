@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffb08a">
+<title>Pizza Hut Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Light, sunny look: cream page, orange-to-red brand gradient (from the logo), a juice-teal accent, each category has its own color */
+:root{
+  --bg:#fff7ea; --surface:#ffffff; --ink:#2b1a0f; --mute:#6b5744; --line:#f1ddbd;
+  --orange:#ff9a2e; --red:#d92f12; --price:#c4260c; --teal:#0e8f9a;
+  --grad:linear-gradient(135deg,#ffa63d 0%,#ee5a1a 60%,#d92f12 100%);
+  --display:"Archivo Black","Impact","Arial Black",sans-serif; --body:"Outfit","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);padding-bottom:104px;-webkit-text-size-adjust:100%}
+body.empty-order{padding-bottom:24px}
+.wrap{width:100%;max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+.demo{background:var(--ink);color:#fff4e4;text-align:center;font-weight:600;font-size:13px;padding:8px 16px}
+
+/* hero: warm sunrise gradient, logo in a round badge, floating bubbles */
+.hero{position:relative;overflow:hidden;text-align:center;color:var(--ink);padding-block:26px 70px;
+  background:radial-gradient(circle at 15% 10%,#fff1cf 0,transparent 45%),radial-gradient(circle at 90% 30%,#ff9a52 0,transparent 50%),linear-gradient(165deg,#ffd58f 0%,#ffb25c 55%,#ff8a45 100%)}
+.hero .in{position:relative;z-index:1}
+.bub{position:absolute;border-radius:50%;background:#ffffff55;animation:drift 9s ease-in-out infinite}
+.bub:nth-child(1){width:90px;height:90px;left:6%;top:18%}
+.bub:nth-child(2){width:46px;height:46px;right:10%;top:12%;animation-delay:-3s;background:#d92f1233}
+.bub:nth-child(3){width:64px;height:64px;right:20%;bottom:26%;animation-delay:-5s}
+.bub:nth-child(4){width:28px;height:28px;left:22%;bottom:30%;animation-delay:-2s;background:#0e8f9a44}
+@keyframes drift{50%{transform:translate(10px,-16px)}}
+.logo{display:block;width:clamp(190px,54vw,270px);height:auto;aspect-ratio:1;object-fit:cover;margin:0 auto;border-radius:50%;border:6px solid #fff;box-shadow:0 14px 34px #8a3a0f55,0 0 0 10px #ffffff55;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hero h1{font:clamp(40px,10vw,72px)/.95 var(--display);text-transform:uppercase;margin-top:22px;letter-spacing:.01em;text-shadow:0 3px 0 #ffffff88}
+.hero h1 span{color:var(--red)}
+.hero p{margin:12px auto 0;max-width:36ch;color:#4b2c14;font-weight:600}
+.hero .in>*{animation:hi .7s ease both}.hero .in>*:nth-child(2){animation-delay:.1s}.hero .in>*:nth-child(3){animation-delay:.2s}
+@keyframes hi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:46px;display:block}
+.wave path{fill:var(--bg)}
+
+.tickwrap{overflow:hidden;padding-block:4px 10px}
+.ticker{background:linear-gradient(90deg,#c9280d,#dd4012,#c9280d);color:#fff;white-space:nowrap;font:18px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding-block:11px;transform:rotate(-1deg) scale(1.03);box-shadow:0 6px 16px #d92f1233}
+.ticker div{display:inline-block;animation:tick 30s linear infinite}
+.ticker span{margin-inline:16px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* how + surprise */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.how div{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;min-width:0}
+.how div:nth-child(1) b{background:#ee5a1a}.how div:nth-child(2) b{background:var(--teal)}.how div:nth-child(3) b{background:#7a4a2b}
+.how b{flex:none;width:32px;height:32px;border-radius:50%;color:#fff;display:grid;place-items:center;font:15px/1 var(--display)}
+.sur{margin-top:12px;border:2px dashed var(--orange);border-radius:20px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#fff 0%,#ffeccc 100%)}
+.sur h2{font:20px/1.1 var(--display);text-transform:uppercase}
+.sur p{color:var(--mute);font-size:14px;margin-top:4px}
+.sur>button{height:52px;border-radius:14px;border:0;padding:0 22px;font-weight:800;font-size:16px;background:var(--grad);color:#fff;box-shadow:0 6px 14px #d92f1240;transition:transform .15s}
+.sur>button:active{transform:scale(.95)}
+.pick{width:100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 14px;animation:hi .35s ease both}
+.pick b{display:block}.pick span{color:var(--mute);font-size:14px}
+.pick .row{display:flex;gap:8px}
+.pick .row button{height:48px;border:0;border-radius:12px;padding:0 16px;font-weight:800;font-size:15px}
+.pick .go{background:var(--grad);color:#fff}
+.pick .alt{background:#ffe7c2;color:var(--ink)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#fff7eaee;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--line);margin-top:22px;padding-block:10px 8px}
+.search input{width:100%;height:48px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:0 16px;font:inherit}
+.search input:focus{border-color:var(--orange);outline:none;box-shadow:0 0 0 4px #ff9a2e33}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font:13px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;padding:12px 15px;border-radius:99px;background:var(--surface);border:2px solid var(--line);transition:background .2s,color .2s,transform .15s}
+.chips a:active{transform:scale(.94)}
+.chips a.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 10px #d92f1240}
+
+/* sections: every category has its own color (--c) */
+section{padding-top:34px}
+h2.t{font:clamp(28px,6vw,42px)/1 var(--display);text-transform:uppercase;text-wrap:balance}
+h2.t .ic{display:inline-block;margin-right:8px;transform:translateY(-2px)}
+h2.t::after{content:"";display:block;width:72px;height:7px;border-radius:4px;background:var(--c);margin-top:10px}
+.note{margin-top:10px;color:var(--mute);font-weight:600;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+.card{position:relative;background:var(--surface);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px;min-width:0;transition:transform .2s ease,box-shadow .2s ease,border-color .2s,background .2s}
+.card.has{background:#fff4de;border-color:var(--c);box-shadow:0 6px 18px #d92f1226}
+@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #8a3a0f26}}
+.card h3{font:18px/1.15 var(--display);text-transform:uppercase;letter-spacing:.01em;padding-right:4px}
+.badge{align-self:flex-start;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:99px;margin-bottom:4px;animation:pop .3s ease}
+.desc{color:var(--mute);font-size:14px}
+.opts{margin-top:auto;padding-top:8px;display:flex;flex-direction:column}
+.opt{display:flex;align-items:center;gap:10px;padding-block:9px;border-top:2px dotted var(--line)}
+.opt:first-child{border-top:0;padding-top:4px}
+.opt .l{flex:1;min-width:0;font-weight:800}
+.price{font-weight:800;color:var(--price);font-variant-numeric:tabular-nums;white-space:nowrap}
+.price small{color:var(--mute);font-weight:600;font-size:11px;margin-left:3px}
+.step{display:flex;align-items:center;gap:6px;flex:none}
+.step button{width:48px;height:48px;border:0;border-radius:14px;font:700 26px/1 var(--body);display:grid;place-items:center;transition:transform .12s}
+.step button[data-a="add"]{background:var(--grad);color:#fff;box-shadow:0 5px 12px #d92f1240}
+.step button[data-a="sub"]{background:#fff;color:var(--red);border:2px solid var(--orange);width:44px;height:44px}
+.step button:active{transform:scale(.9)}
+.step button:disabled{background:#f3e6d0;color:#a89580;border-color:transparent;box-shadow:none;cursor:default;transform:none}
+.step output{min-width:34px;text-align:center;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+@keyframes pop{40%{transform:scale(1.22)}}
+.step output.bump,#barB.pop{animation:pop .25s ease}
+@keyframes rise{from{opacity:.25;transform:translateY(22px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.card{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+
+/* tap feedback: floating +1 and message */
+.fl{position:fixed;z-index:60;pointer-events:none;font:20px/1 var(--display);color:var(--red);text-shadow:0 1px 0 #fff,0 0 8px #fff;animation:fly .8s ease-out forwards}
+@keyframes fly{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-64px) scale(1.5)}}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:40;transform:translate(-50%,20px);opacity:0;pointer-events:none;width:max-content;max-width:min(92vw,420px);background:#3a2210;color:#fff;border-radius:16px;padding:11px 16px;box-shadow:0 10px 28px #0004;transition:opacity .2s,transform .2s;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast b{display:block;font-size:16px}
+#toast span{display:block;font-size:13px;color:#ffd9a8;font-variant-numeric:tabular-nums}
+body.empty-order #toast{bottom:24px}
+.cf{position:fixed;z-index:60;pointer-events:none;width:10px;height:14px;border-radius:2px;background:var(--col);animation:conf .95s ease-out forwards}
+@keyframes conf{to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+
+/* order bar */
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--grad);color:#fff;border:0;width:100%;border-radius:22px 22px 0 0;padding:15px max(18px,env(safe-area-inset-right,0px)) calc(15px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;box-shadow:0 -8px 26px #d92f1244;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+#bar.off{transform:translateY(120%);pointer-events:none;visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+#bar .a{font:17px/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+#bar .b{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;text-align:right}
+#bar small{display:block;font-weight:600;opacity:.9;font-size:12px}
+dialog{margin:auto;width:min(94vw,480px);max-height:88vh;border:0;border-radius:24px;background:var(--bg);color:var(--ink);padding:0;overflow:hidden;box-shadow:0 20px 60px #0005}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#4a2a1088}
+.sh{padding:18px 18px 8px;display:flex;justify-content:space-between;align-items:center}
+.sh h2{font:30px/1 var(--display);text-transform:uppercase}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:22px}
+.lines{overflow:auto;padding:0 18px;flex:1}
+.line{display:flex;gap:10px;align-items:center;padding-block:10px;border-bottom:2px dotted var(--line)}
+.line .t{flex:1;min-width:0}.line .t b{display:block}.line .t span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.sum{padding:12px 18px;border-top:2px solid var(--ink)}
+.sum div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;padding-block:2px}
+.sum .tot{font:24px/1.2 var(--display);color:var(--price);padding-top:6px}
+.call{margin:0 18px 12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14px}
+.call b{color:var(--price)}
+.acts{display:flex;gap:8px;padding:0 18px 18px}
+.acts button{flex:1;height:50px;border-radius:14px;border:0;font-weight:800}
+.btn-clear{background:#f3e6d0;color:var(--ink)}.btn-clear:disabled{opacity:.5}.btn-close{background:var(--grad);color:#fff}
+
+/* ad */
+.ad{margin:56px 0 0;background:linear-gradient(135deg,#b8240a 0%,#d9380f 100%);color:#fff;position:relative;padding-block:48px 40px;overflow:hidden;border-radius:32px 32px 0 0}
+.ad::before{content:"";position:absolute;right:-6%;top:0;bottom:0;width:36%;background:linear-gradient(#ffc477,#ffa63d);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);opacity:.22}
+.ad .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.ad .brand{font:14px/1 var(--display);letter-spacing:.22em;color:#ffe2b0}
+.ad h2{font:clamp(32px,7vw,54px)/1 var(--display);text-transform:uppercase;margin-top:10px;text-wrap:balance}
+.ad h2 em{font-style:normal;color:#ffd58f}
+.ad p{margin-top:12px;color:#ffeeda;max-width:46ch}
+.ad ul{margin:14px 0 0 18px;color:#ffeeda;display:grid;gap:4px}
+.deal{background:#fff7ea;color:var(--ink);border-radius:22px;padding:22px;text-align:center;transform:rotate(1.5deg);box-shadow:0 12px 28px #0003}
+.deal .big{font:clamp(46px,12vw,70px)/1 var(--display);color:var(--red)}
+.deal .big small{font-size:.4em}
+.deal .p{font-weight:800;margin-top:6px}.deal .q{font-size:14px;margin-top:2px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:14px;font-weight:800;text-decoration:none;font-size:17px}
+.call-btn{background:#fff7ea;color:#9c1f08}
+.web-btn{border:2px solid #fff;color:#fff}
+.num{margin-top:10px;font-size:14px;color:#ffeeda;font-variant-numeric:tabular-nums}
+.credit{text-align:center;padding:22px 16px;font-size:13px;color:var(--mute)}
+.credit a{color:var(--price);font-weight:800}
+
+@media (max-width:640px){.how{grid-template-columns:1fr}.ad .wrap{grid-template-columns:1fr}.deal{transform:none}.ad::before{width:70%;right:-20%}}
+@media (prefers-reduced-motion:reduce){.logo,.ticker div,.card,.hero .in>*,.step output.bump,#barB.pop,.pick,.bub,.badge{animation:none!important}.card,#bar,#toast{transition:none}.fl,.cf{display:none}html{scroll-behavior:auto}}
+.price.ask{font-size:13px;color:var(--mute);white-space:normal;text-align:right}
+.vat{display:inline-block;margin-top:14px;background:#fff;color:var(--red);font-weight:800;font-size:13px;padding:7px 15px;border-radius:99px;box-shadow:0 4px 12px #0002}
+.logo.mark{display:grid;place-items:center;overflow:hidden}
+.logo.mark svg{width:100%;height:100%;display:block}
+
+:root{--bg:#fff8f3;--line:#f3dcd0;--orange:#f2a900;--red:#c8102e;--price:#b5121b;--teal:#3f9142;--grad:linear-gradient(135deg,#e2323a 0%,#c8102e 60%,#a30d24 100%)}
+.hero{background:radial-gradient(circle at 15% 10%,#fff0cf 0,transparent 45%),radial-gradient(circle at 90% 30%,#ff8d7a 0,transparent 50%),linear-gradient(165deg,#ffe2b8 0%,#ffb08a 55%,#f47a6a 100%)}
+.ticker{background:linear-gradient(90deg,#8f0b1f,#c8102e,#8f0b1f);box-shadow:0 6px 16px #c8102e33}
+nav{background:#fff8f3ee}
+.how div:nth-child(1) b{background:#c8102e}.how div:nth-child(2) b{background:#3f9142}.how div:nth-child(3) b{background:#d4571a}
+.sur{border-color:#f2a900;background:linear-gradient(135deg,#fff 0%,#ffe9c4 100%)}
+.sur>button{box-shadow:0 6px 14px #c8102e40}
+.card.has{background:#fff0e6;box-shadow:0 6px 18px #c8102e26}
+.step button[data-a="add"]{box-shadow:0 5px 12px #c8102e40}
+#bar{box-shadow:0 -8px 26px #c8102e44}
+.ad{background:linear-gradient(135deg,#8f0b1f 0%,#c8102e 100%)}
+.call-btn{color:#8f0b1f}
+
+</style>
+</head>
+<body class="empty-order">
+
+<div class="demo" id="demo" hidden>Demo menu: sample items and prices. The cafe's real menu will replace them.</div>
+
+<header class="hero">
+  <i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i>
+  <div class="in">
+    <div class="logo mark" role="img" aria-label="Pizza logo" style="background:#fffaf0"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="90" r="62" fill="#f4b942" stroke="#d98a24" stroke-width="8"/><circle cx="100" cy="90" r="50" fill="#f7d070"/><g fill="#c8102e"><circle cx="80" cy="72" r="9"/><circle cx="118" cy="70" r="9"/><circle cx="100" cy="104" r="9"/><circle cx="74" cy="108" r="8"/><circle cx="126" cy="106" r="8"/></g><g fill="#3f9142"><circle cx="100" cy="76" r="4"/><circle cx="62" cy="92" r="4"/><circle cx="140" cy="90" r="4"/></g><path d="M100 90L100 28M100 90L154 120M100 90L46 120" stroke="#d98a24" stroke-width="3" opacity=".6"/><text x="100" y="180" text-anchor="middle" font-family="Archivo Black,Impact,sans-serif" font-size="20" letter-spacing="2" fill="#c8102e">PIZZA HUT</text></svg></div>
+    <h1>Pizza <span>Hut</span></h1>
+    <p>Pizza, pasta, melts, calzone and sides. Tap + to add up your bill, then call your waiter to order.</p>
+    <span class="vat">Fasting pizzas available</span>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C150 46 300 0 480 18s330 30 480 8 180-14 240-6V46H0Z"/></svg>
+</header>
+
+<div class="tickwrap" aria-hidden="true"><div class="ticker"><div id="tick"></div></div></div>
+
+<main class="wrap">
+  <div class="how" aria-label="How to use this menu">
+    <div><b>1</b>Tap + on what you like</div>
+    <div><b>2</b>Check your total</div>
+    <div><b>3</b>Call your waiter to order</div>
+  </div>
+
+  <div class="sur" id="sur">
+    <div><h2>Can't decide?</h2><p>We'll pick a pizza and a drink for you.</p></div>
+    <button type="button" id="surBtn">Surprise me</button>
+    <div class="pick" id="pick" hidden></div>
+  </div>
+
+  <nav aria-label="Menu sections">
+    <div class="search"><input id="s" type="search" placeholder="Search the menu" aria-label="Search the menu" autocomplete="off"></div>
+    <div class="chips" id="chips"></div>
+  </nav>
+
+  <div id="menu"></div>
+  <p class="empty" id="none" hidden>Nothing matches. Try another word.</p>
+</main>
+
+<aside class="ad" aria-label="Zaytan advertisement">
+  <div class="wrap">
+    <div>
+      <div class="brand">ZAYTAN</div>
+      <h2>Want a QR menu like this for <em>your cafe?</em></h2>
+      <p>Guests scan a code, browse your menu and add up their bill on their own phone.</p>
+      <ul><li>Your logo, colors, items and prices</li><li>Search and category buttons</li><li>Customers add items and see the total</li></ul>
+      <div class="cta">
+        <a class="call-btn" href="tel:+251923231497">Call us now</a>
+        <a class="web-btn" href="https://zaytan.site" target="_blank" rel="noopener">Visit zaytan.site</a>
+      </div>
+      <p class="num">+251 923 231 497</p>
+    </div>
+    <div class="deal">
+      <div class="big">6,000 <small>ETB</small></div>
+      <div class="p">One-time payment</div>
+      <div class="q">2-year package</div>
+    </div>
+  </div>
+</aside>
+<p class="credit">Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Zeki</a> at Zaytan</p>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<button id="bar" class="off" type="button" aria-haspopup="dialog" tabindex="-1">
+  <span class="a" id="barA">My order</span>
+  <span class="b" id="barB"></span>
+</button>
+
+<dialog id="d" aria-label="My order">
+  <div class="sh"><h2>My order</h2><button class="x" type="button" id="x" aria-label="Close">&times;</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="sum" id="sum"></div>
+  <div class="call"><b>This is not an order.</b> Call your waiter and show them this list.</div>
+  <div class="acts"><button class="btn-clear" type="button" id="clr">Clear order</button><button class="btn-close" type="button" id="close">Keep browsing</button></div>
+</dialog>
+
+<script>
+/* ===== EDIT HERE =====
+   DEMO = true shows the "demo menu" notice. Set false when the real menu and prices are in.
+   VAT   = 0 means the total has no VAT line. Set 0.15 to add a 15% VAT line.
+   Each item: [name, description, [[label, price], ...]]  (label "" = single price) */
+const DEMO = false;
+const VAT = 0;
+const MENU = [
+ {
+  "id": "offers",
+  "name": "Special Offers",
+  "note": "",
+  "items": [
+   [
+    "Festive Doubles",
+    "Get 2 large pizzas and a free 1.5L drink. Choose from 3 flavours: Pineapple Lover's, Veggie Blast or Tuna.",
+    [
+     [
+      "",
+      3200
+     ]
+    ]
+   ],
+   [
+    "Big Boss",
+    "The Unbelievable Offer: our giant long pizza",
+    [
+     [
+      "",
+      6499
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "veg",
+  "name": "Veg Pizza",
+  "note": "",
+  "items": [
+   [
+    "Margherita Pizza",
+    "Tomato sauce, mozzarella cheese, tomato",
+    [
+     [
+      "Small",
+      699
+     ],
+     [
+      "Medium",
+      1149
+     ],
+     [
+      "Large",
+      1599
+     ]
+    ]
+   ],
+   [
+    "Cheese Pizza",
+    "Tomato sauce, mozzarella cheese, cheddar cheese",
+    [
+     [
+      "Small",
+      679
+     ],
+     [
+      "Medium",
+      1099
+     ],
+     [
+      "Large",
+      1549
+     ]
+    ]
+   ],
+   [
+    "Hot & Spicy Veg",
+    "Tomato sauce, mozzarella cheese, onion, capsicum, green chilli",
+    [
+     [
+      "Small",
+      749
+     ],
+     [
+      "Medium",
+      1199
+     ],
+     [
+      "Large",
+      1769
+     ]
+    ]
+   ],
+   [
+    "Mushroom Lovers'",
+    "Tomato sauce, mozzarella cheese, mushroom, olives",
+    [
+     [
+      "Small",
+      849
+     ],
+     [
+      "Medium",
+      1499
+     ],
+     [
+      "Large",
+      1949
+     ]
+    ]
+   ],
+   [
+    "Tropical Veggie",
+    "Tomato sauce, mozzarella cheese, onion, capsicum, pineapple",
+    [
+     [
+      "Small",
+      799
+     ],
+     [
+      "Medium",
+      1349
+     ],
+     [
+      "Large",
+      1864
+     ]
+    ]
+   ],
+   [
+    "Veggie Supreme",
+    "Tomato sauce, mozzarella cheese, onion, capsicum, tomato and olives",
+    [
+     [
+      "Small",
+      749
+     ],
+     [
+      "Medium",
+      1249
+     ],
+     [
+      "Large",
+      1749
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "meat",
+  "name": "Meat Pizza",
+  "note": "",
+  "items": [
+   [
+    "Hawaiian Pizza",
+    "Tomato sauce, mozzarella cheese, turkey ham, pineapple",
+    [
+     [
+      "Small",
+      849
+     ],
+     [
+      "Medium",
+      1399
+     ],
+     [
+      "Large",
+      1959
+     ]
+    ]
+   ],
+   [
+    "Italian Meat",
+    "Tomato sauce, mozzarella cheese, beef topping, onion, tomato, green chilli",
+    [
+     [
+      "Small",
+      949
+     ],
+     [
+      "Medium",
+      1649
+     ],
+     [
+      "Large",
+      2149
+     ]
+    ]
+   ],
+   [
+    "Meat Lovers'",
+    "Tomato sauce, mozzarella cheese, pepperoni, turkey ham, beef",
+    [
+     [
+      "Small",
+      1099
+     ],
+     [
+      "Medium",
+      1799
+     ],
+     [
+      "Large",
+      2299
+     ]
+    ]
+   ],
+   [
+    "Pepperoni Lovers'",
+    "Tomato sauce, mozzarella cheese, pepperoni",
+    [
+     [
+      "Small",
+      919
+     ],
+     [
+      "Medium",
+      1549
+     ],
+     [
+      "Large",
+      1999
+     ]
+    ]
+   ],
+   [
+    "BBQ Double Meat",
+    "Tomato sauce, mozzarella cheese, turkey ham, beef",
+    [
+     [
+      "Small",
+      979
+     ],
+     [
+      "Medium",
+      1649
+     ],
+     [
+      "Large",
+      2199
+     ]
+    ]
+   ],
+   [
+    "Super Supreme",
+    "Tomato sauce, mozzarella cheese, beef, pepperoni, turkey ham, onion, capsicum, olives",
+    [
+     [
+      "Small",
+      1199
+     ],
+     [
+      "Medium",
+      1949
+     ],
+     [
+      "Large",
+      2599
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "chicken",
+  "name": "Chicken Pizza",
+  "note": "",
+  "items": [
+   [
+    "Hot & Spicy Chicken",
+    "Tomato sauce, mozzarella cheese, chicken, onion, tomato, green chilli",
+    [
+     [
+      "Small",
+      919
+     ],
+     [
+      "Medium",
+      1549
+     ],
+     [
+      "Large",
+      2199
+     ]
+    ]
+   ],
+   [
+    "Sweet Chilli Chicken",
+    "Tomato sauce, mozzarella cheese, chicken",
+    [
+     [
+      "Small",
+      899
+     ],
+     [
+      "Medium",
+      1499
+     ],
+     [
+      "Large",
+      2049
+     ]
+    ]
+   ],
+   [
+    "BBQ Chicken",
+    "Tomato sauce, mozzarella cheese, turkey ham, chicken",
+    [
+     [
+      "Small",
+      899
+     ],
+     [
+      "Medium",
+      1499
+     ],
+     [
+      "Large",
+      2049
+     ]
+    ]
+   ],
+   [
+    "Chicken & Mushroom",
+    "Tomato sauce, mozzarella cheese, chicken, mushroom",
+    [
+     [
+      "Small",
+      919
+     ],
+     [
+      "Medium",
+      1599
+     ],
+     [
+      "Large",
+      2099
+     ]
+    ]
+   ],
+   [
+    "Chicken Fajita",
+    "Tomato sauce, mozzarella cheese, chicken fajita, onion, tomato",
+    [
+     [
+      "Small",
+      919
+     ],
+     [
+      "Medium",
+      1549
+     ],
+     [
+      "Large",
+      2049
+     ]
+    ]
+   ],
+   [
+    "Chicken Supreme",
+    "Tomato sauce, mozzarella cheese, onion, turkey ham, chicken, capsicum",
+    [
+     [
+      "Small",
+      919
+     ],
+     [
+      "Medium",
+      1549
+     ],
+     [
+      "Large",
+      2199
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "fasting",
+  "name": "Fasting Pizza",
+  "note": "Made with our fasting sauce",
+  "items": [
+   [
+    "Tuna Pizza",
+    "Fasting sauce, tuna, onion, capsicum, olives and green chilli",
+    [
+     [
+      "Small",
+      799
+     ],
+     [
+      "Medium",
+      1199
+     ],
+     [
+      "Large",
+      1799
+     ]
+    ]
+   ],
+   [
+    "Veggie Blast",
+    "Fasting sauce, pineapple, onion, olives, capsicum, tomato, mushroom and green chilli",
+    [
+     [
+      "Small",
+      699
+     ],
+     [
+      "Medium",
+      1149
+     ],
+     [
+      "Large",
+      1749
+     ]
+    ]
+   ],
+   [
+    "Pineapple Lovers'",
+    "Fasting sauce, pineapple, mushroom, tomato and green chilli",
+    [
+     [
+      "Small",
+      699
+     ],
+     [
+      "Medium",
+      1149
+     ],
+     [
+      "Large",
+      1749
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "crust",
+  "name": "Crust",
+  "note": "Pick Original Pan (thick and crispy edges, soft and fluffy inside) or Traditional (hand-stretched since 1958, not too thick and not too thin). Tell your waiter which one you want.",
+  "items": [
+   [
+    "Cheese Stuffed Crust",
+    "Cheese-stuffed crust",
+    [
+     [
+      "Medium",
+      999
+     ],
+     [
+      "Large",
+      1299
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "melts",
+  "name": "Melts & Calzone",
+  "note": "",
+  "items": [
+   [
+    "Melts Spicy Chicken",
+    "",
+    [
+     [
+      "",
+      1749
+     ]
+    ]
+   ],
+   [
+    "Melts Pepperoni Lover's",
+    "",
+    [
+     [
+      "",
+      1849
+     ]
+    ]
+   ],
+   [
+    "Melts Meat Lover's",
+    "",
+    [
+     [
+      "",
+      1999
+     ]
+    ]
+   ],
+   [
+    "Veggie Calzone",
+    "",
+    [
+     [
+      "",
+      799
+     ]
+    ]
+   ],
+   [
+    "Beef Calzone",
+    "",
+    [
+     [
+      "",
+      999
+     ]
+    ]
+   ],
+   [
+    "Chicken Calzone",
+    "",
+    [
+     [
+      "",
+      999
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "pasta",
+  "name": "Pasta",
+  "note": "",
+  "items": [
+   [
+    "Arrabbiata Pasta",
+    "",
+    [
+     [
+      "",
+      1099
+     ]
+    ]
+   ],
+   [
+    "Mild Spicy Arrabbiata Pasta",
+    "",
+    [
+     [
+      "",
+      1099
+     ]
+    ]
+   ],
+   [
+    "Spicy Arrabbiata Pasta",
+    "",
+    [
+     [
+      "",
+      1099
+     ]
+    ]
+   ],
+   [
+    "Veggie Delight Pasta",
+    "",
+    [
+     [
+      "",
+      1199
+     ]
+    ]
+   ],
+   [
+    "Alfredo Pasta",
+    "",
+    [
+     [
+      "",
+      1399
+     ]
+    ]
+   ],
+   [
+    "Bolognese Pasta",
+    "",
+    [
+     [
+      "",
+      1399
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "sides",
+  "name": "Sides & Treats",
+  "note": "",
+  "items": [
+   [
+    "French Fries",
+    "",
+    [
+     [
+      "",
+      549
+     ]
+    ]
+   ],
+   [
+    "Chilli Fries",
+    "",
+    [
+     [
+      "",
+      649
+     ]
+    ]
+   ],
+   [
+    "Cheesy Fries",
+    "",
+    [
+     [
+      "",
+      649
+     ]
+    ]
+   ],
+   [
+    "Plain Garlic Bread",
+    "",
+    [
+     [
+      "",
+      399
+     ]
+    ]
+   ],
+   [
+    "Spicy Garlic Bread",
+    "",
+    [
+     [
+      "",
+      649
+     ]
+    ]
+   ],
+   [
+    "Cheesy Garlic Bread",
+    "",
+    [
+     [
+      "",
+      599
+     ]
+    ]
+   ],
+   [
+    "3 Bone-out Wings",
+    "",
+    [
+     [
+      "",
+      999
+     ]
+    ]
+   ],
+   [
+    "6 Bone-out Wings",
+    "",
+    [
+     [
+      "",
+      1799
+     ]
+    ]
+   ],
+   [
+    "Potato Wedge",
+    "",
+    [
+     [
+      "",
+      599
+     ]
+    ]
+   ],
+   [
+    "Hershey's Chocolate Chip Cookies",
+    "",
+    [
+     [
+      "",
+      2799
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "extras",
+  "name": "Extras",
+  "note": "",
+  "items": [
+   [
+    "Extra Cheese",
+    "",
+    [
+     [
+      "Small",
+      199
+     ],
+     [
+      "Medium",
+      299
+     ],
+     [
+      "Large",
+      549
+     ]
+    ]
+   ],
+   [
+    "Extra Olive",
+    "",
+    [
+     [
+      "Small",
+      119
+     ],
+     [
+      "Medium",
+      199
+     ],
+     [
+      "Large",
+      299
+     ]
+    ]
+   ],
+   [
+    "Extra Pineapple",
+    "",
+    [
+     [
+      "Small",
+      179
+     ],
+     [
+      "Medium",
+      299
+     ],
+     [
+      "Large",
+      449
+     ]
+    ]
+   ],
+   [
+    "Extra Chicken",
+    "",
+    [
+     [
+      "Small",
+      349
+     ],
+     [
+      "Medium",
+      549
+     ],
+     [
+      "Large",
+      849
+     ]
+    ]
+   ],
+   [
+    "Extra Meat",
+    "",
+    [
+     [
+      "Small",
+      349
+     ],
+     [
+      "Medium",
+      549
+     ],
+     [
+      "Large",
+      849
+     ]
+    ]
+   ],
+   [
+    "Extra Dip",
+    "",
+    [
+     [
+      "",
+      null
+     ]
+    ]
+   ],
+   [
+    "Extra BBQ Sauce",
+    "",
+    [
+     [
+      "",
+      null
+     ]
+    ]
+   ],
+   [
+    "Peri Peri Sauce",
+    "",
+    [
+     [
+      "",
+      null
+     ]
+    ]
+   ],
+   [
+    "Extra Italian Seasoning",
+    "",
+    [
+     [
+      "",
+      null
+     ]
+    ]
+   ],
+   [
+    "Extra Chilli Flakes",
+    "",
+    [
+     [
+      "",
+      null
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "drinks",
+  "name": "Drinks",
+  "note": "500ml bottles",
+  "items": [
+   [
+    "Pepsi",
+    "",
+    [
+     [
+      "",
+      160
+     ]
+    ]
+   ],
+   [
+    "7UP",
+    "",
+    [
+     [
+      "",
+      160
+     ]
+    ]
+   ],
+   [
+    "Mirinda Orange",
+    "",
+    [
+     [
+      "",
+      160
+     ]
+    ]
+   ],
+   [
+    "Mirinda Apple",
+    "",
+    [
+     [
+      "",
+      160
+     ]
+    ]
+   ],
+   [
+    "Kool",
+    "",
+    [
+     [
+      "",
+      160
+     ]
+    ]
+   ],
+   [
+    "Water",
+    "",
+    [
+     [
+      "",
+      80
+     ]
+    ]
+   ]
+  ]
+ }
+];
+
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var SK="pizzahut-order-v1", rows={}, Q={}, d=$("d");
+  /* emoji and color for each category */
+  var LOOK={"offers": ["🎁", "#c8102e"], "veg": ["🥬", "#3f9142"], "meat": ["🥩", "#b3262f"], "chicken": ["🍗", "#e08a1e"], "fasting": ["🌿", "#2f8f6f"], "crust": ["🧀", "#e0a820"], "melts": ["🥪", "#d4571a"], "pasta": ["🍝", "#c9342c"], "sides": ["🍟", "#e0a020"], "extras": ["➕", "#8a4bb0"], "drinks": ["🥤", "#2a6fb0"]};
+  function fmt(c){return c%100===0?(c/100).toLocaleString("en-US"):(c/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  if(DEMO)$("demo").hidden=false;
+
+  var html="",chips="";
+  MENU.forEach(function(c,ci){
+    var lk=LOOK[c.id]||["🍽️","#ee5a1a"];
+    chips+='<a href="#'+c.id+'" data-c="'+c.id+'">'+lk[0]+' '+esc(c.name)+'</a>';
+    html+='<section id="'+c.id+'" style="--c:'+lk[1]+'"><h2 class="t"><span class="ic" aria-hidden="true">'+lk[0]+'</span>'+esc(c.name)+'</h2>'+(c.note?'<p class="note">'+esc(c.note)+'</p>':'')+'<div class="grid">';
+    c.items.forEach(function(it,ii){
+      html+='<article class="card" data-s="'+esc((it[0]+" "+it[1]).toLowerCase())+'"><span class="badge" hidden></span><h3>'+esc(it[0])+'</h3>'+(it[1]?'<p class="desc">'+esc(it[1])+'</p>':'')+'<div class="opts">';
+      it[2].forEach(function(o,oi){
+        if(o[1]==null){html+='<div class="opt"><span class="l">'+esc(o[0])+'</span><span class="price ask">Ask your waiter</span></div>';return}
+        var k=ci+"-"+ii+"-"+oi;
+        rows[k]={name:it[0],label:o[0],cents:Math.round(o[1]*100)};
+        html+='<div class="opt"><span class="l">'+esc(o[0])+'</span><span class="price">'+fmt(rows[k].cents)+'<small>ETB</small></span><div class="step"><button type="button" data-a="sub" data-k="'+k+'" aria-label="Remove one '+esc(it[0]+" "+o[0])+'" disabled>&minus;</button><output data-q="'+k+'">0</output><button type="button" data-a="add" data-k="'+k+'" aria-label="Add one '+esc(it[0]+" "+o[0])+'">+</button></div></div>';
+      });
+      html+='</div></article>';
+    });
+    html+='</div></section>';
+  });
+  $("menu").innerHTML=html;$("chips").innerHTML=chips;
+  var tk=MENU.map(function(c){return "<span>"+esc(c.name)+"</span><span>&#9679;</span>"}).join("");
+  $("tick").innerHTML=tk+tk;
+
+  try{var s=JSON.parse(localStorage.getItem(SK)||"{}");for(var k in s){if(rows[k]&&s[k]>0)Q[k]=Math.min(99,s[k]|0)}}catch(e){}
+  function save(){try{localStorage.setItem(SK,JSON.stringify(Q))}catch(e){}}
+  function totals(){var n=0,sub=0;for(var k in Q){n+=Q[k];sub+=Q[k]*rows[k].cents}var vat=Math.round(sub*VAT);return {n:n,sub:sub,vat:vat,tot:sub+vat}}
+
+  function draw(){
+    document.querySelectorAll("[data-q]").forEach(function(el){var q=Q[el.dataset.q]||0;el.textContent=q;el.previousElementSibling.disabled=!q});
+    document.querySelectorAll("#menu .card").forEach(function(card){
+      var n=0;card.querySelectorAll("[data-q]").forEach(function(o){n+=Q[o.dataset.q]||0});
+      card.classList.toggle("has",n>0);
+      var bd=card.querySelector(".badge"),txt=n+(n===1?" in your order":" in your order");
+      if(n){if(bd.hidden||bd.textContent!==txt){bd.hidden=false;bd.textContent=txt;bd.style.animation="none";void bd.offsetWidth;bd.style.animation=""}}else bd.hidden=true;
+    });
+    var t=totals(),empty=!t.n;
+    $("bar").classList.toggle("off",empty);$("bar").tabIndex=empty?-1:0;document.body.classList.toggle("empty-order",empty);
+    if(empty&&d.open)closeD();
+    if(!empty){$("barA").textContent="My order ("+t.n+(t.n===1?" item":" items")+")";$("barB").innerHTML=fmt(t.tot)+" ETB"+(VAT?"<small>with VAT</small>":"")}
+    var L="";
+    Object.keys(Q).forEach(function(k){var r=rows[k];L+='<div class="line"><div class="t"><b>'+esc(r.name)+(r.label?" ("+esc(r.label)+")":"")+'</b><span>'+fmt(r.cents)+' ETB each</span></div><div class="step"><button type="button" data-a="sub" data-k="'+k+'" aria-label="Remove one">&minus;</button><output>'+Q[k]+'</output><button type="button" data-a="add" data-k="'+k+'" aria-label="Add one">+</button></div></div>'});
+    $("lines").innerHTML=L||'<p class="empty">Nothing added yet.</p>';
+    $("sum").innerHTML=(VAT?'<div><span>Subtotal</span><span>'+fmt(t.sub)+' ETB</span></div><div><span>VAT '+Math.round(VAT*100)+'%</span><span>'+fmt(t.vat)+' ETB</span></div>':"")+'<div class="tot"><span>Total</span><span>'+fmt(t.tot)+' ETB</span></div>';
+    $("clr").disabled=empty;
+  }
+  function bump(k){
+    var o=document.querySelector('#menu [data-q="'+k+'"]');if(o){o.classList.remove("bump");void o.offsetWidth;o.classList.add("bump")}
+    var bb=$("barB");bb.classList.remove("pop");void bb.offsetWidth;bb.classList.add("pop");
+  }
+
+  /* message that tells the customer how many times they added an item */
+  var tt;
+  function toast(a,b){
+    var t=$("toast");t.innerHTML="<b>"+esc(a)+"</b>"+(b?"<span>"+esc(b)+"</span>":"");
+    t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2200);
+  }
+  function nameOf(k){var r=rows[k];return r.name+(r.label?" ("+r.label+")":"")}
+  function say(k,dir,n){
+    var r=rows[k];
+    if(dir>0)toast(n===1?"Added "+nameOf(k):"You added "+nameOf(k)+" "+n+" times",n+" x "+fmt(r.cents)+" = "+fmt(n*r.cents)+" ETB");
+    else toast(n?"Removed one "+nameOf(k):"Removed "+nameOf(k),n?n+" left in your order":"");
+  }
+  function floatUp(el,txt){
+    var r=el.getBoundingClientRect(),f=document.createElement("span");
+    f.className="fl";f.textContent=txt;f.style.left=(r.left+r.width/2)+"px";f.style.top=(r.top-4)+"px";
+    document.body.appendChild(f);setTimeout(function(){f.remove()},900);
+  }
+  function confetti(el){
+    var r=el.getBoundingClientRect(),cols=["#ff9a2e","#d92f12","#0e8f9a","#ffd23f","#7a4a2b","#ffffff"];
+    for(var i=0;i<26;i++){
+      var p=document.createElement("i"),a=Math.random()*Math.PI*2,m=60+Math.random()*110;
+      p.className="cf";p.style.left=(r.left+r.width/2)+"px";p.style.top=(r.top+r.height/2)+"px";
+      p.style.setProperty("--col",cols[i%cols.length]);
+      p.style.setProperty("--dx",Math.cos(a)*m+"px");p.style.setProperty("--dy",(Math.sin(a)*m-30)+"px");p.style.setProperty("--r",(Math.random()*720-360)+"deg");
+      document.body.appendChild(p);(function(n){setTimeout(function(){n.remove()},1000)})(p);
+    }
+  }
+
+  function change(k,dir,quiet,el){
+    var before=Q[k]||0;
+    if(dir>0){
+      if(before>=99){if(!quiet)toast("That is the most you can add","99 of "+nameOf(k));return}
+      Q[k]=before+1;
+    }else if(before){Q[k]--;if(!Q[k])delete Q[k]}
+    var n=Q[k]||0;
+    save();draw();bump(k);
+    if(!quiet)say(k,dir,n);
+    if(dir>0&&el)floatUp(el,"+1");
+    try{if(navigator.vibrate)navigator.vibrate(dir>0?12:6)}catch(e){}
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;
+    var inDlg=!!b.closest("dialog");
+    change(b.dataset.k,b.dataset.a==="add"?1:-1,inDlg,inDlg?null:b);
+  });
+  function openD(){if(d.showModal)d.showModal();else d.setAttribute("open","")}
+  function closeD(){if(d.close)d.close();else d.removeAttribute("open")}
+  $("bar").onclick=openD;$("x").onclick=closeD;$("close").onclick=closeD;
+  d.addEventListener("click",function(e){if(e.target===d)closeD()});
+  $("clr").onclick=function(){Q={};save();draw()};
+
+  // search
+  $("s").addEventListener("input",function(){
+    var v=this.value.toLowerCase().trim(),shown=0;
+    document.querySelectorAll("#menu section").forEach(function(sec){
+      var any=0;sec.querySelectorAll(".card").forEach(function(c){var ok=!v||c.dataset.s.indexOf(v)>-1;c.hidden=!ok;if(ok)any++});
+      sec.hidden=!any;shown+=any;
+      var chip=document.querySelector('.chips a[data-c="'+sec.id+'"]');if(chip)chip.hidden=!any;
+    });
+    $("none").hidden=shown>0;
+  });
+
+  // surprise me: one main + one drink
+  var GROUPS=[["veg", "meat", "chicken", "fasting"], ["drinks"]],pickKeys=[];
+  function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+  function pickKey(id){var ci=MENU.findIndex(function(c){return c.id===id}),k,n=0;do{var ii=Math.floor(Math.random()*MENU[ci].items.length);k=ci+"-"+ii+"-0"}while(!rows[k]&&++n<40);return k}
+  function surprise(){
+    pickKeys=GROUPS.map(function(g){return pickKey(rnd(g))}).filter(function(k){return rows[k]});
+    var sum=0;pickKeys.forEach(function(k){sum+=rows[k].cents});
+    var names=pickKeys.map(nameOf).join(" + "),both=pickKeys.length>1;
+    $("pick").hidden=false;
+    $("pick").innerHTML='<div><b>'+esc(names)+'</b><span>'+fmt(sum)+' ETB'+(both?' together':'')+'</span></div><div class="row"><button type="button" id="pAdd" class="go">'+(both?'Add both':'Add it')+'</button><button type="button" class="alt" id="pAgain">Another</button></div>';
+    $("pAdd").onclick=function(){
+      pickKeys.forEach(function(k){change(k,1,true)});
+      toast("Added "+names,fmt(sum)+" ETB");
+      floatUp(this,"+"+pickKeys.length);
+    };
+    $("pAgain").onclick=surprise;
+  }
+  $("surBtn").onclick=function(){surprise();confetti(this)};
+
+  // navigation: land on the section heading, just under the sticky bar
+  var lock=false,lockT;
+  function setOn(id){
+    var ch=$("chips");
+    document.querySelectorAll(".chips a").forEach(function(a){a.classList.toggle("on",a.dataset.c===id)});
+    var on=ch.querySelector("a.on");if(on)ch.scrollTo({left:on.offsetLeft-(ch.clientWidth-on.offsetWidth)/2,behavior:"smooth"});
+  }
+  $("chips").addEventListener("click",function(e){
+    var a=e.target.closest("a[data-c]");if(!a)return;e.preventDefault();
+    var sec=$(a.dataset.c);if(!sec)return;
+    var navH=document.querySelector("nav").offsetHeight;
+    var y=sec.getBoundingClientRect().top+window.pageYOffset+parseFloat(getComputedStyle(sec).paddingTop)-navH-14;
+    lock=true;clearTimeout(lockT);setOn(a.dataset.c);
+    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+    lockT=setTimeout(function(){lock=false},1100);
+  });
+  window.addEventListener("scrollend",function(){clearTimeout(lockT);lockT=setTimeout(function(){lock=false},120)});
+  function spy(){
+    if(lock)return;
+    var navH=document.querySelector("nav").offsetHeight+30,cur=null;
+    document.querySelectorAll("#menu section:not([hidden])").forEach(function(s){if(s.getBoundingClientRect().top<=navH)cur=s.id});
+    if(cur)setOn(cur);else document.querySelectorAll(".chips a").forEach(function(a){a.classList.remove("on")});
+  }
+  var tick=false;window.addEventListener("scroll",function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;spy()})},{passive:true});
+  draw();
+})();
+</script>
+</body>
+</html>
