@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Werka Coffee Menu · ወርቃ ቡና</title>
+<meta name="theme-color" content="#2b1a10">
+<style>
+:root{--bg:#2b1a10;--card:#3a2517;--card2:#46301f;--gold:#d9a35b;--cream:#f6e7cf;--muted:#c9b08c;--line:rgba(217,163,91,.25);--red:#b5452b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Segoe UI",system-ui,"Noto Sans Ethiopic",sans-serif;background:var(--bg);color:var(--cream);padding-bottom:90px;
+background-image:radial-gradient(circle at 20% 0,rgba(217,163,91,.12),transparent 40%),repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 10px,transparent 10px 20px)}
+header{text-align:center;padding:28px 16px 14px}
+.pat{height:14px;margin:0 auto 12px;max-width:260px;background:
+linear-gradient(135deg,transparent 45%,var(--gold) 46% 54%,transparent 55%) 0 0/14px 14px,
+linear-gradient(45deg,transparent 45%,var(--gold) 46% 54%,transparent 55%) 0 0/14px 14px;opacity:.7}
+h1{font-size:34px;letter-spacing:2px;color:var(--gold);font-weight:800}
+h1 small{display:block;font-size:15px;letter-spacing:6px;color:var(--cream);font-weight:600;margin-top:2px}
+.tag{color:var(--muted);font-size:13px;margin-top:8px}
+.search{margin:12px 16px 0;position:relative}
+.search input{width:100%;padding:13px 16px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--cream);font-size:15px;outline:none}
+.search input:focus{border-color:var(--gold)}
+nav{position:sticky;top:0;z-index:10;background:rgba(43,26,16,.95);backdrop-filter:blur(8px);display:flex;gap:8px;overflow-x:auto;padding:12px 14px;margin-top:12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;padding:9px 16px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--cream);font-size:14px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--gold);color:#2b1a10;font-weight:700;border-color:var(--gold)}
+section{padding:18px 14px 0;animation:up .4s ease both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+section h2{font-size:22px;color:var(--gold);display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+section h2 span{font-size:15px;color:var(--muted);font-weight:400}
+.note{font-size:12px;color:var(--muted);margin:-4px 0 10px}
+.item{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;transition:transform .15s}
+.item:active{transform:scale(.98)}
+.info{flex:1;min-width:0}
+.am{font-size:13px;color:var(--gold)}
+.en{font-weight:700;font-size:15px;margin-top:1px}
+.d{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.side{text-align:right;flex:none}
+.p{font-weight:800;font-size:17px;color:var(--cream)}
+.p small{font-size:11px;color:var(--muted);font-weight:500}
+.ask{font-size:12px;color:var(--muted)}
+.add{margin-top:8px;width:36px;height:36px;border-radius:50%;border:none;background:var(--gold);color:#2b1a10;font-size:22px;font-weight:700;cursor:pointer}
+.add:active{transform:scale(.9)}
+.qc{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}
+.qc .add{margin-top:0}
+.qc .mn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);background:none;color:var(--gold);font-size:22px;font-weight:700;cursor:pointer}
+.qc .mn:active{transform:scale(.9)}
+.qc span{min-width:18px;text-align:center;font-weight:800;font-size:16px}
+.star{display:inline-block;background:var(--gold);color:#2b1a10;font-size:10.5px;font-weight:800;letter-spacing:.8px;padding:2px 8px;border-radius:10px;margin-bottom:5px}
+.item.sp{border-color:var(--gold);box-shadow:0 0 0 1px rgba(217,163,91,.35),0 6px 18px rgba(0,0,0,.35)}
+.sp-h{color:var(--gold)}
+.add{margin-top:0!important}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 16px}
+footer b{color:var(--gold)}
+#bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--gold);color:#2b1a10;border-radius:30px;padding:14px 20px;display:none;justify-content:space-between;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:20}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:30;align-items:flex-end}
+#sheet.show{display:flex}
+.box{background:var(--bg);border-radius:24px 24px 0 0;width:100%;max-height:80vh;overflow:auto;padding:20px 18px calc(24px + env(safe-area-inset-bottom));border-top:2px solid var(--gold);animation:up .3s ease}
+.box h3{color:var(--gold);margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px;font-size:14px}
+.q{display:flex;align-items:center;gap:10px}
+.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:16px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:14px 0 4px}
+.hint{font-size:12px;color:var(--muted);margin-bottom:12px}
+.close{width:100%;padding:13px;border-radius:14px;border:1px solid var(--gold);background:none;color:var(--gold);font-size:15px;cursor:pointer;margin-top:8px}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="pat"></div>
+  <h1>WERKA<small>COFFEE · ወርቃ ቡና</small></h1>
+  <p class="tag">ምሳ እና እራት · Lunch &amp; Dinner · Fasting · Drinks</p>
+</header>
+<div class="search"><input id="q" type="search" placeholder="Search · ፈልግ…"></div>
+<nav id="nav"></nav>
+<main id="menu"></main>
+<footer><b>ALL PRICES 15% VAT INCL.</b><br><br>Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold)">Zeki</a></footer>
+
+<div id="bar" onclick="openCart()"><span id="cnt">0 items</span><span id="sum">0 ETB</span></div>
+<div id="sheet" onclick="if(event.target===this)closeCart()"><div class="box" id="box"></div></div>
+
+<script>
+const T = 'ብር';
+const cats = [
+ {id:'lunch', am:'ምሳ እና እራት', en:'Lunch & Dinner', items:[
+  ['ወርቃ ልዩ ምሳ - ሙሉ','Werka Special Lunch - Full',2750,'Werka family platter: spicy mutton stew, mild lamb stew, kitfo, cottage cheese, Ethiopian dulet, collard & meat, stir-fry lamb, with kocho and fresh injera.'],
+  ['ወርቃ ልዩ ምሳ - ግማሽ','Werka Special Lunch - Half',1550,'Half family platter with spicy stew, mild lamb stew, kitfo, cottage cheese, dulet, collard & meat, kocho and fresh injera.'],
+  ['ወርቃ ክተፎ','Werka Kitfo',1500,'Ethiopian steak tartare, rare or medium. Ground top side marinated in spiced clarified butter and cardamom, with cottage cheese, kocho, gored gored & bread.'],
+  ['ክተፎ በአይብ የታሸ','Kitfo be-Ayib Yetashe',1240,'Kitfo and cottage cheese.'],
+  ['የጎመን ክተፎ (የፍስክ)','Ye-Gomen Kitfo (Non-Fasting)',640,'Collard green kitfo marinated with spiced clarified butter, chilli powder, cardamom, with cottage cheese, kocho & bread.'],
+  ['የበግ ቀቀል','Yebeg Qiqil',800,'Ethiopian lamb bone-in soup with clarified butter, served with fresh injera.'],
+  ['የበግ ጥብስ','Yebeg Tibs',850,'Lamb stir-fried with hot sauce, clarified butter, onion and pepper, with fresh injera.'],
+  ['የበግ ጥብስ ተፈርሾ','Yebeg Tibs Tefersho',680,'Lamb stir-fried with spicy sauce, clarified butter, onion, pepper, served with fresh injera.'],
+  ['የበግ አዋዜ ጥብስ','Yebeg Awaze Tibs',880,'Lamb stir-fried with hot awaze sauce, clarified butter, onion, pepper, with fresh injera.'],
+  ['የበግ አዋዜ ጥብስ ተፈርሾ','Yebeg Awaze Tibs Tefersho',910,'Lamb fried with hot sauce, clarified butter, onion, pepper, with fresh injera.'],
+  ['የበግ ቀይ ወጥ','Yebeg Key Wet',780,'Lamb stew with clarified butter and onion, served with fresh injera.'],
+  ['ጭኪና ጥብስ','Chkina Tibs',680,'Stir-fried beef fillet with clarified butter, served with fresh injera.'],
+  ['ጭኪና ጥብስ በአዋዜ','Chkina Tibs be-Awaze',900,'Beef fillet stir-fried with hot sauce and clarified butter, with fresh injera.'],
+  ['ጭኪና ጥብስ ተፈርሾ','Chkina Tibs Tefersho',900,'Pan-fried tibs tossed with berbere sauce and torn injera, spicy flavour.'],
+  ['ጭኪና አዋዜ ተፈርሾ','Chkina Awaze Tefersho',940,'Rich spicy berbere sauce, sautéed chopped meat mixed with torn pieces of injera.'],
+  ['ጎመን በስጋ','Gomen be-Siga',660,'Braised beef and collard greens with clarified butter, onion, pepper, served with fresh injera.'],
+  ['ፓስታ በስጋ','Pasta be-Siga',510,''],
+  ['ዶሮ ወጥ','Doro Wet',800,'Popular authentic spicy Ethiopian chicken stew served with boiled egg.'],
+  ['ምስር በስጋ','Misr be-Siga',480,'Spicy red lentil stew with medium-done beef, served with injera.'],
+  ['አይብ በስጋ','Ayib be-Siga',640,''],
+  ['ሽሮ በቅቤ','Shiro be-Qibe',400,'Shiro wet with clarified butter.'],
+  ['ቦዘና ሽሮ','Bozena Shiro',550,'Shiro wet with beef and clarified butter.'],
+  ['ሀፍ ሀፍ (የስጋ)','Half Half Non-Veggie · Two with One',null,''],
+  ['የፍስክ ሙሉ አጀልግል','Non-Fasting Full Agelgil',1780,''],
+  ['የፍስክ ግማሽ አጀልግል','Non-Fasting Half Agelgil',1450,'']
+ ]},
+ {id:'fasting', am:'የጾም ምግቦች', en:'Fasting Menu', items:[
+  ['ሙሉ አጀልግል (ለ4 ሰው)','Full Agelgil for 4 Persons',1150,''],
+  ['ግማሽ አጀልግል (ለ2 ሰው)','Half Agelgil for 2 Persons',720,''],
+  ['የጾም በየአይነቱ','Beyaynetu - Fasting Mixed',500,''],
+  ['ጎመን ጥብስ','Gomen Tibs',380,''],
+  ['የጾም ክተፎ','Fasting Gomen Kitfo',420,''],
+  ['ሽባ አሳ ወጥ','Shiba Asa Wet',440,''],
+  ['ምስር ወጥ','Misr Wet',380,''],
+  ['ሀፍ ሀፍ (የጾም) - 2 ለ 1','Half Half Vegetarian · Two with One',460,''],
+  ['ተጋቢኖ','Tegabino',360,''],
+  ['ሽሮ ፈሰስ','Shiro Feses',330,''],
+  ['ተልባ | ሱፍ | ሰሊጥ ፍትፍት','Flaxseed | Sunflower | Sesame Fitfit',330,''],
+  ['ቲማቲም ለብለብ','Tomato Lebleb',310,''],
+  ['ቲማቲም ሰላጣ','Tomato Selse',380,''],
+  ['ሰላጣ በአቮካዶ','Salad with Avocado',390,''],
+  ['ስፓጌቲ በቲማቲም','Spaghetti with Tomato',350,''],
+  ['ስፓጌቲ በአትክልት','Spaghetti with Vegetable',370,'']
+ ]},
+ {id:'cultural', am:'የወርቃ ባህላዊ ምግብ', en:'Werka Cultural Food', items:[
+  ['ቹካሜ በጥብስ','Chukame be-Tibes · Sidama traditional food',1150,''],
+  ['ቹካሜ በጎመን','Chukame be-Gomen · Sidama traditional food',1200,'']
+ ]},
+ {id:'hot', am:'ትኩስ መጠጦች', en:'Hot Drinks', items:[
+  ['ቡና በቅቤ','Coffee with Butter',100,''],
+  ['ቡና','Coffee',null,''],
+  ['ማኪያቶ','Macchiato',110,''],
+  ['የጾም ማኪያቶ','Fasting Macchiato',90,''],
+  ['ወተት','Milk',80,''],
+  ['ስፕሪስ','Sprice',100,''],
+  ['ሻይ','Tea',50,''],
+  ['ሻይ በሎሚ','Tea with Lemon',70,''],
+  ['ዝንጅብል ሻይ','Ginger Tea',70,''],
+  ['ሱፍ | ተልባ ጁስ','Sunflower | Flaxseed Juice',220,'']
+ ]},
+ {id:'cold', am:'ውሃ እና ለስላሳ', en:'Water & Soft Drinks', items:[
+  ['አምቦ ውሃ','Ambo Water',80,''],
+  ['ውሃ 2 ሊትር','Water 2 Liter',100,''],
+  ['ውሃ 1 ሊትር','Water 1 Liter',90,''],
+  ['ውሃ 1/2 ሊትር','Water 1/2 Liter',65,''],
+  ['ለስላሳ መጠጥ','Soft Drink',80,''],
+  ['ቢርዜ 1 ሊትር','Birze 1 Liter',380,''],
+  ['ቢርዜ 1/2 ሊትር','Birze 1/2 Liter',250,'']
+ ]}
+];
+const cart={};
+const flat=[];
+cats.forEach(c=>c.items.forEach(i=>{i.id=flat.length;flat.push(i)}));
+let idn=0;cats.forEach(c=>c.items=c.items.map(a=>({am:a[0],en:a[1],p:a[2],d:a[3],id:idn++})));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const SPECIAL=['Werka Special Lunch - Full','Werka Kitfo','Yebeg Tibs Tefersho','Doro Wet','Chukame be-Tibes · Sidama traditional food','Beyaynetu - Fasting Mixed','Coffee with Butter'];
+function card(i,sp){
+  const n=cart[i.id]||0;
+  return `<div class="item${sp?' sp':''}"><div class="info">${sp?'<div class="star">★ HOUSE PICK</div>':''}<div class="am">${esc(i.am)}</div><div class="en">${esc(i.en)}</div>${i.d?`<div class="d">${esc(i.d)}</div>`:''}</div>
+  <div class="side">${i.p?`<div class="p">${i.p.toLocaleString()} <small>ETB</small></div>`:`<div class="ask">Ask waiter<br>ዋጋ ይጠይቁ</div>`}
+  <div class="qc">${n?`<button class="mn" onclick="chg(${i.id},-1)">−</button><span>${n}</span>`:''}<button class="add" onclick="add(${i.id})">+</button></div></div></div>`;
+}
+function render(){
+  const f=$('#q').value.trim().toLowerCase();
+  let html='';
+  if(!f){
+    const sp=SPECIAL.map(n=>cats.flatMap(c=>c.items).find(i=>i.en===n)).filter(Boolean);
+    html+=`<section id="specials"><h2 class="sp-h">★ House Specials<span>የቤቱ ምርጫ</span></h2><p class="note">Werka's favourites, picked by the house · የወርቃ ምርጥ ምርጫዎች</p>`+sp.map(i=>card(i,true)).join('')+'</section>';
+  }
+  html+=cats.map(c=>{
+    const its=c.items.filter(i=>!f||(i.en+i.am+i.d).toLowerCase().includes(f));
+    if(!its.length)return'';
+    return `<section id="${c.id}"><h2>${c.en}<span>${c.am}</span></h2>`+its.map(i=>card(i,false)).join('')+'</section>';
+  }).join('');
+  $('#menu').innerHTML=html||'<p class="empty">Nothing found · አልተገኘም</p>';
+}
+$('#nav').innerHTML='<button class="on" data-t="specials">★ Specials</button>'+cats.map(c=>`<button data-t="${c.id}">${c.en}</button>`).join('');
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const el=document.getElementById(b.dataset.t);if(el)window.scrollTo({top:el.offsetTop-60,behavior:'smooth'});};
+$('#q').oninput=render;
+function item(id){for(const c of cats)for(const i of c.items)if(i.id===id)return i}
+function add(id){cart[id]=(cart[id]||0)+1;upd()}
+function chg(id,n,sheet){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];upd();if(sheet)openCart()}
+function upd(){
+  render();
+  let n=0,s=0,unk=false;for(const id in cart){n+=cart[id];const i=item(+id);if(i.p)s+=i.p*cart[id];else unk=true}
+  $('#bar').style.display=n?'flex':'none';
+  $('#cnt').textContent=n+(n>1?' items':' item')+' · View order';
+  $('#sum').textContent=s.toLocaleString()+' ETB'+(unk?'+':'');
+}
+function openCart(){
+  const ids=Object.keys(cart);let s=0;
+  $('#box').innerHTML='<h3>Your Order · ትዕዛዝዎ</h3>'+(ids.length?ids.map(id=>{const i=item(+id);if(i.p)s+=i.p*cart[id];
+   return `<div class="row"><div>${esc(i.en)}<br><small style="color:var(--muted)">${esc(i.am)}</small></div><div class="q"><button onclick="chg(${id},-1,true)">−</button>${cart[id]}<button onclick="chg(${id},1,true)">+</button></div></div>`}).join('')
+   +`<div class="tot"><span>Total</span><span>${s.toLocaleString()} ETB</span></div><p class="hint">Show this screen to your waiter to order. · ይህንን ለአስተናጋጅ ያሳዩ።</p>`:'<p class="empty">Order is empty</p>')
+   +'<button class="close" onclick="closeCart()">Close · ዝጋ</button>';
+  $('#sheet').classList.add('show');
+}
+function closeCart(){$('#sheet').classList.remove('show')}
+upd();
+</script>
+</body>
+</html>
