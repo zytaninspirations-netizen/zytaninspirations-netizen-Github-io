@@ -18,9 +18,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
-<script>/* Christmas season switch: 1 Dec - 12 Jan, Addis Ababa time */
-(function(){var d=new Date(Date.now()+3*36e5),m=d.getUTCMonth(),on=m===11||(m===0&&d.getUTCDate()<=12),q=location.search.match(/[?&]xmas=([01])/);if(q)on=q[1]==='1';
-if(on){var p='genna';try{p=localStorage.getItem('zt-pal-xmas')||p}catch(e){}document.documentElement.className='xmas';document.documentElement.setAttribute('data-palette',p)}})();</script>
+<!-- Shared live updates: packages, seasons, order bot. Edit shared/zaytan-updates.js only. -->
+<script src="shared/zaytan-updates.js?v=1"></script>
+<script>/* Season engine: picks today's season from the shared file (Addis Ababa time). Falls back to 1 Dec - 12 Jan Christmas if the file is missing. */
+(function(){
+var U=window.ZAYTAN_UPDATES||{},root=document.documentElement,d=new Date(Date.now()+3*36e5),today=d.toISOString().slice(0,10);
+var GEN={id:'genna',name:'Christmas',from:'0',to:'9',decor:'genna',theme:'genna',emoji:'🎄',en:'Merry Christmas',am:'መልካም ገና'},list=U.seasons,s=null,i,q=location.search.match(/[?&](season|xmas)=([\w-]+)/);
+if(!list){var m=d.getUTCMonth();list=(m===11||(m===0&&d.getUTCDate()<=12))?[GEN]:[]}
+if(q){var w=q[1]==='xmas'?(q[2]==='1'?'genna':'none'):q[2];if(w!=='none'){for(i=0;i<list.length;i++)if(list[i].id===w)s=list[i];if(!s&&w==='genna')s=GEN}}
+else for(i=0;i<list.length;i++)if(today>=list[i].from&&today<=list[i].to){s=list[i];break}
+window.ZT_SEASON=s;if(!s)return;
+function hx(h){h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return[0,2,4].map(function(k){return parseInt(h.substr(k,2),16)})}
+function th(a){return'#'+a.map(function(v){return('0'+Math.round(v).toString(16)).slice(-2)}).join('')}
+function mix(a,b,t){a=hx(a);b=hx(b);return th(a.map(function(v,k){return v+(b[k]-v)*t}))}
+function lum(c){var r=hx(c).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r[0]+.7152*r[1]+.0722*r[2]}
+function cr(a,b){var x=lum(a),y=lum(b);if(x<y){var t=x;x=y;y=t}return(x+.05)/(y+.05)}
+function fix(c,bg,fg){var n=0;while(cr(c,bg)<4.5&&n++<14)c=mix(c,fg,.12);return c}
+function on(c){return cr(c,'#16120e')>=cr(c,'#ffffff')?'#16120e':'#ffffff'}
+function rgba(c,a){var r=hx(c);return'rgba('+r[0]+','+r[1]+','+r[2]+','+a+')'}
+root.classList.add('season');if(s.decor==='genna')root.classList.add('xmas');
+var id='genna';
+if(s.theme!=='genna'&&s.colors){
+  id='season';var c=s.colors,bg=c.bg,tx=c.text,ac=c.accent,dk=c.dark,mu=fix(mix(tx,bg,.4),bg,tx),at=fix(ac,bg,tx);
+  var css='[data-palette="season"]{--bg:'+bg+';--bg2:'+mix(bg,tx,.09)+';--surface:'+mix(bg,tx,.05)+';--text:'+tx+';--muted:'+mu+';--line:'+rgba(tx,.15)+';--line2:'+rgba(tx,.32)+';--accent:'+ac+';--accent-t:'+at+';--onaccent:'+on(ac)+';--dark:'+dk+';--ondark:'+on(dk)+';--dmuted:'+rgba(on(dk),.7)+';--dline:'+rgba(on(dk),.2)+';--shadow:0 30px 60px -30px rgba(0,0,0,.5)}'
+   +'[data-palette="season"] em,[data-palette="season"] .rot,[data-palette="season"] .stats b{color:var(--accent-t)}[data-palette="season"] .err{color:var(--accent-t)}';
+  var st=document.createElement('style');st.id='seasonCss';st.textContent=css;document.head.appendChild(st);
+}
+var p=id;try{p=localStorage.getItem('zt-pal-'+s.id)||id}catch(e){}
+if(p!==id&&p!=='sand'&&p!=='ink'&&p!=='cobalt')p=id;
+window.ZT_SPID=id;root.setAttribute('data-palette',p);
+})();</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Zaytan Inspirations","url":"https://zaytan.site","telephone":"+251923231497","sameAs":["https://t.me/ZAYTANS"],"founder":[{"@type":"Person","name":"Zeki Abebe"},{"@type":"Person","name":"Yakob Belete"},{"@type":"Person","name":"Teddros Aman"}]}
 </script>
@@ -484,7 +511,7 @@ html.xmas{scroll-padding-top:112px}
 .archlights{position:absolute;left:0;top:0;pointer-events:none;display:none;z-index:2}
 .topstar{position:absolute;left:50%;top:-34px;width:64px;height:64px;margin-left:-32px;z-index:3;display:none;filter:drop-shadow(0 0 14px #ffc65c)}
 html.xmas .archlights,html.xmas .topstar{display:block}
-html.xmas .greet{display:inline-block}
+html.season .greet{display:inline-block}
 .greet{display:none;color:var(--accent-t);font:700 clamp(1.3rem,2.6vw,1.9rem)/1.3 'Noto Serif Ethiopic',var(--fd);margin-bottom:14px}
 
 /* Tree */
@@ -547,6 +574,8 @@ html.xmas .hills{display:block}
 .pkg .k{font:500 .76rem var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-t)}
 .pkg ul{display:grid;gap:8px}
 .pkg li::before{content:"✓ ";color:var(--accent-t)}
+.pkg li.hl{color:var(--text);font-weight:600}
+.pkg li.hl::after{content:"NEW";margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--onaccent);font:600 .62rem var(--fm);letter-spacing:.1em;vertical-align:middle}
 .pkg p{color:var(--muted)}
 .pkg .then{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 .pkg .then b{color:var(--text)}
@@ -638,9 +667,9 @@ html.xmas .hills{display:block}
   <div class="wrap hero-grid">
     <div>
       <div class="hero-top mono fade" style="--i:0"><span><b>●</b> <span data-i="pill">Founder-led digital company</span></span></div>
-      <p class="greet fade" style="--i:1">መልካም ገና &nbsp; Merry Christmas</p>
+      <p class="greet fade" id="greet" style="--i:1"></p>
       <h1 class="fade" style="--i:1"><span data-i="h1a">We design and build</span> <span class="rot" id="rot"><span class="on" data-i="w1">digital brands</span><span data-i="w2">QR menus</span><span data-i="w3">ad videos</span><span data-i="w4">smart systems</span></span> <span data-i="h1b">that last.</span></h1>
-      <a class="offer fade" style="--i:2" href="#pricing">New: digital menu packages from 6,000 ETB →</a>
+      <a class="offer fade" id="offer" style="--i:2" href="#pricing">New: digital menu packages from 6,000 ETB →</a>
       <p class="lead fade" style="--i:2" data-i="hero_sub">Zaytan Inspirations helps businesses grow with digital marketing, advertising videos, QR digital menus and smart systems — built with discipline, creativity and accountability.</p>
       <div class="cta fade" style="--i:3">
         <a class="btn primary mag" href="#start"><span data-i="hero_cta1">Start a project</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
@@ -828,8 +857,8 @@ html.xmas .hills{display:block}
 <section id="pricing" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv"><div><span class="lab">(05) Prices</span><h2>Digital menu <em>packages</em></h2></div><p>Your menu lives on zaytan.site. All prices are in Ethiopian birr (ETB).</p></div>
-    <div class="pkgs rv"><article class="pkg"><span class="k">01 Starter</span><div class="price"><small>One-time</small>6,000 ETB</div><p>For small cafés and coffee shops.</p><ul><li>QR code and mobile menu</li><li>Categories, photos, prices, descriptions</li><li>Fasting (ጾም) filter</li><li>Logo, contact and map link</li><li>Basic design</li></ul><p class="then">30 days free support · 1 revision<br><b>Then 500 ETB / month</b></p><div class="tm-btns"><a class="btn sm primary" href="#start" data-pick="Digital Menu" data-note="Package: Starter (6,000 ETB)">Choose Starter</a><a class="btn sm" href="#menus" data-sample="0">See sample</a></div></article><article class="pkg hot"><span class="k">02 Business</span><div class="price"><small>One-time</small>8,000 ETB</div><p>For growing cafés and restaurants.</p><ul><li>Everything in Starter</li><li>Amharic / English menu</li><li>Special offers and About us</li><li>Photo gallery and social links</li><li>WhatsApp order, comments, Google review button</li></ul><p class="then">60 days free support · 2 revisions<br><b>Then 500 ETB / month</b></p><div class="tm-btns"><a class="btn sm primary" href="#start" data-pick="Digital Menu" data-note="Package: Business (8,000 ETB)">Choose Business</a><a class="btn sm" href="#menus" data-sample="1">See sample</a></div></article><article class="pkg"><span class="k">03 Premium</span><div class="price"><small>One-time</small>10,000 ETB</div><p>Premium digital menu for established places.</p><ul><li>Everything in Business</li><li>Food search and featured dishes</li><li>Table order sent to WhatsApp</li><li>Table booking request</li><li>Extra galleries and basic SEO</li></ul><p class="then">90 days free support · 3 revisions<br><b>Then 500 ETB / month</b></p><div class="tm-btns"><a class="btn sm primary" href="#start" data-pick="Digital Menu" data-note="Package: Premium (10,000 ETB)">Choose Premium</a><a class="btn sm" href="#menus" data-sample="2">See sample</a></div></article></div>
-    <p class="fine">After the free period, 500 ETB a month covers hosting, support and up to 2 menu or price updates. A domain of your own is quoted separately. Menu size and languages are agreed before work starts.</p>
+    <div class="pkgs rv" id="pkgGrid"><article class="pkg"><span class="k">01 Starter</span><div class="price"><small>One-time</small>6,000 ETB</div><p>For small cafés and coffee shops.</p><ul><li>QR code and mobile menu</li><li>Categories, photos, prices, descriptions</li><li>Fasting (ጾም) filter</li><li>Logo, contact and map link</li><li>Basic design</li></ul><p class="then">30 days free support · 1 revision<br><b>Then 500 ETB / month</b></p><div class="tm-btns"><a class="btn sm primary" href="#start" data-pick="Digital Menu" data-note="Package: Starter (6,000 ETB)">Choose Starter</a><a class="btn sm" href="#menus" data-sample="0">See sample</a></div></article><article class="pkg hot"><span class="k">02 Business</span><div class="price"><small>One-time</small>8,000 ETB</div><p>For growing cafés and restaurants.</p><ul><li>Everything in Starter</li><li>Amharic / English menu</li><li>Special offers and About us</li><li>Photo gallery and social links</li><li>Orders sent to a Telegram bot, comments, Google review button</li><li class="hl">Holiday greetings on your menu (Christmas, New Year, Enkutatash). We update them for you</li></ul><p class="then">60 days free support · 2 revisions<br><b>Then 500 ETB / month</b></p><div class="tm-btns"><a class="btn sm primary" href="#start" data-pick="Digital Menu" data-note="Package: Business (8,000 ETB)">Choose Business</a><a class="btn sm" href="#menus" data-sample="1">See sample</a></div></article><article class="pkg"><span class="k">03 Premium</span><div class="price"><small>One-time</small>10,000 ETB</div><p>Premium digital menu for established places.</p><ul><li>Everything in Business</li><li>Food search and featured dishes</li><li>Table order sent to a Telegram bot</li><li>Table booking request</li><li>Extra galleries and basic SEO</li><li class="hl">Holiday greetings and a festive colour theme on your menu, updated for you</li></ul><p class="then">90 days free support · 3 revisions<br><b>Then 500 ETB / month</b></p><div class="tm-btns"><a class="btn sm primary" href="#start" data-pick="Digital Menu" data-note="Package: Premium (10,000 ETB)">Choose Premium</a><a class="btn sm" href="#menus" data-sample="2">See sample</a></div></article></div>
+    <p class="fine" id="fine">After the free period, 500 ETB a month covers hosting, support and up to 2 menu or price updates. A domain of your own is quoted separately. Menu size and languages are agreed before work starts.</p>
     <h3 class="sub rv">Websites, events and films</h3>
     <div class="price-grid">
       <article class="way rv"><span class="k">Your own website &amp; systems</span><div class="price"><small>From – to</small>25,000 – 75,000 ETB</div><p>A website on your own domain, or a custom system. The price depends on size and features.</p></article>
@@ -979,6 +1008,7 @@ html.xmas .hills{display:block}
     <div class="faq rv">
       <details open><summary>How do I order a service?</summary><p>Use the project builder above: choose your services, tell us about your business and needs. The site prepares a message that you review and send on WhatsApp or Telegram.</p></details>
       <details><summary>Can I see a sample menu?</summary><p>Yes. Try the <a class="link" href="#menus">Starter, Business and Premium samples</a> above.</p></details>
+      <details><summary>Will my menu wish customers a happy holiday?</summary><p>Yes, with the Business and Premium packages. We add Christmas, New Year, Timkat, Enkutatash and other greetings to your menu, and change them back afterwards, so you never have to.</p></details>
       <details><summary>What happens after the free support period?</summary><p>It is 500 ETB a month for hosting, support and up to 2 menu or price updates.</p></details>
       <details><summary>What do you need to make my café's digital menu?</summary><p>Your items, prices, photos and logo. We design the menu in your brand style and give you a QR code to print and place on tables, cups or doors.</p></details>
       <details><summary>Do you work with businesses other than restaurants?</summary><p>Yes. We offer digital marketing, advertising videos, websites and systems for many kinds of businesses.</p></details>
@@ -1015,7 +1045,7 @@ html.xmas .hills{display:block}
       <span>© <span id="yr"></span> Zaytan Inspirations. All rights reserved.</span>
       <nav aria-label="Footer"><a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Prices</a><a href="#team">Team</a><a href="#start">Start</a></nav>
     </div>
-    <p class="coded">መልካም ገና · Merry Christmas · Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Zeki</a></p>
+    <p class="coded"><span id="footGreet"></span>Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Zeki</a></p>
     <img class="foot-logo" src="images/cut-logo.webp" alt="Zaytan Inspirations" loading="lazy" onerror="this.remove()">
     <div class="giant" aria-hidden="true">Zaytan</div>
   </div>
@@ -1046,13 +1076,14 @@ var CONFIG={
   /* Campaign banner: set text (and optionally linkText/link) to show it; leave text empty to hide. */
   announcement:{text:'',link:'#start',linkText:'Learn more'}
 };
+var SEASON=window.ZT_SEASON,UPD=window.ZAYTAN_UPDATES||{};
 var XMAS=document.documentElement.classList.contains('xmas');
 var PALETTES=[
   {id:'sand',name:'Sand & Vermilion',meta:'#f6eadd'},
   {id:'ink',name:'Ink & Ember',meta:'#100e0c'},
   {id:'cobalt',name:'Cobalt & Paper',meta:'#efeae0'}
 ];
-if(XMAS)PALETTES.unshift({id:'genna',name:'Genna Night',meta:'#0a1d19'});
+if(SEASON)PALETTES.unshift(window.ZT_SPID==='genna'?{id:'genna',name:'Genna Night',meta:'#0a1d19'}:{id:'season',name:SEASON.name||SEASON.en||'Season',meta:SEASON.colors.bg});
 
 var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -1068,12 +1099,34 @@ function go(sel){var el=$(sel);if(el)el.scrollIntoView({behavior:reduce?'auto':'
 
 /* ---------- Announcement ---------- */
 (function(){
-  var a=CONFIG.announcement,bar=$('#ann');
+  var a=(SEASON&&SEASON.announce)?{text:SEASON.announce,link:'#start',linkText:'Order now'}:(UPD.announcement&&UPD.announcement.text?UPD.announcement:CONFIG.announcement),bar=$('#ann');
   if(!a||!a.text||store('zt-ann')===a.text)return;
   $('#annText').textContent=a.text;
   if(a.linkText){var l=$('#annLink');l.textContent=a.linkText;l.href=a.link||'#start';l.hidden=false}
   bar.hidden=false;
   $('#annX').addEventListener('click',function(){bar.hidden=true;store('zt-ann',a.text)});
+})();
+
+/* ---------- Live updates from shared/zaytan-updates.js (greeting, offer, packages) ---------- */
+(function(){
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  if(SEASON){
+    var gl=[SEASON.am,SEASON.en].filter(Boolean);
+    $('#greet').textContent=(SEASON.emoji?SEASON.emoji+' ':'')+gl.join(' \u00a0 ');
+    $('#footGreet').textContent=gl.join(' · ')+' · ';
+  }
+  if(UPD.offer)$('#offer').textContent=UPD.offer;
+  if(UPD.fine)$('#fine').textContent=UPD.fine;
+  var P=UPD.packages;
+  if(P&&P.length){
+    var g=$('#pkgGrid');
+    g.style.gridTemplateColumns=P.length===3?'':'repeat(auto-fit,minmax(260px,1fr))';
+    g.innerHTML=P.map(function(p,i){
+      var li=(p.features||[]).map(function(f){var o=typeof f==='string'?{t:f}:f;return '<li'+(o.hl?' class="hl"':'')+'>'+esc(o.t)+'</li>'}).join('');
+      return '<article class="pkg'+(p.hot?' hot':'')+'"><span class="k">0'+(i+1)+' '+esc(p.name)+'</span><div class="price"><small>'+esc(p.label||'One-time')+'</small>'+esc(p.price)+'</div><p>'+esc(p.for||'')+'</p><ul>'+li+'</ul><p class="then">'+esc(p.support||'')+'<br><b>'+esc(p.then||'')+'</b></p><div class="tm-btns"><a class="btn sm primary" href="#start" data-pick="Digital Menu" data-note="Package: '+esc(p.name)+' ('+esc(p.price)+')">Choose '+esc(p.name)+'</a>'+(i<3?'<a class="btn sm" href="#menus" data-sample="'+i+'">See sample</a>':'')+'</div></article>';
+    }).join('');
+    $$('#pkgs button').forEach(function(b,i){if(P[i])b.textContent=P[i].name});
+  }
 })();
 
 /* ---------- Preloader (percentage counter) ---------- */
@@ -1125,7 +1178,7 @@ function applyLang(l){
 var palIdx=0;
 function setPalette(id,announce){
   var i=PALETTES.findIndex(function(p){return p.id===id});if(i<0)i=0;
-  palIdx=i;root.dataset.palette=PALETTES[i].id;store(XMAS?'zt-pal-xmas':'zt-pal5',PALETTES[i].id);
+  palIdx=i;root.dataset.palette=PALETTES[i].id;store(SEASON?'zt-pal-'+SEASON.id:'zt-pal5',PALETTES[i].id);
   var m=$('meta[name="theme-color"]');if(m)m.content=PALETTES[i].meta;
   if(announce)toast('Palette: '+PALETTES[i].name);
 }
@@ -1242,11 +1295,12 @@ function renderShop(){
   $('#mTabs').innerHTML=Object.keys(s.cats).map(function(c){return '<button type="button" data-c="'+c+'" class="'+(c===cat?'on':'')+'">'+(am?CATAM[c]:c)+'</button>'}).join('');
   if(pk===1)top='<div class="m-promo"><b>Today’s offer</b>Burger + fries + drink · 390 ETB</div>';
   if(pk===2)top='<div class="m-promo"><b>★ Chef’s pick</b>Doro Wot · 520 ETB</div>';
+  if(pk>0&&SEASON)top='<div class="m-promo"><b>'+(SEASON.emoji||'')+' '+(am&&SEASON.am?SEASON.am:SEASON.en)+'</b>Holiday greeting from the café, updated by Zaytan</div>'+top;
   if(pk>0)ex+='<div class="m-box"><b>Gallery</b><div class="m-gal"><i>🍽️</i><i>🪑</i><i>👨‍🍳</i></div></div><div class="m-box"><b>About us</b>Your story, opening hours and social links go here.</div><div class="m-box"><b>Comment</b><input id="mCom" placeholder="Tell us what you think" aria-label="Comment"><button type="button" data-say="Demo: the comment would be sent to the owner">Send</button><button type="button" data-say="Demo: opens your Google review page">★ Review us on Google</button></div>';
-  if(pk===2)ex+='<div class="m-box"><b>Book a table</b><input type="datetime-local" aria-label="Date and time"><input type="number" min="1" placeholder="Guests" aria-label="Guests"><button type="button" data-say="Demo: sends a booking request to the restaurant on WhatsApp">Request booking</button></div>';
+  if(pk===2)ex+='<div class="m-box"><b>Book a table</b><input type="datetime-local" aria-label="Date and time"><input type="number" min="1" placeholder="Guests" aria-label="Guests"><button type="button" data-say="Demo: sends a booking request to the restaurant on Telegram">Request booking</button></div>';
   ex+='<div class="m-box"><b>Find us</b>📍 Google Maps · 📞 Call</div>';
   $('#mTop').innerHTML=top;$('#mExtra').innerHTML=ex;
-  $('#mGo').textContent=['Show waiter','WhatsApp order','Send table order'][pk];
+  $('#mGo').textContent=['Show waiter','Telegram order','Telegram table order'][pk];
   renderItems();
 }
 function pickPkg(i){pk=i;cat=Object.keys(SHOPS[i].cats)[0];am=false;fast=false;$('#mSearch').value='';$('#mFast').setAttribute('aria-pressed','false');
@@ -1262,7 +1316,7 @@ $('#mExtra').addEventListener('click',function(e){var b=e.target.closest('button
 $('#mGo').addEventListener('click',function(){
   var lines=[];eachItem(function(it,k){if(qty[k])lines.push(qty[k]+'× '+it[1])});
   if(!lines.length){toast('Add something with + first');return}
-  toast('Demo: '+['show this list to your waiter — ','WhatsApp message — ','WhatsApp message, Table 4 — '][pk]+lines.join(', '));
+  toast('Demo: '+['show this list to your waiter — ','order sent to the Telegram bot — ','table order sent to the Telegram bot, Table 4 — '][pk]+lines.join(', '));
 });
 $$('#skins .skin').forEach(function(b){b.addEventListener('click',function(){
   $$('#skins .skin').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
@@ -1510,7 +1564,7 @@ if(XMAS)(function(){
 
 /* ---------- Init ---------- */
 $('#yr').textContent=new Date().getFullYear();
-setPalette(XMAS?(store('zt-pal-xmas')||'genna'):(store('zt-pal5')||'sand'),false);
+setPalette(SEASON?(store('zt-pal-'+SEASON.id)||PALETTES[0].id):(store('zt-pal5')||'sand'),false);
 applyLang(lang);
 showStep(1);
 onScroll();
