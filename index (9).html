@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zaytan Command Center</title>
+<style>
+:root{--bg:#0d0d0f;--card:#17171b;--line:#2c2c33;--gold:#f5c542;--txt:#f4f1ea;--mut:#a29e95}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#221d0e,var(--bg) 40%);min-height:100vh;color:var(--txt);font:16px/1.5 system-ui,"Noto Sans Ethiopic",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}h1{font-size:19px;margin:0;color:var(--gold)}
+main{max-width:640px;margin:auto;padding:0 14px 100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+input,textarea,select{width:100%;padding:12px;margin:5px 0;background:#0f0f12;color:var(--txt);border:1px solid var(--line);border-radius:12px;font:inherit}
+input[type=checkbox]{width:auto}
+button{background:var(--gold);color:#14110a;border:0;border-radius:12px;padding:11px 15px;font:600 15px inherit;margin:4px 4px 0 0;cursor:pointer}
+button.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#111114;border-top:1px solid var(--line)}
+nav button{flex:1;background:none;color:var(--mut);border-radius:0;margin:0;padding:14px 2px;font-size:12px}nav button.on{color:var(--gold)}
+small{color:var(--mut)}h3{margin:0 0 4px}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}a{color:var(--gold)}
+#msg{position:fixed;top:10px;left:16px;right:16px;background:var(--gold);color:#000;padding:12px;border-radius:12px;display:none;z-index:9}
+</style></head><body>
+<div id="msg"></div>
+<header><h1>👑 Zaytan Command Center</h1><button class="alt" id="lang">አማ</button></header>
+<main id="app">Loading…</main><nav id="nav"></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL_="https://wcmtlhqsbrebsvnwkwih.supabase.co",KEY="sb_publishable_41DAcW2wBkJK_JM9rVu_eQ_nzMnJnWC";
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+if(!window.supabase){app.textContent="Could not load. Check your internet and refresh.";throw 0}
+const db=supabase.createClient(URL_,KEY);
+let me=null,tab='news',am=false;
+const AM={news:'ዜና',tasks:'ስራዎች',add:'አዲስ ካፌ',cafes:'ካፌዎች',team:'ቡድን',post:'ለጥፍ',send:'ላክ',signin:'ግባ',signup:'ተመዝገብ',comment:'አስተያየት',out:'ውጣ'};
+const EN={news:'News',tasks:'Tasks',add:'New cafe',cafes:'Cafes',team:'Team',post:'Post',send:'Send',signin:'Sign in',signup:'Sign up',comment:'Comment',out:'Sign out'};
+const t=k=>(am?AM:EN)[k];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim();
+function say(s){const m=$('msg');m.textContent=s;m.style.display='block';setTimeout(()=>m.style.display='none',3500)}
+const ok=r=>{if(r.error){say(r.error.message);return false}return true};
+const boss=()=>me&&me.role==='admin';
+$('lang').onclick=()=>{am=!am;$('lang').textContent=am?'EN':'አማ';render()};
+
+async function start(){
+  const {data:{session}}=await db.auth.getSession();
+  if(!session){me=null;return render()}
+  const {data}=await db.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
+  me=data||{approved:false};me.isOwner=session.user.email.toLowerCase()==='zeki6king@gmail.com';render();
+}
+async function render(){
+  if(!me){nav.innerHTML='';app.innerHTML=`<div class="card"><input id="nm" placeholder="Full name (sign up only)"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button onclick="signin()">${t('signin')}</button><button class="alt" onclick="signup()">${t('signup')}</button></div>`;return}
+  if(!me.approved){nav.innerHTML='';app.innerHTML=`<div class="card">Waiting for the CEO to approve you.<br><button onclick="start()">Check again</button><button class="alt" onclick="signout()">${t('out')}</button></div>`;return}
+  const tabs=['news','tasks','add','cafes'].concat(me.isOwner?['team']:[]);
+  nav.innerHTML=tabs.map(k=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${t(k)}</button>`).join('');
+  await views[tab]();
+}
+function go(k){tab=k;render()}
+async function signin(){if(ok(await db.auth.signInWithPassword({email:val('em'),password:val('pw')})))start()}
+async function signup(){const r=await db.auth.signUp({email:val('em'),password:val('pw'),options:{data:{full_name:val('nm')},emailRedirectTo:location.href}});if(ok(r)){say('Check your email, then sign in.')}}
+async function signout(){await db.auth.signOut();me=null;render()}
+
+const views={
+async news(){
+  const [a,c,p]=await Promise.all([db.from('announcements').select('*').order('created_at',{ascending:false}).limit(30),db.from('comments').select('*').order('created_at'),db.from('profiles').select('id,full_name')]);
+  if(!ok(a))return;
+  const who=x=>x.author_name||(p.data||[]).find(u=>u.id===x.user_id)?.full_name||'Member';
+  app.innerHTML=(boss()?`<div class="card"><input id="at" placeholder="Announcement title"><textarea id="ab" placeholder="Message"></textarea><label><input type="checkbox" id="ac" checked> Allow comments</label><br><button onclick="post()">${t('post')}</button></div>`:'')+
+  (a.data.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><small>${new Date(x.created_at).toLocaleString()}</small><p>${esc(x.body)}</p>${(c.data||[]).filter(m=>m.announcement_id===x.id).map(m=>`<p><small>${esc(who(m))}:</small> ${esc(m.body)}</p>`).join('')}${x.comments_enabled?`<input id="c${x.id}" placeholder="${t('comment')}"><button onclick="comment('${x.id}')">${t('send')}</button>`:''}</div>`).join('')||'<div class="card">No announcements yet.</div>')+
+  `<button class="alt" onclick="signout()">${t('out')}</button>`;
+},
+async tasks(){
+  const r=await db.from('tasks').select('*').order('created_at',{ascending:false});if(!ok(r))return;
+  app.innerHTML=(boss()?`<div class="card"><input id="tt" placeholder="Task title"><textarea id="td" placeholder="Details"></textarea><input type="date" id="tdue"><button onclick="addTask()">${t('post')}</button></div>`:'')+
+  (r.data.map(x=>`<div class="card"><h3>${x.status==='open'?'⬜':'✅'} ${esc(x.title)}</h3><small>${x.due_date?'Due '+esc(x.due_date):''}</small><p>${esc(x.description)}</p>${boss()&&x.status==='open'?`<button onclick="closeTask('${x.id}')">Mark done</button>`:''}</div>`).join('')||'<div class="card">No tasks yet.</div>');
+},
+async add(){
+  app.innerHTML=`<div class="card"><h3>${t('add')}</h3><input id="ln" placeholder="Cafe name"><input id="lp" placeholder="Phone" inputmode="tel"><input id="la" placeholder="Address"><textarea id="ld" rows="4" placeholder="Hours, colors, menu notes"></textarea><small>Menu photos / የሜኑ ፎቶዎች</small><input id="lf" type="file" accept="image/*" multiple><button id="lb" onclick="addLead()">${t('send')}</button></div>`;
+},
+async cafes(){
+  const r=await db.from('leads').select('*').order('created_at',{ascending:false});if(!ok(r))return;
+  window.leads=r.data;
+  app.innerHTML=`<input id="q" placeholder="🔎 Search cafe" oninput="list()"><div id="list"></div>`;list();
+},
+async team(){
+  const [p,b]=await Promise.all([db.from('profiles').select('*').order('created_at'),db.from('bot_users').select('*').order('created_at')]);if(!ok(p))return;
+  const opts=(cur)=>['','manager','sales','team'].map(r=>`<option value="${r}" ${r===cur?'selected':''}>${r||'choose role'}</option>`).join('');
+  app.innerHTML='<h3>Website accounts</h3>'+p.data.map(u=>`<div class="card"><b>${esc(u.full_name)}</b> <small>${u.approved?'approved':'waiting'} · ${esc(u.title||u.role)}</small>${u.id===me.id?'':`<select onchange="setRole('${u.id}',this.value)">${opts(u.title)}</select>`}</div>`).join('')+
+  '<h3>Telegram bot</h3>'+((b.data||[]).map(u=>`<div class="card"><b>${esc(u.name)}</b> <small>${esc(u.role)}</small>${u.role==='ceo'?'':`<select onchange="setBot(${Number(u.chat_id)},this.value)">${opts(u.role)}</select>`}</div>`).join('')||'<div class="card">Nobody yet.</div>');
+}
+};
+async function post(){
+  if(!val('at'))return say('Add a title');
+  const r=await db.from('announcements').insert({title:val('at'),body:val('ab'),comments_enabled:$('ac').checked}).select().single();
+  if(!ok(r))return;
+  const s=await db.functions.invoke('bot?broadcast=1',{body:{id:r.data.id}});
+  say(s.error?'Saved, but Telegram did not send.':'Posted');render();
+}
+async function comment(id){const body=val('c'+id);if(body&&ok(await db.from('comments').insert({announcement_id:id,body})))render()}
+async function addTask(){if(!val('tt'))return say('Add a title');if(ok(await db.from('tasks').insert({title:val('tt'),description:val('td'),due_date:val('tdue')||null})))render()}
+async function closeTask(id){if(ok(await db.from('tasks').update({status:'done'}).eq('id',id)))render()}
+async function addLead(){
+  if(!val('ln'))return say('Add the cafe name');
+  const b=$('lb');b.disabled=true;say('Uploading…');
+  const photos=[],folder=me.id+'/'+Date.now();
+  for(const[f,i] of [...$('lf').files].map((f,i)=>[f,i])){
+    const path=`${folder}/${i}.${(f.name.split('.').pop()||'jpg').replace(/\W/g,'')}`;
+    const u=await db.storage.from('menus').upload(path,f);
+    if(!ok(u)){b.disabled=false;return}
+    photos.push(path);
+  }
+  const r=await db.from('leads').insert({name:val('ln'),phone:val('lp'),address:val('la'),details:val('ld'),photos,sender_name:me.full_name});
+  b.disabled=false;if(ok(r)){say('Sent to the CEO ✅');go('cafes')}
+}
+function list(){
+  const q=val('q').toLowerCase();
+  $('list').innerHTML=window.leads.filter(l=>l.name.toLowerCase().includes(q)).map(l=>`<div class="card"><h3>${esc(l.name)}</h3><small>${esc(l.status)} · ${esc(l.sender_name)}</small><p>${esc(l.phone)} · ${esc(l.address)}</p>${/^https?:\/\//.test(l.website_url||'')?`<a href="${esc(l.website_url)}" target="_blank" rel="noopener">Open website</a>`:''}${boss()?`<p>${esc(l.details)}</p><button onclick="copyC('${l.id}')">Copy for Claude</button><button class="alt" onclick="photos('${l.id}')">Photos (${l.photos.length})</button><div id="p${l.id}"></div><select id="s${l.id}">${['new','building','done','rejected'].map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join('')}</select><input id="u${l.id}" placeholder="Website link https://" value="${esc(l.website_url)}"><button onclick="saveLead('${l.id}')">Save</button>`:''}</div>`).join('')||'<div class="card">No cafes found.</div>';
+}
+async function copyC(id){
+  const l=window.leads.find(x=>x.id===id);
+  const s=`Build one self-contained index.html QR menu for this cafe (mobile-first, English + Amharic, prices in birr, order list, call button, printable QR poster). I am attaching the menu photos.\nName: ${l.name}\nPhone: ${l.phone||''}\nAddress: ${l.address||''}\nDetails: ${l.details||''}\nAt the bottom add: "Developed by Zaytan Inspirations", https://zaytan.site, Telegram @ZAYTANS, +251923231497.`;
+  try{await navigator.clipboard.writeText(s);say('Copied. Paste it to Claude.')}catch(e){prompt('Copy this',s)}
+}
+async function photos(id){
+  const l=window.leads.find(x=>x.id===id);if(!l.photos.length)return say('No photos');
+  const r=await db.storage.from('menus').createSignedUrls(l.photos,3600,{download:true});if(!ok(r))return;
+  $('p'+id).innerHTML=r.data.map((x,i)=>`<p><a href="${esc(x.signedUrl)}">⬇ Photo ${i+1}</a></p>`).join('');
+}
+async function saveLead(id){if(ok(await db.from('leads').update({status:$('s'+id).value,website_url:val('u'+id)||null}).eq('id',id))){say('Saved');render()}}
+async function setRole(id,r){if(r&&ok(await db.from('profiles').update({title:r,role:r==='manager'?'admin':'member',approved:true}).eq('id',id))){say('Saved');render()}}
+async function setBot(id,r){if(r&&ok(await db.from('bot_users').update({role:r}).eq('chat_id',id))){say('Saved');render()}}
+start();
+</script></body></html>
