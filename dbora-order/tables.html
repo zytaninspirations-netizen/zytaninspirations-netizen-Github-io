@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Table QR codes</title>
+<style>body{font-family:sans-serif;text-align:center;background:#fff;color:#000}#g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.c{border:1px dashed #999;padding:12px;break-inside:avoid}.c div{display:flex;justify-content:center}</style>
+<p>Open this page from your live website, then press Ctrl+P to print.</p><div id="g"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>for(let n=1;n<=15;n++){const c=document.createElement('div');c.className='c';c.innerHTML='<h2>Table '+n+'</h2><div></div><p>Scan to order</p>';g.append(c);new QRCode(c.querySelector('div'),{text:new URL('index.html?t='+n,location.href).href,width:160,height:160})}</script>
