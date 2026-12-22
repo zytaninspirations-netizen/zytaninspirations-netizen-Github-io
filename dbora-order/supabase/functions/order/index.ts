@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN") ?? "";
-const CASHIER = Deno.env.get("CASHIER_CHAT_ID") ?? "8190292040";
+const CASHIER = (Deno.env.get("CASHIER_CHAT_ID") || "8190292040").trim();
 const SELF = Deno.env.get("SUPABASE_URL") + "/functions/v1/order";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "GET,POST,OPTIONS" };
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
@@ -10,12 +10,21 @@ const tg = async (m: string, body: unknown) =>
 const secret = async () => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("hook:" + TOKEN)))].map(x => x.toString(16).padStart(2, "0")).join("");
 const btn = (text: string, data: string) => ({ inline_keyboard: [[{ text, callback_data: data }]] });
 let hooked = false;
+const hookUp = async () => (await tg("setWebhook", { url: SELF, secret_token: await secret(), allowed_updates: ["message", "callback_query"] })).ok;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method === "GET") {
     const id = new URL(req.url).searchParams.get("id");
-    if (!id) return json({ ok: true, token_set: !!TOKEN });
+    if (!id) {
+      if (!TOKEN) return json({ token_set: false });
+      const me = await tg("getMe", {});
+      if (!me.ok) return json({ token_set: true, token_works: false, reason: me.description });
+      const webhook = await hookUp();
+      const chat = await tg("getChat", { chat_id: CASHIER });
+      return json({ token_set: true, token_works: true, bot: "@" + me.result.username, webhook_set: webhook,
+        cashier_id_ends_with: CASHIER.slice(-4), cashier_reachable: chat.ok, reason: chat.ok ? null : chat.description });
+    }
     const { data } = await db.from("orders").select("status").eq("id", id).maybeSingle();
     return data ? json(data) : json({ error: "Not found" }, 404);
   }
@@ -27,6 +36,13 @@ Deno.serve(async (req) => {
   const hook = req.headers.get("x-telegram-bot-api-secret-token");
   if (hook) {
     if (hook !== await secret()) return json({ error: "Forbidden" }, 403);
+    const m = body.message;
+    if (m?.text?.startsWith("/start")) {
+      const match = String(m.chat.id) === CASHIER;
+      await tg("sendMessage", { chat_id: m.chat.id, text: `Your chat ID: ${m.chat.id}\n` +
+        (match ? "✅ This is the cashier chat. Orders will arrive here." : "❌ This is NOT the saved cashier ID. Save the number above as CASHIER_CHAT_ID in Supabase.") });
+      return json({ ok: true });
+    }
     const c = body.callback_query;
     if (!c || String(c.from.id) !== CASHIER) return json({ ok: true });
     const [status, id] = String(c.data).split(":");
@@ -55,7 +71,7 @@ Deno.serve(async (req) => {
   const { count } = await db.from("orders").select("id", { count: "exact", head: true }).eq("table_no", table).gte("created_at", since);
   if ((count ?? 0) >= 6) return json({ error: "Too many orders from this table. Please call the cashier." }, 429);
 
-  if (!hooked) hooked = (await tg("setWebhook", { url: SELF, secret_token: await secret(), allowed_updates: ["callback_query"] })).ok;
+  if (!hooked) hooked = await hookUp();
   const items = want.map(i => ({ n: i.n, q: i.q, p: price.get(i.n)! }));
   const total = items.reduce((s, i) => s + i.p * i.q, 0);
   const note = String(body.note ?? "").slice(0, 200);
