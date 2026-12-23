@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shegye Buna – Menu · ሸግዬ ቡና</title>
-<meta name="description" content="Shegye Buna coffee house menu in Amharic and English. Tea, coffee, iced coffee, juice, smoothie and mojito with prices in ETB.">
+<meta name="description" content="Shegye Buna coffee house menu in Amharic and English. Tea, coffee, iced coffee, juice, smoothie, mojito and food with prices in ETB.">
 <meta name="theme-color" content="#1a0e07">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+Ethiopic:wght@600;800&family=Noto+Sans+Ethiopic:wght@400;700&family=Caveat:wght@600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -109,7 +109,7 @@ footer p{margin:7px 0}footer a{color:var(--gold);font-weight:700;text-underline-
 <h3>ደንበኞቻችን እናመሰግናለን</h3><p>Our wall is written by you. Thank you to every guest whose name and words decorate Shegye Buna.</p></section>
 <section class="credit"><div class="say"><h3>አስተያየት · Comment</h3>
 <input id="cn" placeholder="ስም · Your name" aria-label="Your name"><textarea id="ct" rows="4" placeholder="አስተያየትዎ · Your comment" aria-label="Your comment"></textarea>
-<button class="btn gd" id="send">በዋትስአፕ ላክ · Send on WhatsApp</button><p id="ce" role="status"></p></div></section>
+<button class="btn gd" id="send">በቴሌግራም ላክ · Send on Telegram</button><p id="ce" role="status"></p></div></section>
 <footer>
 <p>Prices in ETB · ዋጋው በብር</p>
 <p>Powered by <a href="https://zaytan.site" target="_blank" rel="noopener">Zaytan Inspirations</a></p>
@@ -146,7 +146,8 @@ var CATS=[
 {id:"juice",t:"Juice",a:"ጁስ",i:[["አቮካዶ","Avocado",250],["ማንጎ","Mango",250],["ፓፓያ","Papaya",200],["ስፕሪስ","Sprice Juice",250]]},
 {id:"smoothie",t:"Smoothie",a:"ስሙዚ",i:[["ባናና ስሙዚ","Banana Smoothie",300],["ቫኒላ ስሙዚ","Vanilla Smoothie",300],["ቸኮሌት ስሙዚ","Chocolate Smoothie",300],["ተልባ ስሙዚ","Flaxseed Smoothie",300]]},
 {id:"mojito",t:"Mojito",a:"ሞጂቶ",i:[["ሲናመን ሞጂቶ","Cinnamon Mojito",200],["ፉሌቨር ሞጂቶ","Flavored Mojito",200],["እስትሮበሪ ሞጂቶ","Strawberry Mojito",200]]},
-{id:"other",t:"Soft Drink & Water",a:"ለስላሳ እና ውሃ",i:[["ለስላሳ","Soft Drink",90],["ውሃ","Water",50]]}];
+{id:"other",t:"Soft Drink & Water",a:"ለስላሳ እና ውሃ",i:[["ለስላሳ","Soft Drink",90],["ውሃ","Water",50]]},
+{id:"food",t:"Food",a:"ምግብ",i:[["የጾም ስፔሻል ፉል","Special Fasting Ful",350],["የፍስክ ስፔሻል ፉል","Special Non-Fasting Ful",400],["ካንበሳ 3 ፍሩ","Kanbesa 3 Fru",120],["ፈጣ","Fata",200],["ስፔሻል ፈጣ","Special Fata",300],["ጨጨብሳ","Chechebsa",300],["ስፔሻል ጨጨብሳ (በቅቤ)","Special Chechebsa with Butter",350],["ችብስ","Chibs",300],["እንቁላል በስጋ","Eggs with Meat",400],["እንቁላል ሳንድዊች","Egg Sandwich",250],["እንቁላል ፍርፍር","Enkulal Firfir",300],["ጭቅና ጥብስ","Chikina Tibs",600],["ጥብስ ፍርፍር","Tibs Firfir",500],["ነጣ ፍርፍር","Neta Firfir",500],["ሽሮ በቅቤ","Shiro with Butter",300],["ቦዘና ሽሮ","Bozena Shiro",350],["ሽሮ","Shiro",250],["ተጋምሶ","Tegamino",300],["የጾም ፍርፍር","Fasting Firfir",300],["ድርቆሽ ፍርፍር","Dirkosh Firfir",300],["የጾም ስፔሻል ፍርፍር","Special Fasting Firfir",350],["የፍስክ ስፔሻል ፍርፍር","Special Non-Fasting Firfir",350],["ነፍሮ","Nefro",400],["የጾም አትክልት","Fasting Vegetables",300],["ፓስታ በአትክልት","Pasta with Vegetables",350],["ፓስታ በቲማቲም","Pasta with Tomato",300],["ቲማቲም ለብለብ","Tomato Lebeleb",300],["ቂጣ","Kitta",30],["ዳቦ","Bread",30],["እንጀራ","Injera",30]]}];
 var NAMES=["ሸገር ቡና","መርካቶ","ዋንጌት","ቃሊቲ","ደርጃ","ሃያሁለት","ሸሮ ሜዳ","ቦሌ","መካኒሳ","ፍና አየር ጤና","አስማሜ","አያት","ተስፋሁን","ቀበና","ሱራፌል","ፈረንሳይ","እስክንድር","አለም ባንክ","ቡና ጥናት ሰድስት","ቃዋ ተቃዋ","ገርጂ","ገበያው","አቃቂ","ወሎ ሰፈር","አክሱም","አረቢና","ሲኒ","ኤርሚ","አዲስ ገበያ","ጉዲ","ማክያቶ","ሞና","ጀበና","ኪሎ","ተስፋ","ማሙሽ","ሚጣ","ቤሌ"];
 
 /* ---------- Google Sheet ---------- */
@@ -183,8 +184,15 @@ function buildWall(names){
     s.className="nm";s.textContent=names[n++%names.length];
     s.style.cssText="left:"+(col*(100/cols)+2+((r*37+li*11)%12))+"%;top:"+(copy*H+(r+li*.33)*H/L.rows)+"px;font-size:"+(L.s[0]+(r%3)/2*(L.s[1]-L.s[0]))+"px;opacity:"+L.a+";transform:rotate("+((r*53%11)-5)+"deg)";
     d.appendChild(s)}}
+  if(!li)addFarNames(d,L);
   next+=L.rows;wall.appendChild(d);lays.push([d,L.k])});
  scrollWall()}
+/* always shown, small and far back, spread apart */
+function addFarNames(d,L){
+ ["Zaytan","Zeki","Yakob","Teddros"].forEach(function(t,i){for(var copy=0;copy<2;copy++){var s=document.createElement("span");
+  s.className="nm";s.textContent=t;
+  s.style.cssText="left:"+[8,68,22,56][i]+"%;top:"+(copy*H+(i*3+1.5)*H/L.rows)+"px;font-size:16px;opacity:"+L.a+";transform:rotate("+[-4,3,4,-3][i]+"deg)";
+  d.appendChild(s)}})}
 function scrollWall(){if(!reduce)lays.forEach(function(l){l[0].style.transform="translate3d(0,"+(-((scrollY*l[1])%H))+"px,0)"})}
 
 /* falling beans */
@@ -238,7 +246,7 @@ $("clr").onclick=function(){cart={};render()};
 $("sw").onclick=function(){render();$("sheet").className="ov";$("waiter").className="ov show"};
 $("wc").onclick=function(){$("waiter").className="ov"};$("tbl").oninput=render;
 $("send").onclick=function(){var t=$("ct").value.trim(),n=$("cn").value.trim();if(!t){$("ce").textContent="አስተያየትዎን ይጻፉ · Please write your comment first";return}
- $("ce").textContent="";location.href="https://wa.me/251928872727?text="+encodeURIComponent("Shegye Buna comment"+(n?"\nName: "+n:"")+"\n"+t)};
+ $("ce").textContent="";location.href="https://t.me/+251928872727?text="+encodeURIComponent("Shegye Buna comment"+(n?"\nName: "+n:"")+"\n"+t)};
 
 /* ---------- steam (fades out before every canvas edge, so no box shows) ---------- */
 var steams=[];
