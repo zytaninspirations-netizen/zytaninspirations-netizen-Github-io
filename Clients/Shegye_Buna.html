@@ -129,10 +129,10 @@ footer p{margin:7px 0}footer a{color:var(--gold);font-weight:700;text-underline-
 
 <script>
 /* =====================================================================
-   PRICE UPDATES: paste your published Google Sheet CSV link between the quotes.
-   Google Sheets > File > Share > Publish to web > "Menu" tab > CSV > Publish
+   PRICE UPDATES: edit the "Menu" tab of the Google Sheet, then reload this page.
+   The sheet must stay shared as "Anyone with the link: Viewer".
    ===================================================================== */
-var SHEET_URL="https://docs.google.com/spreadsheets/d/1yNeVdvCmJg5Bl7xOueWy5hMW7qb8TcYrAhv1WK6jlcs/edit?usp=sharing";
+var SHEET_URL="https://docs.google.com/spreadsheets/d/1yNeVdvCmJg5Bl7xOueWy5hMW7qb8TcYrAhv1WK6jlcs/gviz/tq?tqx=out:csv&headers=1&sheet=Menu";
 
 var $=function(i){return document.getElementById(i)},reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 $("yr").textContent=Math.max(2026,new Date().getFullYear());
