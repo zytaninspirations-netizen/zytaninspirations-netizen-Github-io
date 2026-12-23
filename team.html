@@ -1,40 +1,80 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zaytan Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600&family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0d0f;--card:#17171b;--line:#2c2c33;--gold:#f5c542;--txt:#f4f1ea;--mut:#a29e95}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#221d0e,var(--bg) 40%);min-height:100vh;color:var(--txt);font:16px/1.5 system-ui,"Noto Sans Ethiopic",sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}h1{font-size:19px;margin:0;color:var(--gold)}
-main{max-width:640px;margin:auto;padding:0 14px 100px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
-input,textarea,select{width:100%;padding:12px;margin:5px 0;background:#0f0f12;color:var(--txt);border:1px solid var(--line);border-radius:12px;font:inherit}
+:root{--bg:#04101c;--panel:#0a1d2fcc;--line:#1c4866;--arc:#4fe3ff;--gold:#ffc857;--txt:#e8f7ff;--mut:#87a9c0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--txt);font:16px/1.5 Outfit,"Noto Sans Ethiopic",system-ui,sans-serif;background:linear-gradient(#4fe3ff0a 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,#4fe3ff0a 1px,transparent 1px) 0 0/34px 34px,radial-gradient(circle at 50% -10%,#0d3b5c,var(--bg) 60%) fixed}
+h1,h2,h3,.num{font-family:"Chakra Petch","Noto Sans Ethiopic",sans-serif;margin:0}h1{font-size:18px}h2{font-size:22px}h3{font-size:17px}
+header{display:flex;gap:10px;align-items:center;padding:12px 16px;max-width:1040px;margin:auto}header h1{flex:1}
+.core{width:36px;height:36px;border-radius:50%;border:2px dashed var(--arc);display:grid;place-items:center;animation:spin 14s linear infinite}
+.core:after{content:"";width:16px;height:16px;border-radius:50%;background:var(--arc);box-shadow:0 0 18px 5px #4fe3ff88}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.core{animation:none}}
+main{max-width:1040px;margin:auto;padding:0 14px 110px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;min-width:0}
+.narrow{max-width:520px;margin:12px auto}
+input,textarea,select{width:100%;padding:12px;margin:5px 0;background:#061523;color:var(--txt);border:1px solid var(--line);border-radius:10px;font:inherit}
 input[type=checkbox]{width:auto}
-button{background:var(--gold);color:#14110a;border:0;border-radius:12px;padding:11px 15px;font:600 15px inherit;margin:4px 4px 0 0;cursor:pointer}
-button.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#111114;border-top:1px solid var(--line)}
-nav button{flex:1;background:none;color:var(--mut);border-radius:0;margin:0;padding:14px 2px;font-size:12px}nav button.on{color:var(--gold)}
-small{color:var(--mut)}h3{margin:0 0 4px}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}a{color:var(--gold)}
-#msg{position:fixed;top:10px;left:16px;right:16px;background:var(--gold);color:#000;padding:12px;border-radius:12px;display:none;z-index:9}
+button,.btn{display:inline-block;background:var(--arc);color:#03131f;border:1px solid var(--arc);border-radius:10px;padding:9px 14px;font:600 14px Outfit,"Noto Sans Ethiopic",sans-serif;margin:4px 4px 0 0;cursor:pointer;text-decoration:none}
+.alt{background:transparent;color:var(--arc);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(600px,calc(100% - 16px));display:flex;background:#071a2bf2;border:1px solid var(--line);border-radius:18px;padding:5px;z-index:5}
+nav:empty{display:none}nav button{flex:1;background:none;border:0;color:var(--mut);margin:0;padding:10px 2px;font-size:12px}nav button.on{color:var(--arc);background:#4fe3ff1c}
+small{color:var(--mut)}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}a{color:var(--arc)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}.grid .card{margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stats button{background:var(--panel);color:var(--mut);border-color:var(--line);text-align:left;padding:14px;margin:0}
+.num{display:block;font-size:34px;color:var(--gold)}
+.shot{position:relative;height:230px;border-radius:12px;overflow:hidden;background:#061523;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);margin-bottom:10px;cursor:pointer;container-type:inline-size}
+.shot iframe{position:absolute;top:0;left:0;width:390px;height:700px;border:0;transform-origin:0 0;transform:scale(.68);transform:scale(tan(atan2(100cqw,390px)));pointer-events:none;background:#fff}
+.shot span{position:absolute;bottom:8px;right:8px;background:#04101ce6;color:var(--arc);padding:4px 10px;border-radius:8px;font-size:13px}
+.tag{float:right;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--gold)}.late{border-color:var(--gold)}
+#view{position:fixed;inset:0;background:#020912f5;z-index:8;display:none;flex-direction:column;align-items:center;padding:10px}
+#view iframe{flex:1;width:min(390px,100%);border:1px solid var(--line);border-radius:18px;background:#fff;margin-top:10px}#view.wide iframe{width:100%}
+#msg{position:fixed;top:10px;left:16px;right:16px;background:var(--gold);color:#04101c;padding:12px;border-radius:12px;display:none;z-index:9}
 </style></head><body>
-<div id="msg"></div>
-<header><h1>👑 Zaytan Command Center</h1><button class="alt" id="lang">አማ</button></header>
+<div id="msg" role="status"></div>
+<header><div class="core"></div><h1>Zaytan Command Center</h1><button class="alt" id="mic" title="Voice command">🎙</button><button class="alt" id="lang">አማ</button></header>
 <main id="app">Loading…</main><nav id="nav"></nav>
+<div id="view"><div><button id="vp">Phone</button><button class="alt" id="vw">Full width</button><a class="btn alt" id="vo" target="_blank" rel="noopener">Open in new tab</a><button class="alt" id="vx">Close</button></div><iframe id="vf" title="Cafe website"></iframe></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const URL_="https://wcmtlhqsbrebsvnwkwih.supabase.co",KEY="sb_publishable_41DAcW2wBkJK_JM9rVu_eQ_nzMnJnWC";
 const app=document.getElementById('app'),nav=document.getElementById('nav');
 if(!window.supabase){app.textContent="Could not load. Check your internet and refresh.";throw 0}
 const db=supabase.createClient(URL_,KEY);
-let me=null,tab='news',am=false;
-const AM={news:'ዜና',tasks:'ስራዎች',add:'አዲስ ካፌ',cafes:'ካፌዎች',team:'ቡድን',post:'ለጥፍ',send:'ላክ',signin:'ግባ',signup:'ተመዝገብ',comment:'አስተያየት',out:'ውጣ'};
-const EN={news:'News',tasks:'Tasks',add:'New cafe',cafes:'Cafes',team:'Team',post:'Post',send:'Send',signin:'Sign in',signup:'Sign up',comment:'Comment',out:'Sign out'};
+let me=null,tab='home',am=false,filter='all',find='';
+const AM={home:'መነሻ',news:'ዜና',tasks:'ስራዎች',add:'አዲስ ካፌ',cafes:'ካፌዎች',team:'ቡድን',post:'ለጥፍ',send:'ላክ',signin:'ግባ',signup:'ተመዝገብ',comment:'አስተያየት',out:'ውጣ'};
+const EN={home:'Home',news:'News',tasks:'Tasks',add:'New cafe',cafes:'Cafes',team:'Team',post:'Post',send:'Send',signin:'Sign in',signup:'Sign up',comment:'Comment',out:'Sign out'};
 const t=k=>(am?AM:EN)[k];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id),val=id=>$(id).value.trim();
 function say(s){const m=$('msg');m.textContent=s;m.style.display='block';setTimeout(()=>m.style.display='none',3500)}
 const ok=r=>{if(r.error){say(r.error.message);return false}return true};
 const boss=()=>me&&me.role==='admin';
+const web=l=>/^https?:\/\//.test(l.website_url||'')?l.website_url:'';
+const box=u=>{let same=true;try{same=new URL(u).origin===location.origin}catch(e){}return 'allow-scripts allow-forms allow-popups'+(same?'':' allow-same-origin')};
 $('lang').onclick=()=>{am=!am;$('lang').textContent=am?'EN':'አማ';render()};
+
+function openSite(id){const u=web(window.leads.find(x=>x.id==id));if(!u)return;const f=$('vf');f.setAttribute('sandbox',box(u));f.src=u;$('vo').href=u;$('view').style.display='flex'}
+$('vx').onclick=()=>{$('view').style.display='none';$('vf').src='about:blank'};
+$('vp').onclick=()=>$('view').classList.remove('wide');
+$('vw').onclick=()=>$('view').classList.add('wide');
+addEventListener('keydown',e=>{if(e.key==='Escape')$('vx').click()});
+
+$('mic').onclick=()=>{
+  const S=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!S)return say('Voice works in Chrome. Use the menu below.');
+  if(!me?.approved)return say('Sign in first');
+  const r=new S();r.lang='en-US';
+  r.onresult=e=>{const w=e.results[0][0].transcript.toLowerCase().replace(/[.?!]/g,'');
+    const k=['home','news','task','new cafe','cafe','team'].find(x=>w.includes(x));
+    if(w.startsWith('find ')){find=w.slice(5);filter='all';go('cafes')}
+    else if(k&&(k!=='team'||me.isOwner))go({task:'tasks','new cafe':'add',cafe:'cafes'}[k]||k);
+    else say('Try: tasks, cafes, news or "find" and a cafe name')};
+  r.onerror=()=>say('I could not hear you. Try again.');
+  r.start();say('Listening…');
+};
 
 async function start(){
   const {data:{session}}=await db.auth.getSession();
@@ -43,46 +83,69 @@ async function start(){
   me=data||{approved:false};me.isOwner=session.user.email.toLowerCase()==='zeki6king@gmail.com';render();
 }
 async function render(){
-  if(!me){nav.innerHTML='';app.innerHTML=`<div class="card"><input id="nm" placeholder="Full name (sign up only)"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button onclick="signin()">${t('signin')}</button><button class="alt" onclick="signup()">${t('signup')}</button></div>`;return}
-  if(!me.approved){nav.innerHTML='';app.innerHTML=`<div class="card">Waiting for the CEO to approve you.<br><button onclick="start()">Check again</button><button class="alt" onclick="signout()">${t('out')}</button></div>`;return}
-  const tabs=['news','tasks','add','cafes'].concat(me.isOwner?['team']:[]);
+  if(!me){nav.innerHTML='';app.innerHTML=`<div class="card narrow"><h2>Welcome back</h2><input id="nm" placeholder="Full name (sign up only)"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')signin()"><button onclick="signin()">${t('signin')}</button><button class="alt" onclick="signup()">${t('signup')}</button></div>`;return}
+  if(!me.approved){nav.innerHTML='';app.innerHTML=`<div class="card narrow">Waiting for the CEO to approve you.<br><button onclick="start()">Check again</button><button class="alt" onclick="signout()">${t('out')}</button></div>`;return}
+  const tabs=['home','news','tasks','add','cafes'].concat(me.isOwner?['team']:[]);
   nav.innerHTML=tabs.map(k=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${t(k)}</button>`).join('');
   await views[tab]();
 }
 function go(k){tab=k;render()}
 async function signin(){if(ok(await db.auth.signInWithPassword({email:val('em'),password:val('pw')})))start()}
-async function signup(){const r=await db.auth.signUp({email:val('em'),password:val('pw'),options:{data:{full_name:val('nm')},emailRedirectTo:location.href}});if(ok(r)){say('Check your email, then sign in.')}}
-async function signout(){await db.auth.signOut();me=null;render()}
+async function signup(){const r=await db.auth.signUp({email:val('em'),password:val('pw'),options:{data:{full_name:val('nm')},emailRedirectTo:location.href}});if(ok(r))say('Check your email, then sign in.')}
+async function signout(){await db.auth.signOut();me=null;tab='home';render()}
 
 const views={
+async home(){
+  const [l,k,a]=await Promise.all([db.from('leads').select('*').order('created_at',{ascending:false}),db.from('tasks').select('*'),db.from('announcements').select('*').order('created_at',{ascending:false}).limit(1)]);
+  if(!ok(l)||!ok(k)||tab!=='home')return;
+  window.leads=l.data;
+  const h=new Date().getHours(),n=a.data?.[0];
+  const stat=(v,s,to,f)=>`<button onclick="filter='${f||'all'}';find='';go('${to}')"><span class="num">${v}</span>${s}</button>`;
+  app.innerHTML=`<div class="card"><h2>${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}, ${esc((me.full_name||'').split(' ')[0])}</h2><small>${new Date().toDateString()}</small></div>
+  <div class="stats">${stat(l.data.length,'All cafes','cafes')}${stat(l.data.filter(x=>x.status==='new').length,'New requests','cafes','new')}${stat(l.data.filter(x=>x.status==='building').length,'Being built','cafes','building')}${stat(k.data.filter(x=>x.status==='open').length,'Open tasks','tasks')}</div>
+  ${n?`<div class="card"><small>Latest news</small><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></div>`:''}
+  <h3>Latest websites</h3><div class="grid">${l.data.filter(web).slice(0,3).map(card).join('')||'<div class="card">No websites yet. Add a website link to a cafe and it appears here.</div>'}</div>
+  <button class="alt" onclick="signout()">${t('out')}</button>`;
+},
 async news(){
   const [a,c,p]=await Promise.all([db.from('announcements').select('*').order('created_at',{ascending:false}).limit(30),db.from('comments').select('*').order('created_at'),db.from('profiles').select('id,full_name')]);
-  if(!ok(a))return;
+  if(!ok(a)||tab!=='news')return;
   const who=x=>x.author_name||(p.data||[]).find(u=>u.id===x.user_id)?.full_name||'Member';
   app.innerHTML=(boss()?`<div class="card"><input id="at" placeholder="Announcement title"><textarea id="ab" placeholder="Message"></textarea><label><input type="checkbox" id="ac" checked> Allow comments</label><br><button onclick="post()">${t('post')}</button></div>`:'')+
-  (a.data.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><small>${new Date(x.created_at).toLocaleString()}</small><p>${esc(x.body)}</p>${(c.data||[]).filter(m=>m.announcement_id===x.id).map(m=>`<p><small>${esc(who(m))}:</small> ${esc(m.body)}</p>`).join('')}${x.comments_enabled?`<input id="c${x.id}" placeholder="${t('comment')}"><button onclick="comment('${x.id}')">${t('send')}</button>`:''}</div>`).join('')||'<div class="card">No announcements yet.</div>')+
-  `<button class="alt" onclick="signout()">${t('out')}</button>`;
+  (a.data.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><small>${new Date(x.created_at).toLocaleString()}</small><p>${esc(x.body)}</p>${(c.data||[]).filter(m=>m.announcement_id===x.id).map(m=>`<p><small>${esc(who(m))}:</small> ${esc(m.body)}</p>`).join('')}${x.comments_enabled?`<input id="c${x.id}" placeholder="${t('comment')}"><button onclick="comment('${x.id}')">${t('send')}</button>`:''}</div>`).join('')||'<div class="card">No announcements yet.</div>');
 },
 async tasks(){
-  const r=await db.from('tasks').select('*').order('created_at',{ascending:false});if(!ok(r))return;
+  const r=await db.from('tasks').select('*').order('created_at',{ascending:false});if(!ok(r)||tab!=='tasks')return;
+  const today=new Date().toLocaleDateString('en-CA');
   app.innerHTML=(boss()?`<div class="card"><input id="tt" placeholder="Task title"><textarea id="td" placeholder="Details"></textarea><input type="date" id="tdue"><button onclick="addTask()">${t('post')}</button></div>`:'')+
-  (r.data.map(x=>`<div class="card"><h3>${x.status==='open'?'⬜':'✅'} ${esc(x.title)}</h3><small>${x.due_date?'Due '+esc(x.due_date):''}</small><p>${esc(x.description)}</p>${boss()&&x.status==='open'?`<button onclick="closeTask('${x.id}')">Mark done</button>`:''}</div>`).join('')||'<div class="card">No tasks yet.</div>');
+  '<div class="grid">'+(r.data.sort((a,b)=>(a.status!=='open')-(b.status!=='open')).map(x=>{const late=x.status==='open'&&x.due_date&&x.due_date<today;return `<div class="card ${late?'late':''}"><h3>${x.status==='open'?'⬜':'✅'} ${esc(x.title)}</h3><small>${x.due_date?(late?'⚠ Overdue ':'Due ')+esc(x.due_date):''}</small><p>${esc(x.description)}</p>${boss()&&x.status==='open'?`<button onclick="closeTask('${x.id}')">Mark done</button>`:''}</div>`}).join('')||'<div class="card">No tasks yet.</div>')+'</div>';
 },
 async add(){
-  app.innerHTML=`<div class="card"><h3>${t('add')}</h3><input id="ln" placeholder="Cafe name"><input id="lp" placeholder="Phone" inputmode="tel"><input id="la" placeholder="Address"><textarea id="ld" rows="4" placeholder="Hours, colors, menu notes"></textarea><small>Menu photos / የሜኑ ፎቶዎች</small><input id="lf" type="file" accept="image/*" multiple><button id="lb" onclick="addLead()">${t('send')}</button></div>`;
+  app.innerHTML=`<div class="card narrow"><h2>${t('add')}</h2><input id="ln" placeholder="Cafe name"><input id="lp" placeholder="Phone" inputmode="tel"><input id="la" placeholder="Address"><textarea id="ld" rows="4" placeholder="Hours, colors, menu notes"></textarea><small>Menu photos / የሜኑ ፎቶዎች</small><input id="lf" type="file" accept="image/*" multiple><button id="lb" onclick="addLead()">${t('send')}</button></div>`;
 },
 async cafes(){
-  const r=await db.from('leads').select('*').order('created_at',{ascending:false});if(!ok(r))return;
+  const r=await db.from('leads').select('*').order('created_at',{ascending:false});if(!ok(r)||tab!=='cafes')return;
   window.leads=r.data;
-  app.innerHTML=`<input id="q" placeholder="🔎 Search cafe" oninput="list()"><div id="list"></div>`;list();
+  app.innerHTML=`<input id="q" placeholder="🔎 Search cafe" value="${esc(find)}" oninput="find=this.value;list()"><div>${['all','new','building','done','rejected'].map(s=>`<button class="${s===filter?'':'alt'}" onclick="filter='${s}';go('cafes')">${s}</button>`).join('')}</div><p></p><div id="list" class="grid"></div>`;list();
 },
 async team(){
-  const [p,b]=await Promise.all([db.from('profiles').select('*').order('created_at'),db.from('bot_users').select('*').order('created_at')]);if(!ok(p))return;
-  const opts=(cur)=>['','manager','sales','team'].map(r=>`<option value="${r}" ${r===cur?'selected':''}>${r||'choose role'}</option>`).join('');
-  app.innerHTML='<h3>Website accounts</h3>'+p.data.map(u=>`<div class="card"><b>${esc(u.full_name)}</b> <small>${u.approved?'approved':'waiting'} · ${esc(u.title||u.role)}</small>${u.id===me.id?'':`<select onchange="setRole('${u.id}',this.value)">${opts(u.title)}</select>`}</div>`).join('')+
-  '<h3>Telegram bot</h3>'+((b.data||[]).map(u=>`<div class="card"><b>${esc(u.name)}</b> <small>${esc(u.role)}</small>${u.role==='ceo'?'':`<select onchange="setBot(${Number(u.chat_id)},this.value)">${opts(u.role)}</select>`}</div>`).join('')||'<div class="card">Nobody yet.</div>');
+  const [p,b]=await Promise.all([db.from('profiles').select('*').order('created_at'),db.from('bot_users').select('*').order('created_at')]);if(!ok(p)||tab!=='team')return;
+  const opts=cur=>['','manager','sales','team'].map(r=>`<option value="${r}" ${r===cur?'selected':''}>${r||'choose role'}</option>`).join('');
+  app.innerHTML='<h3>Website accounts</h3><div class="grid">'+p.data.map(u=>`<div class="card"><b>${esc(u.full_name)}</b><br><small>${u.approved?'approved':'waiting'}, ${esc(u.title||u.role)}</small>${u.id===me.id?'':`<select onchange="setRole('${u.id}',this.value)">${opts(u.title)}</select>`}</div>`).join('')+
+  '</div><p></p><h3>Telegram bot</h3><div class="grid">'+((b.data||[]).map(u=>`<div class="card"><b>${esc(u.name)}</b> <small>${esc(u.role)}</small>${u.role==='ceo'?'':`<select onchange="setBot(${Number(u.chat_id)},this.value)">${opts(u.role)}</select>`}</div>`).join('')||'<div class="card">Nobody yet.</div>')+'</div>';
 }
 };
+function card(l){
+  const u=web(l);
+  return `<div class="card">${u?`<div class="shot" role="button" tabindex="0" onclick="openSite('${l.id}')" onkeydown="if(event.key==='Enter')openSite('${l.id}')"><iframe src="${esc(u)}" sandbox="${box(u)}" loading="lazy" tabindex="-1" scrolling="no" title="${esc(l.name)}"></iframe><span>Tap to open</span></div>`:'<div class="shot" style="cursor:default">No website yet</div>'}
+  <span class="tag">${esc(l.status)}</span><h3>${esc(l.name)}</h3><small>Sent by ${esc(l.sender_name)}</small><p>${esc(l.phone)}<br>${esc(l.address)}</p>
+  ${l.phone?`<a class="btn alt" href="tel:${esc(l.phone)}">Call</a>`:''}${u?`<button class="alt" onclick="copyText('${l.id}')">Copy link</button>`:''}
+  ${boss()&&tab==='cafes'?`<details><summary>Manage</summary><p>${esc(l.details)}</p><button onclick="copyC('${l.id}')">Copy for Claude</button><button class="alt" onclick="photos('${l.id}')">Photos (${(l.photos||[]).length})</button><div id="p${l.id}"></div><select id="s${l.id}">${['new','building','done','rejected'].map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join('')}</select><input id="u${l.id}" placeholder="Website link https://" value="${esc(l.website_url)}"><button onclick="saveLead('${l.id}')">Save</button></details>`:''}</div>`;
+}
+function list(){
+  const q=find.toLowerCase();
+  $('list').innerHTML=window.leads.filter(l=>(filter==='all'||l.status===filter)&&String(l.name).toLowerCase().includes(q)).map(card).join('')||'<div class="card">No cafes found.</div>';
+}
 async function post(){
   if(!val('at'))return say('Add a title');
   const r=await db.from('announcements').insert({title:val('at'),body:val('ab'),comments_enabled:$('ac').checked}).select().single();
@@ -104,19 +167,16 @@ async function addLead(){
     photos.push(path);
   }
   const r=await db.from('leads').insert({name:val('ln'),phone:val('lp'),address:val('la'),details:val('ld'),photos,sender_name:me.full_name});
-  b.disabled=false;if(ok(r)){say('Sent to the CEO ✅');go('cafes')}
+  b.disabled=false;if(ok(r)){say('Sent to the CEO ✅');filter='all';find='';go('cafes')}
 }
-function list(){
-  const q=val('q').toLowerCase();
-  $('list').innerHTML=window.leads.filter(l=>l.name.toLowerCase().includes(q)).map(l=>`<div class="card"><h3>${esc(l.name)}</h3><small>${esc(l.status)} · ${esc(l.sender_name)}</small><p>${esc(l.phone)} · ${esc(l.address)}</p>${/^https?:\/\//.test(l.website_url||'')?`<a href="${esc(l.website_url)}" target="_blank" rel="noopener">Open website</a>`:''}${boss()?`<p>${esc(l.details)}</p><button onclick="copyC('${l.id}')">Copy for Claude</button><button class="alt" onclick="photos('${l.id}')">Photos (${l.photos.length})</button><div id="p${l.id}"></div><select id="s${l.id}">${['new','building','done','rejected'].map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join('')}</select><input id="u${l.id}" placeholder="Website link https://" value="${esc(l.website_url)}"><button onclick="saveLead('${l.id}')">Save</button>`:''}</div>`).join('')||'<div class="card">No cafes found.</div>';
-}
-async function copyC(id){
-  const l=window.leads.find(x=>x.id===id);
-  const s=`Build one self-contained index.html QR menu for this cafe (mobile-first, English + Amharic, prices in birr, order list, call button, printable QR poster). I am attaching the menu photos.\nName: ${l.name}\nPhone: ${l.phone||''}\nAddress: ${l.address||''}\nDetails: ${l.details||''}\nAt the bottom add: "Developed by Zaytan Inspirations", https://zaytan.site, Telegram @ZAYTANS, +251923231497.`;
-  try{await navigator.clipboard.writeText(s);say('Copied. Paste it to Claude.')}catch(e){prompt('Copy this',s)}
+async function copy(s){try{await navigator.clipboard.writeText(s);say('Copied')}catch(e){prompt('Copy this',s)}}
+function copyText(id){copy(web(window.leads.find(x=>x.id==id)))}
+function copyC(id){
+  const l=window.leads.find(x=>x.id==id);
+  copy(`Build one self-contained index.html QR menu for this cafe (mobile-first, English + Amharic, prices in birr, order list, call button, printable QR poster). I am attaching the menu photos.\nName: ${l.name}\nPhone: ${l.phone||''}\nAddress: ${l.address||''}\nDetails: ${l.details||''}\nAt the bottom add: "Developed by Zaytan Inspirations", https://zaytan.site, Telegram @ZAYTANS, +251923231497.`);
 }
 async function photos(id){
-  const l=window.leads.find(x=>x.id===id);if(!l.photos.length)return say('No photos');
+  const l=window.leads.find(x=>x.id==id);if(!l.photos?.length)return say('No photos');
   const r=await db.storage.from('menus').createSignedUrls(l.photos,3600,{download:true});if(!ok(r))return;
   $('p'+id).innerHTML=r.data.map((x,i)=>`<p><a href="${esc(x.signedUrl)}">⬇ Photo ${i+1}</a></p>`).join('');
 }
