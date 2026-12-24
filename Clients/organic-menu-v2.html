@@ -60,8 +60,8 @@ footer{text-align:center;padding:30px 16px 120px;font-size:14px;line-height:2;op
 <div class="ov" id="waiter"><div><div class="bell">🔔</div><h2 style="color:#12300a">እባክዎ ይህን ያቅርቡልኝ<br>Please serve this</h2><div class="tot" id="wtable"></div><div id="wlines"></div><div class="tot" id="wtot"></div><button class="btn g" id="back">← Back · ተመለስ</button></div></div>
 <div id="toast" role="status"></div>
 <script>
-/* =========== PASTE YOUR TWO LINKS BETWEEN THE QUOTES =========== */
-const SHEET_URL="";   // Google Sheet link (printed by setup)
+/* =========== PASTE YOUR LINKS BETWEEN THE QUOTES =========== */
+const SHEET_URL="PASTE YOUR GOOGLE SHEETS LINK HERE";
 const ORDER_URL="";   // Apps Script web app link (ends in /exec)
 const PHONE="+251914512019"; // backup if ORDER_URL is empty
 /* ============================================================== */
@@ -168,8 +168,13 @@ draw(0);
 function csv(s){const out=[];let row=[],v="",q=false;for(let i=0;i<s.length;i++){const h=s[i];
   if(q){if(h=='"'){if(s[i+1]=='"'){v+='"';i++}else q=false}else v+=h}else if(h=='"')q=true;else if(h==","){row.push(v);v=""}else if(h=="\n"){row.push(v);out.push(row);row=[];v=""}else if(h!="\r")v+=h}
   row.push(v);out.push(row);return out}
+/* Turns a normal Google Sheets link into a CSV data link */
+function csvLink(u){u=u.trim();if(!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(u))return "";
+  if(/output=csv|out:csv|format=csv/.test(u))return u;
+  const m=u.match(/\/d\/([\w-]{20,})/);if(!m)return u.replace(/\/pubhtml.*/,"/pub?output=csv");
+  const g=u.match(/[#?&]gid=(\d+)/);return "https://docs.google.com/spreadsheets/d/"+m[1]+"/gviz/tq?tqx=out:csv&headers=1"+(g?"&gid="+g[1]:"")}
 let last="";
-async function refresh(){if(!SHEET_URL)return;try{const t=await(await fetch(SHEET_URL,{cache:"no-store"})).text(),r=csv(t);
+async function refresh(){const url=csvLink(SHEET_URL);if(!url)return;try{const t=await(await fetch(url,{cache:"no-store"})).text(),r=csv(t);
   if(t!==last&&/^\uFEFF?category/i.test(r[0][0])){last=t;build(r.slice(1).map(x=>x.map(v=>v.trim())))}}catch(e){console.warn("Sheet not loaded",e)}}
 build(BUILTIN);refresh();document.addEventListener("visibilitychange",()=>document.hidden||refresh());
 addEventListener("scroll",()=>{let cur;document.querySelectorAll("#menu section").forEach((s,i)=>{if(i==0||s.getBoundingClientRect().top<170)cur=s.id});
