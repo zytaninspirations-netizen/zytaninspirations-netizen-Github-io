@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yoki Bakery &amp; Pizzeria menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--cocoa:#2e1b12;--crust:#4a2c1c;--flour:#f7ecdc;--butter:#f0b95a;--tomato:#c4472d}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--cocoa);color:var(--flour);font:16px 'Noto Sans Ethiopic',sans-serif;padding-bottom:90px}
+header{text-align:center;padding:44px 16px 56px;background:var(--crust);border-radius:0 0 50% 50%/0 0 44px 44px}
+h1{font:800 clamp(56px,18vw,104px)/1 Fraunces,serif;color:var(--butter)}header p{margin-top:6px;font-family:Fraunces,serif}
+nav{position:sticky;top:0;background:var(--cocoa);display:flex;gap:8px;overflow-x:auto;padding:12px;z-index:2}
+a,button{font:600 14px 'Noto Sans Ethiopic',sans-serif;cursor:pointer;text-decoration:none}
+nav a,.btn{border:1px solid var(--butter);color:var(--butter);background:none;border-radius:99px;padding:9px 15px;white-space:nowrap}
+main,footer{max-width:640px;margin:auto;padding:0 14px}
+section{background:var(--flour);color:var(--cocoa);border-radius:26px 26px 8px 8px;padding:22px 16px;margin:18px 0;scroll-margin-top:66px}
+h2{font:800 28px Fraunces,serif}h2 small{display:block;font:600 14px 'Noto Sans Ethiopic';color:var(--tomato)}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed #b99b7d}.row div{flex:1}.row span{display:block;font-size:13px;opacity:.75}
+.row button{width:36px;height:36px;border-radius:50%;border:0;background:var(--tomato);color:#fff;font-size:20px}
+textarea{width:100%;min-height:80px;border-radius:12px;padding:10px;font:inherit;margin:10px 0}
+#bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;justify-content:center;background:var(--crust);padding:12px}
+#bar .o{background:var(--butter);color:var(--cocoa)}footer{text-align:center;font-size:13px;line-height:1.9;padding-bottom:20px}
+</style></head><body>
+<header><h1>Yoki</h1><p>Bakery &amp; Pizzeria, Ayat</p></header><nav id="nav"></nav><main id="m"></main>
+<footer><h2>Tell us how it was</h2><textarea id="c" placeholder="Your comment / አስተያየትዎ"></textarea><button class="btn" onclick="comment()">Send comment on Telegram</button>
+<p>All prices include 15% VAT.<br>&copy; 2026 Yoki Bakery &amp; Pizzeria<br>Coded by ZEKI<br>Powered by Zaytan Inspirations (zaytan.site)</p></footer>
+<div id="bar"><a class="btn" href="tel:+251911336552">Call us</a><button class="btn o" onclick="order()">Send order (<span id="t">0</span> Br)</button><button class="btn" onclick="cart={};draw()">Clear</button></div>
+<script>
+// Paste the published Google Sheet CSV link between the quotes
+const SHEET_CSV_URL="";
+const data=[["hot", "Hot drinks", "ትኩስ መጠጦች", [["hot1", "Tea", "ሻይ", 50], ["hot2", "Ginger Tea", "ዝንጅብል ሻይ", 75], ["hot3", "Special Tea Small", "ስፔሻል ሻይ ትንሽ", 120], ["hot4", "Special Tea Big", "ስፔሻል ሻይ ትልቅ", 180], ["hot5", "Orange Tea", "ብርቱካን ሻይ", 95], ["hot6", "Lemon Tea", "ሻይ በሎሚ", 75], ["hot7", "Coffee", "ቡና", 95], ["hot8", "Milk", "ወተት", 180], ["hot9", "Macchiato", "ማኪያቶ", 150], ["hot10", "Fasting Macchiato", "የጾም ማኪያቶ", 180], ["hot11", "Espresso", "እስፕሪስ", 120], ["hot12", "Caramel", "ካራሜል", 200], ["hot13", "Cappuccino", "ካፑችኖ", 200]]], ["half", "Half and half", "ግማሽ ግማሽ", [["half1", "Shiro with Telba Firfir", "ሽሮ እና ተልባ", 350], ["half2", "Misir with Suf Fitfit", "ምስር እና ሱፍ ፍትፍት", 350], ["half3", "Shiro with Firfir", "ሽሮ እና ፍርፍር", 350], ["half4", "Shiro with Derek Firfir", "ሽሮ እና ደረቅ ፍርፍር", 380], ["half5", "Pasta with Firfir", "ፓስታ እና ፍርፍር", 350]]], ["fish", "Fish", "አሳ", [["fish1", "Fish Cutlet", "አሳ ኮተሌት", 450], ["fish2", "Fish Goulash", "አሳ ጉላሽ", 450], ["fish3", "Fish Lebleb", "አሳ ለብለብ", 450]]], ["cold", "Cold drinks and more", "ቀዝቃዛ መጠጦች", [["cold1", "Soft Drinks", "ለስላሳ መጠጥ", 70], ["cold2", "Water 0.5 L", "ውሃ 0.5 ሊ", 0], ["cold3", "Water 1 L", "ውሃ 1 ሊ", 60], ["cold4", "Suf", "ሱፍ", 250], ["cold5", "Telba", "ተልባ", 250]]]];let cart={};
+const all=()=>data.flatMap(c=>c[3]);
+function draw(){nav.innerHTML=data.map(c=>`<a href="#${c[0]}">${c[1]}</a>`).join('');
+m.innerHTML=data.map(c=>`<section id="${c[0]}"><h2>${c[1]}<small>${c[2]}</small></h2>${c[3].map(i=>`<div class="row"><div>${i[1]}<span>${i[2]}</span></div><b>${i[3]?i[3]+' Br':'Ask us'}</b><button aria-label="Add ${i[1]}" onclick="add('${i[0]}')">${cart[i[0]]||'+'}</button></div>`).join('')}</section>`).join('');
+t.textContent=all().reduce((s,i)=>s+i[3]*(cart[i[0]]||0),0)}
+function add(id){cart[id]=(cart[id]||0)+1;draw()}
+const send=x=>location.href='https://t.me/+251911336552?text='+encodeURIComponent(x);
+function order(){const l=all().filter(i=>cart[i[0]]).map(i=>`${cart[i[0]]} x ${i[1]} (${i[2]})`);if(!l.length){alert('Tap + on an item first');return}send('Order for Yoki\n'+l.join('\n')+'\nTotal: '+t.textContent+' Br\nTable: ')}
+function comment(){const v=c.value.trim();if(v)send('Comment for Yoki: '+v)}
+draw();
+if(SHEET_CSV_URL)fetch(SHEET_CSV_URL).then(r=>r.text()).then(x=>{x.split(/\r?\n/).slice(1).forEach(r=>{const a=r.split(','),i=all().find(i=>i[0]===a[0]),p=parseInt(a[a.length-1]);if(i&&p>=0)i[3]=p});draw()}).catch(()=>{});
+</script></body></html>
