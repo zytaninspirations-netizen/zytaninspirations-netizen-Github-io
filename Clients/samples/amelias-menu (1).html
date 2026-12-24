@@ -1,34 +1,75 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amelia’s Pasticceria — menu</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<!doctype html><html lang="am"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amelia’s Pasticceria</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Nunito:wght@600;800&family=Noto+Sans+Ethiopic:wght@500;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}body{background:#FBF3EA;color:#3A1520;font:500 16px/1.5 Nunito,sans-serif;padding-bottom:110px}
-h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.1}
-header{background:#5B1A2B;color:#FBF3EA;text-align:center;padding:36px 16px 26px;overflow:hidden}h1{font-size:clamp(2.4rem,11vw,4.5rem);font-style:italic}
-.cake{height:230px;perspective:700px;margin-top:10px}.spin{position:relative;height:100%;transform-style:preserve-3d;animation:s 14s linear infinite}
-.spin i{position:absolute;left:50%;top:50%;border-radius:50%;margin:-85px 0 0 -85px;width:170px;height:170px;background:var(--c);transform:rotateX(90deg) translateZ(var(--z))}
-@keyframes s{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
-.spin b{position:absolute;left:50%;top:50%;margin:-100px 0 0 -12px;font-size:24px}
-nav{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:center;background:#FBF3EA;padding:12px 8px;box-shadow:0 4px 12px #3a152018}
-nav a{padding:8px 14px;border-radius:99px;background:#fff;color:inherit;text-decoration:none;font-weight:800}
-section{max-width:640px;margin:auto;padding:28px 16px 0}h2{font-size:2rem;color:#5B1A2B}
-.it{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:14px;margin-top:10px;box-shadow:0 6px 16px #3a152014}
-.it span{font-size:1.7rem}.it div{flex:1;font-weight:800}.it small{display:block;font-weight:500;color:#8a5a66}
-button,.btn{font:800 1rem Nunito,sans-serif;border:0;border-radius:99px;background:#5B1A2B;color:#fff;padding:10px 16px;cursor:pointer;text-decoration:none}
-#bar{position:fixed;left:10px;right:10px;bottom:10px;max-width:620px;margin:auto;background:#2A0B13;color:#fff;border-radius:22px;padding:12px;display:flex;gap:8px;align-items:center;z-index:3}#sum{flex:1;font-size:.9rem;max-height:70px;overflow:auto}#bar .btn{background:#C98B2E}
-footer{text-align:center;padding:36px 16px}footer a{color:#5B1A2B;font-weight:800}
-@media(prefers-reduced-motion:reduce){.spin{animation:none;transform:rotateX(-22deg)}}
+*{box-sizing:border-box;margin:0}body{background:#2B0C15;color:#3A1520;font:600 15px/1.5 Nunito,"Noto Sans Ethiopic",sans-serif;padding-bottom:90px}
+header{color:#FFF0D6;text-align:center;padding:24px 16px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 60%,#7A1F35,#2B0C15 70%)}
+h1{font:italic 700 2.6rem "Playfair Display",serif}.logo{width:90px}.logo path{stroke:#E9C27D;stroke-width:3;fill:none;stroke-dasharray:300;animation:d 2.5s both}@keyframes d{from{stroke-dashoffset:300}}
+.stage{height:240px;perspective:700px;touch-action:pan-y;cursor:grab}.cake{position:relative;height:100%;transform-style:preserve-3d}
+.cake i{position:absolute;left:50%;top:50%;border-radius:50%;background:var(--c);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform:translateY(var(--y)) rotateX(90deg)}
+.cake b{position:absolute;left:50%;top:50%;font-size:26px;margin-left:-15px;transform:translate3d(var(--x),var(--y),var(--z))}
+.fl{position:absolute;bottom:-30px;animation:f 9s linear infinite;opacity:.5;pointer-events:none}@keyframes f{to{transform:translateY(-520px) rotate(360deg)}}
+main{background:#FBF3EA;border-radius:28px 28px 0 0;padding:14px;max-width:680px;margin:auto}
+input,textarea,select{width:100%;padding:12px;border-radius:14px;border:1px solid #d9bfae;font:inherit;background:#fff;margin:5px 0}
+#tabs{position:sticky;top:0;z-index:2;background:#FBF3EA;display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+button,.btn{border:0;border-radius:99px;background:#5B1A2B;color:#fff;font:800 .95rem Nunito,"Noto Sans Ethiopic",sans-serif;padding:10px 15px;white-space:nowrap;cursor:pointer;text-decoration:none;display:inline-block}
+#tabs .on{background:#C98B2E}h2{margin:18px 0 4px;color:#5B1A2B}
+.it{display:flex;gap:10px;align-items:center;background:#fff;border-radius:20px;padding:13px;margin:9px 0;position:relative;overflow:hidden;box-shadow:0 8px 18px #3a152018;opacity:0;transform:perspective(600px) rotateX(-35deg) translateY(25px);transition:.5s}
+.it.in{opacity:1;transform:none}.it:after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:#f6d79a66;transform:skewX(-20deg)}.it.in:after{left:120%;transition:left 1s .3s}
+.it>span{font-size:1.8rem}.it div{flex:1}.it small{display:block;color:#8a5a66}.q{display:flex;gap:6px;align-items:center}.q button{width:36px;height:36px;padding:0}
+#bar{position:fixed;bottom:10px;left:10px;right:10px;max-width:660px;margin:auto;z-index:3;display:flex;gap:8px}#bar button{flex:1;padding:15px;box-shadow:0 6px 20px #0006}
+dialog{width:min(94vw,520px);max-height:86vh;margin:auto;border:0;border-radius:24px;padding:18px;background:#FBF3EA;color:#3A1520}
+#wait{font-size:1.5rem;font-weight:800}.fly{position:fixed;z-index:9;font-size:2rem;transition:.7s cubic-bezier(.5,-.4,.7,1);pointer-events:none}
+.stars button{background:none;color:#C98B2E;font-size:2rem;padding:2px 6px}footer{color:#FFF0D6;text-align:center;padding:30px 14px;font-size:.85rem}footer a{color:#E9C27D}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.it{opacity:1;transform:none}}
 </style></head><body>
-<header><h1>Amelia’s<br>Pasticceria</h1><p>Pastry, coffee and pizza in Ayat</p><div class="cake" aria-hidden="true"><div class="spin" id="spin"></div></div><p><small>Preview menu. Items and prices to be confirmed by Amelia’s.</small></p></header>
-<nav id="nav"></nav><main id="menu"></main>
-<footer><p><a href="tel:+251913173013">+251 913 173 013</a></p><p><a href="https://www.google.com/maps/search/?api=1&query=9.0272155,38.877479" target="_blank" rel="noopener">Find us on the map</a></p></footer>
-<div id="bar"><div id="sum" aria-live="polite">Tap + to build your order</div><button id="clear">Clear</button><a class="btn" href="tel:+251913173013">Call to order</a></div>
+<header id="top"><svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Amelia’s logo"><path d="M50 8a42 42 0 1 1-.1 0"/><path d="M27 72L50 24l23 48M37 55q13 12 26 0"/></svg><h1>Amelia’s</h1><p>Pasticceria · Ayat</p><p id="hi"></p>
+<div class="stage" id="stage" aria-hidden="true"><div class="cake" id="cake"></div></div><small>ናሙና · Preview. Items and prices to be confirmed.</small></header>
+<main><input id="find" type="search" placeholder="ፈልግ · Search" aria-label="Search"><button id="sur">🎁 አስደንቀኝ · Surprise me</button><nav id="tabs"></nav><div id="list"></div>
+<h2>አስተያየት · Rate us</h2><div class="stars" id="stars"></div><textarea id="com" placeholder="Your comment"></textarea><button id="sendC">Send comment</button></main>
+<footer><p><a href="#" id="call">Call us</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=9.0272155,38.877479">Ayat, Addis Ababa (map)</a></p><p>© <span id="yr"></span> Amelia’s Pasticceria. All rights reserved.</p><p>Powered by <a href="https://zaytan.site">Zaytan Inspirations</a></p><p>Coded by <a href="https://zaytan.site/portfolios/zeki.html">ZEKI</a></p></footer>
+<div id="bar"><button id="open">🛒 <span id="tot">0</span></button></div>
+<dialog id="cart"><h2>ትዕዛዝ · Your order</h2><div id="lines"></div><input id="tbl" inputmode="numeric" placeholder="የጠረጴዛ ቁጥር · Table number"><textarea id="note" placeholder="ማስታወሻ · Note"></textarea><button id="send">Send order</button> <button id="show">Show waiter</button> <button class="x">Close</button></dialog>
+<dialog id="wd"><div id="wait"></div><button class="x">Close</button></dialog>
 <script>
-const M=[["Dolci", "From the pastry counter", [["Cacao and vanilla tart", 0, "🥧"], ["Maroon chocolate tart", 0, "🍫"], ["Bignè, chocolate and vanilla cream", 0, "🧁"], ["Tiramisu", 0, "🍰"], ["Millefoglie", 0, "🥐"], ["Vanilla ice cream", 0, "🍨"]]], ["Caffè", "Coffee and hot drinks", [["Macchiato", 165, "☕"], ["Espresso", 150, "☕"], ["Cappuccino", 310, "☕"], ["Coffee latte", 270, "🥛"], ["Hot chocolate", 350, "🍫"], ["Tea", 80, "🍵"]]], ["Pizza", "Ask us about today’s toppings", [["Pizza", 0, "🍕"]]], ["Cold", "Cold drinks", [["Ice latte", 350, "🧊"], ["Juice", 330, "🧃"], ["Water", 70, "💧"]]]],Q={},$=i=>document.getElementById(i);
-[['#E9C27D',-55],['#5A2E1F',-35],['#FFF0D6',-15],['#5A2E1F',5],['#FFF0D6',25],['#7A1F35',42]].forEach(([c,z])=>{for(let k=0;k<5;k++)$('spin').insertAdjacentHTML('beforeend',`<i style="--c:${c};--z:${z+k*3}px"></i>`)});
-$('spin').insertAdjacentHTML('beforeend','<b>🍒</b>');
-function sum(){const l=Object.entries(Q),known=l.reduce((t,[n,q])=>t+q.p*q.n,0),ask=l.some(([n,q])=>!q.p);
-$('sum').textContent=l.length?l.map(([n,q])=>q.n+' × '+n).join(', ')+'. '+(known?known+' Birr':'')+(ask?(known?' + ':'')+'items priced at the counter':''):'Tap + to build your order'}
-M.forEach(([name,note,items],i)=>{$('nav').insertAdjacentHTML('beforeend',`<a href="#c${i}">${name}</a>`);const s=document.createElement('section');s.id='c'+i;s.innerHTML=`<h2>${name}</h2><p>${note}</p>`;
-items.forEach(([n,p,e])=>{const d=document.createElement('div');d.className='it';d.innerHTML=`<span>${e}</span><div>${n}<small>${p?p+' Birr (sample)':'Price to be confirmed'}</small></div><button aria-label="Add ${n}">+</button>`;d.querySelector('button').onclick=()=>{(Q[n]??={n:0,p}).n++;sum()};s.append(d)});$('menu').append(s)});
-$('clear').onclick=()=>{for(const k in Q)delete Q[k];sum()};
+const PHONE="+251913173013";
+const ORDER_URL="";
+const SHEET_URL="PASTE YOUR GOOGLE SHEETS LINK HERE";
+let ITEMS=[["ጣፋጭ|Sweets", "የካካዎና ቫኒላ ታርት", "Cacao and vanilla tart", null], ["ጣፋጭ|Sweets", "የቸኮሌት ታርት", "Maroon chocolate tart", null], ["ጣፋጭ|Sweets", "ቢኜ በቸኮሌትና ቫኒላ ክሬም", "Bignè with chocolate and vanilla cream", null], ["ጣፋጭ|Sweets", "ቲራሚሱ", "Tiramisu", null], ["ጣፋጭ|Sweets", "ሚልፎይ", "Millefoglie", null], ["ጣፋጭ|Sweets", "ቫኒላ አይስክሬም", "Vanilla ice cream", null], ["ትኩስ|Hot drinks", "ማኪያቶ", "Macchiato", 165], ["ትኩስ|Hot drinks", "ኤስፕሬሶ", "Espresso", 150], ["ትኩስ|Hot drinks", "ካፑቺኖ", "Cappuccino", 310], ["ትኩስ|Hot drinks", "ቡና በወተት", "Coffee latte", 270], ["ትኩስ|Hot drinks", "ትኩስ ቸኮሌት", "Hot chocolate", 350], ["ትኩስ|Hot drinks", "ሻይ", "Tea", 80], ["ፒዛ|Pizza", "ፒዛ", "Pizza", null], ["ቀዝቃዛ|Cold drinks", "አይስ ላቴ", "Ice latte", 350], ["ቀዝቃዛ|Cold drinks", "ጭማቂ", "Juice", 330], ["ቀዝቃዛ|Cold drinks", "ውሃ", "Water", 70]],cat="",stars=0;const cart={},$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=r=>r[2],ICON={Sweets:"🍰","Hot drinks":"☕",Pizza:"🍕","Cold drinks":"🧃"};
+const en=r=>r[0].split('|').pop(),price=p=>p?p+' ብር':'ዋጋ ይጠይቁ · Ask';
+function total(){let t=0,u=0,n=0;for(const k in cart){const r=ITEMS.find(x=>key(x)===k);if(!r){delete cart[k];continue}n+=cart[k];r[3]?t+=r[3]*cart[k]:u=1}return{n,text:t+' Birr'+(u?' + unpriced items':'')}}
+const rows=()=>Object.keys(cart).map(k=>[ITEMS.find(x=>key(x)===k),cart[k]]);
+function update(){const t=total();$('tot').textContent=t.n+' · '+t.text;document.querySelectorAll('[data-n]').forEach(e=>e.textContent=cart[e.dataset.n]||0);
+$('lines').innerHTML=rows().map(([r,q])=>`<p>${q} × ${esc(r[1])} · ${esc(r[2])} (${price(r[3])})</p>`).join('')||'<p>Your cart is empty.</p>';$('lines').insertAdjacentHTML('beforeend',`<b>${t.text}</b>`)}
+function add(k,d,from){cart[k]=(cart[k]||0)+d;if(cart[k]<1)delete cart[k];update();
+if(d>0&&from&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const a=from.getBoundingClientRect(),f=document.createElement('span');f.className='fly';f.textContent='🍒';f.style.cssText=`left:${a.left}px;top:${a.top}px`;document.body.append(f);f.offsetWidth;f.style.left='50%';f.style.top=innerHeight-60+'px';setTimeout(()=>f.remove(),750)}}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
+function render(){const q=$('find').value.toLowerCase(),cats=[...new Set(ITEMS.map(r=>r[0]))];
+$('tabs').innerHTML=['',...cats].map(c=>`<button class="${c===cat?'on':''}" data-c="${esc(c)}">${c?esc(c.replace('|',' · ')):'ሁሉም · All'}</button>`).join('');
+$('list').innerHTML='';cats.filter(c=>!cat||c===cat).forEach(c=>{const l=ITEMS.filter(r=>r[0]===c&&(r[1]+r[2]).toLowerCase().includes(q));if(!l.length)return;$('list').insertAdjacentHTML('beforeend',`<h2>${esc(c.replace('|',' · '))}</h2>`);
+l.forEach(r=>{const d=document.createElement('div');d.className='it';d.id='i'+ITEMS.indexOf(r);d.innerHTML=`<span>${ICON[en(r)]||'🍽️'}</span><div>${esc(r[1])}<small>${esc(r[2])}</small><b>${price(r[3])}</b></div><p class="q"><button aria-label="Remove">−</button><span data-n="${esc(key(r))}">0</span><button aria-label="Add">+</button></p>`;const[m,p]=d.querySelectorAll('button');m.onclick=()=>add(key(r),-1);p.onclick=()=>add(key(r),1,p);$('list').append(d);io.observe(d)})});
+if(!$('list').innerHTML)$('list').textContent='አልተገኘም · Nothing found';update()}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}};$('find').oninput=render;
+$('sur').onclick=()=>{cat='';$('find').value='';render();const i=Math.random()*ITEMS.length|0,d=$('i'+i);d.classList.add('in');d.style.outline='3px solid #C98B2E';d.scrollIntoView({block:'center',behavior:'smooth'})};
+function deliver(msg){if(ORDER_URL){fetch(ORDER_URL,{method:'POST',mode:'no-cors',body:msg}).then(()=>alert('Sent ✓'),()=>alert('Not sent. Please tell the waiter.'))}else location.href='https://t.me/'+PHONE+'?text='+encodeURIComponent(msg)}
+const order=()=>`Amelia’s order\nTable: ${$('tbl').value||'-'}\n`+rows().map(([r,q])=>`${q} x ${r[2]} (${r[1]})`).join('\n')+`\nTotal: ${total().text}\nNote: ${$('note').value||'-'}`;
+$('open').onclick=()=>$('cart').showModal();
+$('send').onclick=()=>total().n?deliver(order()):alert('Add an item first.');
+$('show').onclick=()=>{if(!total().n)return alert('Add an item first.');$('wait').innerText=order();$('cart').close();$('wd').showModal()};
+document.querySelectorAll('.x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+for(let i=1;i<6;i++){const b=document.createElement('button');b.textContent='☆';b.ariaLabel=i+' stars';b.onclick=()=>{stars=i;[...$('stars').children].forEach((s,j)=>s.textContent=j<i?'★':'☆')};$('stars').append(b)}
+$('sendC').onclick=()=>stars||$('com').value.trim()?deliver(`Amelia’s feedback\nStars: ${stars||'-'}/5\n${$('com').value}`):alert('Choose stars or write a comment.');
+$('call').href='tel:'+PHONE;$('yr').textContent=new Date().getFullYear();
+const hr=new Date().getHours();$('hi').textContent=hr<12?'እንደምን አደሩ · Good morning':hr<17?'እንደምን ዋሉ · Good afternoon':'እንደምን አመሹ · Good evening';
+function csv(t){const out=[[]];let v='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}else if(c==='"')q=true;else if(c===','){out.at(-1).push(v);v=''}else if(c==='\n'){out.at(-1).push(v);v='';out.push([])}else if(c!=='\r')v+=c}out.at(-1).push(v);return out}
+const BUILT=ITEMS;
+async function load(){const id=(SHEET_URL.match(/\/d\/([\w-]+)/)||[])[1];if(!id)return;try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1`,{cache:'no-store'});if(!r.ok)throw 0;const[h,...d]=csv(await r.text());if(h.join()!=='Category,Amharic,English,Price')throw 0;const n=d.filter(x=>x[2]).map(x=>[x[0],x[1],x[2],parseFloat(String(x[3]).replace(/,/g,''))||null]);if(!n.length)throw 0;ITEMS=n}catch(e){ITEMS=BUILT}cat='';render()}
+document.addEventListener('visibilitychange',()=>document.hidden||load());
+const C=$('cake');[['#E9C27D',190,70],['#5A2E1F',184,52],['#FFF0D6',184,34],['#5A2E1F',176,16],['#FFF0D6',176,-2],['#8E2440',170,-20]].forEach(([c,s,y])=>{for(let k=0;k<7;k++)C.insertAdjacentHTML('beforeend',`<i style="--c:${c};--s:${s}px;--y:${y-k*2}px"></i>`)});
+for(let i=0;i<8;i++){const a=i*Math.PI/4;C.insertAdjacentHTML('beforeend',`<b style="--x:${Math.cos(a)*66}px;--z:${Math.sin(a)*66}px;--y:-55px">🍒</b>`)}
+for(let i=0;i<9;i++)$('top').insertAdjacentHTML('beforeend',`<span class="fl" style="left:${i*11+3}%;animation-delay:-${i*1.3}s">${['✨','🌸','☕'][i%3]}</span>`);
+let ang=0,px=null;const st=$('stage');st.onpointerdown=e=>px=e.clientX;st.onpointermove=e=>{if(px!==null){ang+=(e.clientX-px)*.6;px=e.clientX}};st.onpointerup=st.onpointercancel=st.onpointerleave=()=>px=null;
+(function spin(){if(px===null&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ang+=.35;C.style.transform=`rotateX(-24deg) rotateY(${ang}deg)`;requestAnimationFrame(spin)})();
+render();load();
 </script></body></html>
