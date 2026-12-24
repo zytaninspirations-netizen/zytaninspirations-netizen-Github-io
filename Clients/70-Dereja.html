@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>70 Dereja Hotel | Menu & Order</title><style>[hidden]{display:none!important}
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap");
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{font-family:system-ui,-apple-system,"Noto Sans Ethiopic",sans-serif;background:#1d3047;color:#f4ffe9;line-height:1.4;overflow-x:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer}
+#fruits{position:fixed;inset:0;pointer-events:none;overflow:hidden}#fruits i{position:absolute;top:-60px;font-style:normal;opacity:.2;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(calc(100vh + 120px)) rotate(360deg)}}
+header,main,footer,.bar{position:relative}
+header{text-align:center;padding:24px 16px 20px;background:radial-gradient(circle at 50% 70%,#3f5f86,transparent 65%)}
+header .logo{width:min(92%,440px);filter:drop-shadow(0 6px 10px #0008)}
+#glass{width:190px;height:250px;display:block;margin:8px auto 0;cursor:pointer}
+#flavor{font-weight:800;color:#ffd166;min-height:24px}header p{font-size:13px;opacity:.8;margin-top:6px}
+.btn{border:0;border-radius:40px;padding:12px 20px;font-weight:800;background:linear-gradient(#ffd166,#ff9f1c);color:#2b1a00;margin:10px 3px 0;text-decoration:none;display:inline-block}
+.btn.g{background:linear-gradient(#ffd166,#f09a1a)}.btn.q{background:#ffffff22;color:inherit}.btn:active{transform:scale(.95)}.btn:disabled{opacity:.5}
+.bar{position:sticky;top:0;z-index:5;background:#1d3047f2;padding:10px 12px;border-bottom:2px solid #f5b342}
+input,textarea{width:100%;padding:11px 16px;border-radius:14px;border:1px solid #f5b34266;background:#ffffff12;color:#fff;font-size:16px}
+.bar input,.bar nav{max-width:696px;margin:auto}.bar nav{display:flex;gap:8px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+nav button{flex:none;border:1px solid #ffffff30;background:none;color:inherit;border-radius:20px;padding:7px 13px;font-weight:700;font-size:13px}nav button.on{background:#ffd166;color:#2b1a00}
+main{max-width:720px;margin:auto;padding:0 12px}
+section{margin-top:22px}h2{font-size:23px;color:#ffd166;margin:0 4px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.card{background:linear-gradient(160deg,#ffffff1c,#ffffff08);border:2px solid #ffffff18;border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;transition:.25s}
+.card.sel{border-color:#ffd166;box-shadow:0 0 18px #ffd16655;transform:translateY(-3px)}
+.ic{font-size:34px;width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9f5c4)}
+.card b{font-size:15px}.card small{font-size:12px;opacity:.7}.pr{color:#ffd166;font-weight:800;margin-top:auto;padding-top:4px}
+.q{display:flex;align-items:center;justify-content:center;gap:10px}.q button{width:38px;height:38px;border-radius:50%;border:0;font-size:22px;font-weight:800;background:#ffd166;color:#1d3047}
+.q .m,.q em{visibility:hidden}.q.has .m,.q.has em{visibility:visible}.q .m{background:#ffffff30;color:#fff}.q em{font-style:normal;font-weight:800;min-width:22px;text-align:center}
+.box{background:#ffffff10;border-radius:20px;padding:16px;display:grid;gap:10px;text-align:center}.stars button{font-size:32px;background:none;border:0;color:#ffffff40}.stars button.on{color:#ffd166}
+footer{text-align:center;padding:30px 16px 120px;font-size:14px;line-height:2;opacity:.9}footer a{color:#ffd166;font-weight:800}
+#cart{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:696px;margin:auto;z-index:8;display:none;justify-content:space-between}
+.ov{position:fixed;inset:0;z-index:20;background:#000b;display:none;align-items:flex-end;justify-content:center}.ov.show{display:flex}
+.sheet{background:#263f5c;width:100%;max-width:720px;max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px;text-align:center}
+.line{display:flex;align-items:center;gap:8px;text-align:left;padding:9px 0;border-bottom:1px dashed #ffffff30}.line>span{flex:1;font-size:14px}.line .q .m,.line .q em{visibility:visible}
+.tot{font-size:24px;font-weight:900;color:#ffd166;margin:12px 0}.sheet input{margin-top:8px}
+#waiter{background:#fffdf4;color:#1d3047;align-items:flex-start;overflow:auto;padding:24px 16px}#waiter>div{width:100%;max-width:560px;text-align:center}
+#waiter .line{font-size:22px;font-weight:800;border-color:#0003}#waiter .line>span{font-size:20px}#waiter .tot{color:#c0560a;font-size:32px}
+.bell{font-size:52px;animation:ring 1.2s infinite}@keyframes ring{15%{transform:rotate(20deg)}30%{transform:rotate(-18deg)}45%{transform:rotate(10deg)}60%{transform:none}}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:30;background:#fff;color:#1d3047;border-radius:30px;padding:12px 20px;font-weight:800;width:max-content;max-width:92%;display:none;text-align:center}
+.fly{position:fixed;z-index:15;font-size:30px;pointer-events:none}
+
+header{background:radial-gradient(ellipse at 50% 35%,#f5b34238,transparent 65%)}
+header .logo{display:block;margin:auto;width:min(92%,380px);font-family:Cinzel,Georgia,serif;filter:drop-shadow(0 6px 12px #0009)}
+h2{font-family:Cinzel,Georgia,serif;display:flex;align-items:center;gap:8px}h2:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#f5b342,transparent)}
+.arch{fill:none;stroke:url(#au);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;animation:draw 1.8s ease both}
+.steps rect{animation:rise .5s ease backwards}.tw{transform-box:fill-box;transform-origin:center;animation:tw 2.4s ease-in-out infinite}
+#hello{font-weight:800;color:#ffd166;font-size:18px;margin-top:6px}
+.card{position:relative;overflow:hidden;animation:pop .5s ease backwards}.card:nth-child(2n){animation-delay:.08s}
+.card:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff1f,transparent);transform:skewX(-20deg);animation:shine 6s infinite;pointer-events:none}
+.ic{box-shadow:0 0 0 3px #f5b342,0 0 18px #f5b34266;animation:bob 3s ease-in-out infinite}
+@keyframes draw{from{stroke-dashoffset:1}}@keyframes rise{from{opacity:0;transform:translateY(20px)}}@keyframes tw{50%{transform:scale(1.5) rotate(90deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}@keyframes shine{60%{left:-60%}100%{left:140%}}@keyframes bob{50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><svg class="logo" viewBox="0 0 400 392" role="img" aria-label="70 Dereja Hotel">
+<defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#f5b342"/><stop offset="1" stop-color="#c9761a"/></linearGradient></defs>
+<path class="arch" pathLength="1" d="M80 236V118C80 52 134 14 200 14s120 38 120 104v118"/>
+<path class="arch" pathLength="1" d="M94 222V120c0-57 46-92 106-92s106 35 106 92v102" opacity=".45"/>
+<g fill="url(#au)"><path class="tw" d="M200 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
+<text x="200" y="166" text-anchor="middle" font-size="104" font-weight="900">70</text><g class="steps"><rect x="96" y="226" width="28" height="8" rx="3" style="animation-delay:1.0s"/><rect x="126" y="220" width="28" height="14" rx="3" style="animation-delay:1.15s"/><rect x="156" y="214" width="28" height="20" rx="3" style="animation-delay:1.3s"/><rect x="186" y="208" width="28" height="26" rx="3" style="animation-delay:1.45s"/><rect x="216" y="202" width="28" height="32" rx="3" style="animation-delay:1.6s"/><rect x="246" y="196" width="28" height="38" rx="3" style="animation-delay:1.75s"/><rect x="276" y="190" width="28" height="44" rx="3" style="animation-delay:1.9s"/></g>
+<text x="200" y="296" text-anchor="middle" font-size="60" font-weight="700" textLength="300" lengthAdjust="spacingAndGlyphs">DEREJA</text>
+<text x="200" y="335" text-anchor="middle" font-size="24" letter-spacing="10">HOTEL</text>
+<rect x="52" y="326" width="72" height="2"/><rect x="278" y="326" width="72" height="2"/></g>
+<text x="200" y="372" text-anchor="middle" font-size="19" font-style="italic" fill="#fff4dc">Elevate Your Comfort</text></svg><div id="hello"></div><p>🏡 Warm, cozy house · Open 24/7 · አያት (Ayat)</p>
+<button class="btn" id="surprise">🎲 Surprise me · ምረጥልኝ</button><a class="btn g" id="call" hidden>📞 Call us</a></header>
+<div class="bar"><input id="search" type="search" placeholder="🔍 Search / ይፈልጉ..." aria-label="Search"><nav id="nav"></nav></div>
+<main id="menu"></main>
+<main><section><h2>💬 Comment · አስተያየት</h2><div class="box">
+<div class="stars" id="stars"></div><input id="cname" placeholder="ስም · Name (optional)" maxlength="60">
+<textarea id="ctext" rows="4" maxlength="1000" placeholder="አስተያየትዎ · Your comment"></textarea>
+<button class="btn g" id="csend">Send comment ✈️ · ላክ</button></div></section></main>
+<footer>© <span id="yr">2026</span> 70 Dereja Hotel. All rights reserved.<br>All prices include 15% VAT<br>Powered by <a href="https://zaytan.site" target="_blank" rel="noopener">Zaytan Inspirations</a><br>Coded by <a href="https://zaytan.site/portfolios/zeki.html" target="_blank" rel="noopener">ZEKI</a></footer>
+<button class="btn" id="cart"><span id="cn"></span><span id="ct"></span></button>
+<div class="ov" id="order"><div class="sheet"><h2>🧾 ትዕዛዝዎ · Your order</h2><div id="lines"></div><div class="tot" id="tot"></div>
+<input id="table" placeholder="የጠረጴዛ ቁጥር · Table / Room number" inputmode="numeric" maxlength="6">
+<input id="note" placeholder="ማስታወሻ · Note (e.g. less spicy)" maxlength="200">
+<button class="btn" id="show">🔔 Show waiter · ለአስተናጋጅ አሳይ</button><button class="btn g" id="osend">✈️ Send order · ትዕዛዝ ላክ</button><br>
+<button class="btn q" id="clear">🗑 Clear</button><button class="btn q" id="close">✕ Close</button></div></div>
+<div class="ov" id="waiter"><div><div class="bell">🔔</div><h2 style="color:#1d3047">እባክዎ ይህን ያቅርቡልኝ<br>Please serve this</h2><div class="tot" id="wtable"></div><div id="wlines"></div><div class="tot" id="wtot"></div><button class="btn g" id="back">← Back · ተመለስ</button></div></div>
+<div id="toast" role="status"></div>
+<script>
+/* =========== PASTE YOUR LINKS BETWEEN THE QUOTES =========== */
+const SHEET_URL="https://docs.google.com/spreadsheets/d/1bRqtaupA6BxlXCsNt3j6ywhdmnRPjGUWmyhBBWlT3WE/edit?usp=sharing";
+const ORDER_URL="";   // PASTE YOUR ORDER LINK HERE (ends in /exec)
+const PHONE="+2519913835813"; // check: one digit too many
+/* ============================================================== */
+if(/^\+251\d{9}$/.test(PHONE)){const a=document.getElementById("call");a.href="tel:"+PHONE;a.hidden=false}
+const CATS=[["Traditional", "የባህል ምግብ", "🍲"], ["Fasting", "የፆም", "🌿"], ["Pizza", "ፒዛ", "🍕"], ["Burger & Sandwich", "በርገር", "🍔"], ["Salad & Soup", "ሰላጣና ሾርባ", "🥗"], ["Spaghetti & Rice", "ፓስታና ሩዝ", "🍝"], ["Fish & Chicken", "ዓሳና ዶሮ", "🍗"], ["Hot Drinks", "ትኩስ መጠጦች", "☕"], ["Juice", "ጁስ", "🥤"], ["Water & Soda", "ውሃና ለስላሳ", "💧"], ["Beer", "ቢራ", "🍺"], ["Wine", "ወይን", "🍷"], ["Whisky", "ውስኪ", "🥃"], ["Vodka, Gin & Tequila", "ቮድካ፣ ጂን፣ ተኪላ", "🍸"], ["Rum & Liqueur", "ሩምና ሊኬር", "🍹"]], BUILTIN=[["Traditional", "ጊቻሜ ኮንቦ (ከ2-3 ሰው)", "Gichame Combo (2-3 people)", "3000"], ["Traditional", "ሜአታ ከረሜላ (ከ3-4 ሰው)", "Meata Keremela (3-4 people)", "3300"], ["Traditional", "እማዬ አሞላቀኝ", "Emmaye Amolakegn", "3100"], ["Traditional", "እማዬ ድገሚኝ (ለሁለት ሰው)", "Emmaye Degemegn (for 2)", "1850"], ["Traditional", "እማዬ እራበኝ", "Emmaye Erabegn", "1300"], ["Traditional", "የፍስግ በያይነቱ", "Non-Fasting Beyaynetu", "750"], ["Traditional", "የፍስግ አገልግል", "Non-Fasting Agelgel", "840"], ["Traditional", "በዘና ሽሮ", "Shiro with Meat", "480"], ["Traditional", "ጥብስ ፍርፍር", "Injera Firfir with Meat", "580"], ["Traditional", "ክትፎ", "Kitfo", "1400"], ["Traditional", "የበግ ጥብስ", "Sheep Tibs", "950"], ["Traditional", "ጭቅና ጥብስ", "Chikena Tibs", "930"], ["Traditional", "ጎመን በስጋ", "Gomen with Beef", "575"], ["Traditional", "ዶሮ ወጥ", "Doro Wet", "1150"], ["Traditional", "ኩላሊት ጥብስ", "Kulalit Tibs", "470"], ["Traditional", "ድርቆሽ ፍርፍር በቅቤ", "Derkosh Firfir Bekebe", "490"], ["Traditional", "ድርቆሽ ፍርፍር ጥብስ", "Derkosh Tibs Firfir", "610"], ["Traditional", "የበግ ቅቅል", "Yebeg Kikil", "890"], ["Traditional", "የበግ ቀይ ወጥ", "Yebeg Key Wet", "890"], ["Traditional", "ሽሮ በቅቤ", "Shiro Bekebe", "490"], ["Traditional", "ሚስቶ", "Misto", "590"], ["Fasting", "የፆም ውጫሌ ኮምቦ (ከ3-4 ሰው)", "Wechale Combo (3-4 people)", "1950"], ["Fasting", "የፆም በያይነቱ", "Fasting Beyaynetu", "495"], ["Fasting", "የፆም ሽሮ", "Fasting Shiro", "450"], ["Fasting", "ሱፍ ፍትፍት", "Sufetfet", "350"], ["Fasting", "የፆም አገልግል", "Fasting Agelgel", "595"], ["Fasting", "የፆም ፍርፍር", "Yetsom Injera Firfir", "335"], ["Fasting", "የፆም ድርቆሽ ፍርፍር", "Yetsom Derkosh Firfir", "365"], ["Fasting", "ጎመን ክትፎ", "Gomen Kitfo", "395"], ["Pizza", "የዶሮ ፒዛ", "Chicken Pizza", "715"], ["Pizza", "የሥጋ ፒዛ", "Beef Pizza", "650"], ["Pizza", "ሰባ ደረጃ ስፔሻል ፒዛ", "70 Dereja Special Pizza", "860"], ["Pizza", "ማርጋሪታ ፒዛ", "Margherita Pizza", "660"], ["Pizza", "የፆም ፒዛ", "Fasting Pizza", "590"], ["Pizza", "የቱና ፒዛ", "Tuna Pizza", "790"], ["Burger & Sandwich", "የሥጋ በርገር", "Beef Burger", "645"], ["Burger & Sandwich", "ቺዝ በርገር", "Cheese Burger", "765"], ["Burger & Sandwich", "የዶሮ በርገር", "Chicken Burger", "755"], ["Burger & Sandwich", "ሰባ ደረጃ በርገር", "70 Dereja Burger", "790"], ["Burger & Sandwich", "ቱና በርገር", "Tuna Burger", "765"], ["Burger & Sandwich", "የስጋ ኮቴሌት", "Beef Kotelet", "765"], ["Burger & Sandwich", "የፆም በርገር", "Veggie Burger", "560"], ["Burger & Sandwich", "እንቁላል ሳንድዊች", "Egg Sandwich", "590"], ["Burger & Sandwich", "ክለብ ሳንድዊች", "Club Sandwich", "570"], ["Burger & Sandwich", "ድንች ጥብስ", "French Fries", "280"], ["Salad & Soup", "የዶሮ ሰላድ", "Chicken Salad", "550"], ["Salad & Soup", "የቲማቲም ሰላጣ", "Tomato Salad", "320"], ["Salad & Soup", "የፆም ቱና ሰላጣ", "Tuna Salad", "490"], ["Salad & Soup", "የዶሮ ሾርባ", "Chicken Soup", "390"], ["Salad & Soup", "የዓሳ ሾርባ", "Fish Soup", "390"], ["Salad & Soup", "የአትክልቶች ሾርባ", "Vegetable Soup", "295"], ["Spaghetti & Rice", "ላዛኛ", "Lasagna", "850"], ["Spaghetti & Rice", "የጾም ስፓጌቲ", "Fasting Spaghetti", "350"], ["Spaghetti & Rice", "የቱና ስፓጌቲ", "Tuna Spaghetti", "580"], ["Spaghetti & Rice", "የስጋ ስፓጌቲ", "Spaghetti Bolognese", "490"], ["Spaghetti & Rice", "ሩዝ በስጋ", "Rice with Meat", "470"], ["Spaghetti & Rice", "ሩዝ በዶሮ", "Rice with Chicken", "600"], ["Spaghetti & Rice", "ሩዝ በአትክልቶች", "Rice with Vegetables", ""], ["Fish & Chicken", "ዓሣ ጉላሽ", "Fish Goulash", "790"], ["Fish & Chicken", "ዓሣ ኮቴሌት", "Fish Kotelet", "790"], ["Fish & Chicken", "ግሪልድ ዓሳ", "Fried Fish", "790"], ["Fish & Chicken", "አሩስቶ ዶሮ ብረስት", "Chicken Arusto (breast)", "850"], ["Fish & Chicken", "ግሪል ዶሮ", "Grilled Chicken", "790"], ["Fish & Chicken", "የዶሮ ኮቴሌት", "Chicken Kotelet", "790"], ["Hot Drinks", "ሻይ", "Tea", "45"], ["Hot Drinks", "ለውዝ ሻይ", "Peanut Tea", "75"], ["Hot Drinks", "ሎሚ ሻይ", "Lemon Tea", "60"], ["Hot Drinks", "ልዩ ሻይ", "Special Tea", "190"], ["Hot Drinks", "ቀሽር ሻይ", "Kesher Tea", "75"], ["Hot Drinks", "ቡና", "Coffee", "65"], ["Hot Drinks", "ካፑቺኖ", "Cappuccino", "90"], ["Hot Drinks", "ባህላዊ ቡና", "Traditional Coffee", "50"], ["Hot Drinks", "ኤስፕሬሶ", "Espresso", "75"], ["Hot Drinks", "አሜሪካን ቡና", "American Coffee", "80"], ["Hot Drinks", "ቡና በወተት", "Coffee with Milk", "85"], ["Hot Drinks", "ማኪያቶ", "Macchiato", "75"], ["Hot Drinks", "የጾም ማኪያቶ", "Fasting Macchiato", "90"], ["Hot Drinks", "ወተት", "Milk", "80"], ["Juice", "የማንጎ ጭማቂ", "Mango Juice", "230"], ["Juice", "የፓፓያ ጭማቂ", "Papaya Juice", "200"], ["Juice", "የአቮካዶ ጭማቂ", "Avocado Juice", "200"], ["Juice", "የተደባለቀ ጭማቂ", "Mixed Juice", "220"], ["Juice", "ልዩ ጭማቂ", "Special Juice", "230"], ["Juice", "ዘመናዊ ሻሜታ ጁስ", "Zemenawe Shameta Juice", "250"], ["Water & Soda", "የታሸገ ውሃ 0.5 ሊትር", "Water 0.5 L", "65"], ["Water & Soda", "የታሸገ ውሃ 1 ሊትር", "Water 1 L", "75"], ["Water & Soda", "የታሸገ ውሃ 2 ሊትር", "Water 2 L", "90"], ["Water & Soda", "ለስላሳ መጠጥ", "Soft Drink", "90"], ["Water & Soda", "ሬድ ቡል", "Red Bull", "580"], ["Beer", "ቢራ", "Beer", "130"], ["Beer", "በደሌ", "Bedele", "150"], ["Beer", "ዳንኪራ", "Dankira", "105"], ["Beer", "ሃይኒከን", "Heineken", "150"], ["Beer", "አራዳ", "Arada", "160"], ["Beer", "አሪፍ", "Arief", "105"], ["Wine", "ወይን አካሺያ በብርጭቆ", "Acacia (glass)", "500"], ["Wine", "ወይን አዋሽ", "Awash (bottle)", "1000"], ["Wine", "ወይን ጉደር", "Gouder (bottle)", "1000"], ["Wine", "ወይን አክሱማይት", "Auxmite (bottle)", "1000"], ["Wine", "ወይን ከሚላ", "Kemila (bottle)", "1300"], ["Wine", "ወይን አካሺያ", "Acacia (bottle)", "1800"], ["Wine", "ወይን ሪፍትቫሊ", "Rift Valley (bottle)", "2000"], ["Whisky", "ኪንግ ሮበርት", "King Robert (shot)", "250"], ["Whisky", "ኪንግ ሮበርት", "King Robert (bottle)", "9000"], ["Whisky", "ጀምሰን", "Jameson (shot)", "240"], ["Whisky", "ጀምሰን", "Jameson (bottle)", "8800"], ["Whisky", "ጀምሰን ብላክ", "Jameson Black (shot)", "250"], ["Whisky", "ጀምሰን ብላክ", "Jameson Black (bottle)", "9200"], ["Whisky", "ዋይት ሆርስ", "White Horse (shot)", "250"], ["Whisky", "ዋይት ሆርስ", "White Horse (bottle)", "9000"], ["Whisky", "ሬድ ሌብል", "Red Label (shot)", "250"], ["Whisky", "ሬድ ሌብል", "Red Label (bottle)", "9000"], ["Whisky", "ቺቫስ ሬጋል", "Chivas Regal (shot)", "450"], ["Whisky", "ቺቫስ ሬጋል", "Chivas Regal (bottle)", "16000"], ["Whisky", "ጃክ ዳንኤልስ", "Jack Daniel's (shot)", "450"], ["Whisky", "ጃክ ዳንኤልስ", "Jack Daniel's (bottle)", "16000"], ["Whisky", "ብላክ ሌብል", "Black Label (shot)", "450"], ["Whisky", "ብላክ ሌብል", "Black Label (bottle)", "16000"], ["Whisky", "ደብል ብላክ ሌብል", "Double Black Label (shot)", "510"], ["Whisky", "ደብል ብላክ ሌብል", "Double Black Label (bottle)", "18000"], ["Whisky", "ጎልደን ሌብል", "Gold Label (shot)", "590"], ["Whisky", "ጎልደን ሌብል", "Gold Label (bottle)", "22100"], ["Vodka, Gin & Tequila", "ስሚኖርፍ", "Smirnoff 75cl (shot)", "330"], ["Vodka, Gin & Tequila", "ስሚኖርፍ", "Smirnoff 75cl (bottle)", "12000"], ["Vodka, Gin & Tequila", "ዊንተር ፓላስ", "Winter Palace (shot)", "210"], ["Vodka, Gin & Tequila", "ዊንተር ፓላስ", "Winter Palace (bottle)", "7600"], ["Vodka, Gin & Tequila", "ዓብሰሉት ቮድካ", "Absolut (shot)", "339"], ["Vodka, Gin & Tequila", "ዓብሰሉት ቮድካ", "Absolut (bottle)", "12000"], ["Vodka, Gin & Tequila", "ስቶቺኒያ", "Stolichnaya 100cl (shot)", "339"], ["Vodka, Gin & Tequila", "ስቶቺኒያ", "Stolichnaya 100cl (bottle)", "12360"], ["Vodka, Gin & Tequila", "ግሬ ጉስ", "Grey Goose (shot)", "410"], ["Vodka, Gin & Tequila", "ግሬ ጉስ", "Grey Goose (bottle)", "15300"], ["Vodka, Gin & Tequila", "ማርቲኒ", "Martini (shot)", "185"], ["Vodka, Gin & Tequila", "ማርቲኒ", "Martini (bottle)", "6800"], ["Vodka, Gin & Tequila", "ቦልስ ብሉ", "Bols Blue (shot)", "165"], ["Vodka, Gin & Tequila", "ቦልስ ብሉ", "Bols Blue (bottle)", "5800"], ["Vodka, Gin & Tequila", "ቤፊተር", "Beefeater (shot)", "195"], ["Vodka, Gin & Tequila", "ቤፊተር", "Beefeater (bottle)", "7100"], ["Vodka, Gin & Tequila", "ጎርደን ጂን", "Gordon's Gin (shot)", "400"], ["Vodka, Gin & Tequila", "ጎርደን ጂን", "Gordon's Gin (bottle)", ""], ["Vodka, Gin & Tequila", "ተኪላ", "Tequila (shot)", "411"], ["Vodka, Gin & Tequila", "ተኪላ", "Tequila (bottle)", "10700"], ["Rum & Liqueur", "ቲያ ማሪያ", "Tia Maria (shot)", "355"], ["Rum & Liqueur", "ቲያ ማሪያ", "Tia Maria (bottle)", "12900"], ["Rum & Liqueur", "ባካርዲ ዋይት", "Bacardi White (shot)", "275"], ["Rum & Liqueur", "ባካርዲ ዋይት", "Bacardi White (bottle)", "10250"], ["Rum & Liqueur", "ሳምቡካ", "Sambuca 70cl (shot)", "205"], ["Rum & Liqueur", "ሳምቡካ", "Sambuca 70cl (bottle)", "7450"], ["Rum & Liqueur", "ካህሉዋ ከፊ", "Kahlua (shot)", "165"], ["Rum & Liqueur", "ካህሉዋ ከፊ", "Kahlua (bottle)", "6100"], ["Rum & Liqueur", "ባካርዲ ጎልድ", "Bacardi Gold (shot)", "225"], ["Rum & Liqueur", "ባካርዲ ጎልድ", "Bacardi Gold (bottle)", "8200"], ["Rum & Liqueur", "ማሊቡ", "Malibu (shot)", "165"], ["Rum & Liqueur", "ማሊቡ", "Malibu (bottle)", "6100"], ["Rum & Liqueur", "አማሩላ", "Amarula (shot)", "385"], ["Rum & Liqueur", "አማሩላ", "Amarula (bottle)", "9500"], ["Rum & Liqueur", "ካፒቴን ሞርጋን", "Captain Morgan (shot)", "235"], ["Rum & Liqueur", "ካፒቴን ሞርጋን", "Captain Morgan (bottle)", "8650"], ["Rum & Liqueur", "ፈርኔትያ", "Fernet (shot)", "365"], ["Rum & Liqueur", "ፈርኔትያ", "Fernet (bottle)", "13600"], ["Rum & Liqueur", "ጃገ ሚስተር", "Jagermeister (shot)", "550"], ["Rum & Liqueur", "ጃገ ሚስተር", "Jagermeister (bottle)", "13390"]];
+const $=i=>document.getElementById(i), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let items={},cart={},rating=0;
+try{cart=JSON.parse(localStorage.getItem("d70-cart"))||{}}catch(e){}
+const ICONS=[["avocado","🥑"],["mango","🥭"],["pineapple","🍍"],["watermelon","🍉"],["banana","🍌"],["strawberry","🍓"],["orange","🍊"],["lemon","🍋"],["carrot","🥕"],["apple","🍎"],["beetroot","🫜"],["chocolate","🍫"],["coffee","☕"],["oreo","🍪"],["milk","🥛"],["egg","🍳"],["pasta","🍝"],["macaroni","🍝"],["rice","🍚"],["salad","🥗"],["vegetable","🥗"],["ful","🫘"],["chips","🍟"],["bread","🍞"],["tuna","🐟"],["honey","🍯"],["water","💧"],["tea","🍵"],["takeaway","🥡"]];
+const icon=(n,d)=>{const h=ICONS.find(([k])=>new RegExp("\\b"+k,"i").test(n)&&!(k=="beetroot"));return /beetroot/i.test(n)?"❤️":h?h[1]:d};
+
+function build(rows){
+  items={};const cats=CATS.map(c=>[...c]);
+  rows.forEach(([c,am,en,p])=>{const price=parseFloat(p);if(!c||!(am||en)||!(price>=0))return;
+    let cat=cats.find(x=>x[0].toLowerCase()==c.toLowerCase());if(!cat)cats.push(cat=[c,"","🍽️"]);
+    items[c+"|"+en+"|"+am]={cat:cat[0],am,en,p:price,i:icon(en||am,cat[2])}});
+  const used=cats.filter(c=>Object.values(items).some(x=>x.cat==c[0]));
+  $("nav").innerHTML=used.map((c,k)=>`<button data-go="s${k}">${c[2]} ${esc(c[0])}</button>`).join("");
+  $("menu").innerHTML=used.map((c,k)=>`<section id="s${k}"><h2>${c[2]} ${esc(c[0])} · ${c[1]}</h2><div class="grid">`+
+    Object.entries(items).filter(([,x])=>x.cat==c[0]).map(([id,x])=>`<div class="card" data-id="${esc(id)}"><div class="ic">${x.i}</div><b>${esc(x.am||x.en)}</b><small>${x.am?esc(x.en):""}</small><span class="pr">${x.p} Br</span>${qty(id)}</div>`).join("")+`</div></section>`).join("");
+  for(const k in cart)if(!items[k])delete cart[k];
+  render();filter();
+}
+const qty=id=>`<div class="q" data-id="${esc(id)}"><button class="m" aria-label="Remove one">−</button><em>0</em><button class="p" aria-label="Add one">+</button></div>`;
+const total=()=>Object.entries(cart).reduce((s,[k,n])=>s+n*items[k].p,0);
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function render(){
+  document.querySelectorAll(".card").forEach(c=>{const n=cart[c.dataset.id]||0;c.classList.toggle("sel",!!n);c.querySelector(".q").classList.toggle("has",!!n);c.querySelector("em").textContent=n});
+  const list=Object.entries(cart).map(([k,n])=>[k,n,items[k]]);
+  $("lines").innerHTML=list.map(([k,n,x])=>`<div class="line"><span>${x.i} <b>${esc(x.am||x.en)}</b><br>${n} × ${x.p} = ${n*x.p} Br</span>${qty(k).replace("<em>0","<em>"+n)}</div>`).join("")||"<p>ምንም አልመረጡም · Nothing yet</p>";
+  $("wlines").innerHTML=list.map(([,n,x])=>`<div class="line"><b>${n} ×</b><span>${esc(x.am||x.en)}<br><small>${x.am?esc(x.en):""}</small></span></div>`).join("");
+  $("tot").textContent=$("wtot").textContent="ጠቅላላ · Total: "+total()+" Br";
+  $("wtable").textContent=$("table").value?"Table "+$("table").value:"";
+  $("cart").style.display=count()?"flex":"none";$("cn").textContent="🛒 "+count()+" · ትዕዛዝ እይ";$("ct").textContent=total()+" Br";
+  $("show").disabled=$("osend").disabled=!count();
+  try{localStorage.setItem("d70-cart",JSON.stringify(cart))}catch(e){}
+}
+function change(id,d){const n=Math.min((cart[id]||0)+d,99);n>0?cart[id]=n:delete cart[id];render()}
+function fly(el,emoji){if(calm||!el.animate)return;const r=el.getBoundingClientRect(),f=document.createElement("div");
+  f.className="fly";f.textContent=emoji;f.style.left=r.left+"px";f.style.top=r.top+"px";document.body.append(f);
+  f.animate([{transform:"none"},{transform:`translate(${(innerWidth/2-r.left)/2}px,-120px) scale(1.6)`},{transform:`translate(${innerWidth/2-r.left}px,${innerHeight-r.top}px) scale(.4) rotate(360deg)`}],800).onfinish=()=>f.remove()}
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",4500)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".q button");
+  if(b){const id=b.parentNode.dataset.id,add=b.classList.contains("p");if(add&&b.closest(".card")){fly(b,items[id].i);navigator.vibrate&&navigator.vibrate(25)}change(id,add?1:-1)}
+  const g=e.target.closest("[data-go]");if(g)$(g.dataset.go).scrollIntoView();
+});
+function filter(){const q=$("search").value.trim().toLowerCase();document.querySelectorAll("#menu section").forEach(s=>{let any=false;
+  s.querySelectorAll(".card").forEach(c=>{const ok=c.textContent.toLowerCase().includes(q);c.style.display=ok?"":"none";any=any||ok});s.style.display=any?"":"none"})}
+$("search").oninput=filter;
+$("cart").onclick=()=>$("order").classList.add("show");
+$("close").onclick=()=>$("order").classList.remove("show");
+$("order").onclick=e=>{if(e.target==$("order"))$("close").onclick()};
+$("clear").onclick=()=>{cart={};render();$("close").onclick()};
+$("show").onclick=()=>{render();$("close").onclick();$("waiter").classList.add("show")};
+$("back").onclick=()=>$("waiter").classList.remove("show");
+
+async function deliver(text,btn){
+  if(!ORDER_URL){location.href="https://t.me/"+PHONE+"?text="+encodeURIComponent(text);return false}
+  btn.disabled=true;toast("⏳ Sending...");
+  try{const r=await(await fetch(ORDER_URL,{method:"POST",body:JSON.stringify({text})})).json();if(!r.ok)throw 0;
+    toast("✅ ተልኳል! Sent. Thank you!");return true}
+  catch(e){toast("❌ Not sent. Please show the waiter. · አልተላከም");return false}
+  finally{btn.disabled=false}
+}
+$("osend").onclick=async()=>{if(!count())return;const t=$("table").value.trim(),n=$("note").value.trim();
+  if(!t){toast("የጠረጴዛ ቁጥር ያስገቡ · Enter your table number");$("table").focus();return}
+  const msg=["🍽️ NEW ORDER · 70 Dereja · Table "+t,...Object.entries(cart).map(([k,q])=>`${q} × ${items[k].am||items[k].en}${items[k].am&&items[k].en?" ("+items[k].en+")":""} = ${q*items[k].p} Br`),"TOTAL: "+total()+" Br",n?"Note: "+n:""].filter(Boolean).join("\n");
+  if(await deliver(msg,$("osend"))){cart={};$("note").value="";render();$("close").onclick()}};
+$("csend").onclick=async()=>{const m=$("ctext").value.trim(),n=$("cname").value.trim();if(!m){toast("አስተያየትዎን ይጻፉ · Write a comment first");return}
+  if(await deliver(["💬 COMMENT",rating?"⭐".repeat(rating):"",n?"Name: "+n:"",m].filter(Boolean).join("\n"),$("csend")))$("ctext").value=""};
+$("table").oninput=render;
+for(let i=1;i<=5;i++){const b=document.createElement("button");b.textContent="★";b.setAttribute("aria-label",i+" stars");
+  b.onclick=()=>{rating=i;[...$("stars").children].forEach((s,k)=>s.classList.toggle("on",k<i))};$("stars").append(b)}
+
+const hr=new Date().getHours();$("hello").textContent=hr>=5&&hr<12?"☀️ እንደምን አደሩ · Good morning":hr>=12&&hr<18?"🌤️ እንደምን ዋሉ · Good afternoon":"🌙 እንደምን አመሹ · Good evening";
+$("surprise").onclick=()=>{const l=Object.entries(items).filter(([,x])=>!/water|beer|wine|whisky|vodka|rum/i.test(x.cat));if(!l.length)return;
+  const [id,x]=l[Math.random()*l.length|0];$("search").value="";filter();const c=[...document.querySelectorAll(".card")].find(c=>c.dataset.id==id);
+  c.scrollIntoView({block:"center"});c.animate&&c.animate([{transform:"scale(1)"},{transform:"scale(1.15) rotate(3deg)"},{transform:"scale(1)"}],{duration:600,iterations:3});toast("🎉 "+x.i+" "+(x.am||x.en)+" · "+x.p+" Br")};
+/* floating sparks */
+if(!calm){const b=document.createElement("div");b.id="fruits";for(let i=0;i<16;i++){const f=document.createElement("i");f.textContent=i%4?"✦":"☕";
+  f.style.cssText=`left:${i*6.3%96}%;font-size:${12+i%4*5}px;color:#f5b342;animation-duration:${14+i*5%11}s;animation-delay:-${i*3%14}s`;b.append(f)}document.body.prepend(b)}
+
+/* Google Sheet */
+function csv(s){const out=[];let row=[],v="",q=false;for(let i=0;i<s.length;i++){const h=s[i];
+  if(q){if(h=='"'){if(s[i+1]=='"'){v+='"';i++}else q=false}else v+=h}else if(h=='"')q=true;else if(h==","){row.push(v);v=""}else if(h=="\n"){row.push(v);out.push(row);row=[];v=""}else if(h!="\r")v+=h}
+  row.push(v);out.push(row);return out}
+/* Turns a normal Google Sheets link into a CSV data link */
+function csvLink(u){u=u.trim();if(!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(u))return "";
+  if(/output=csv|out:csv|format=csv/.test(u))return u;
+  const m=u.match(/\/d\/([\w-]{20,})/);if(!m)return u.replace(/\/pubhtml.*/,"/pub?output=csv");
+  const g=u.match(/[#?&]gid=(\d+)/);return "https://docs.google.com/spreadsheets/d/"+m[1]+"/gviz/tq?tqx=out:csv&headers=1"+(g?"&gid="+g[1]:"")}
+let last="";
+async function refresh(){const url=csvLink(SHEET_URL);if(!url)return;try{const t=await(await fetch(url,{cache:"no-store"})).text(),r=csv(t);
+  if(t!==last&&/^\uFEFF?category/i.test(r[0][0])){last=t;build(r.slice(1).map(x=>x.map(v=>v.trim())))}}catch(e){console.warn("Sheet not loaded",e)}}
+build(BUILTIN);refresh();document.addEventListener("visibilitychange",()=>document.hidden||refresh());
+addEventListener("scroll",()=>{let cur;document.querySelectorAll("#menu section").forEach((s,i)=>{if(i==0||s.getBoundingClientRect().top<170)cur=s.id});
+  document.querySelectorAll("#nav button").forEach(b=>{const on=b.dataset.go==cur;if(on&&!b.className)$("nav").scrollLeft=b.offsetLeft-120;b.className=on?"on":""})},{passive:true});
+$("yr").textContent=Math.max(2026,new Date().getFullYear());
+</script></body></html>
