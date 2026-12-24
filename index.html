@@ -162,12 +162,15 @@ html,body{overflow-x:clip}body{overflow-x:clip}
   <div id="hots">
    <a class="hot3" href="#how" aria-label="About us"></a><a class="hot3" href="#services" aria-label="Services"></a><a class="hot3" href="#pricing" aria-label="Prices"></a><a class="hot3" href="#contact" aria-label="Contact us"></a>
   </div>
+  <div class="fx" aria-hidden="true"></div>
+  <div class="ttl" id="ttl" aria-hidden="true">Zaytan Inspirations</div>
+  <div class="ctl" id="ctl"><button class="btn small" type="button" id="play">▶ Play film</button><a class="btn small" href="#how" data-am="ዝለል">Skip</a></div>
   <div class="copy"><h1>Your QR menu, ready in 25 minutes or less.</h1><p>The clock starts once we have your logo, items, prices and photos.</p><a class="btn main" href="#register">Register your café</a></div>
   <div class="hint" id="hint" aria-hidden="true"><i></i><span data-am="ያሸብልሉ">Scroll</span></div>
  </div>
 </section>
 <style>
-.film{height:720vh;padding:0;background:#24140D}
+.film{height:860vh;padding:0;background:#24140D}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #cv{width:100%;height:100%;display:block;touch-action:pan-y}
 .loading{position:absolute;inset:0;display:grid;place-items:center;background:#24140D;color:#FFE9D2;font:800 2rem var(--display);transition:opacity .6s;pointer-events:none}
@@ -178,6 +181,12 @@ html,body{overflow-x:clip}body{overflow-x:clip}
 .hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:currentColor;animation:wheel 1.4s infinite}
 @keyframes wheel{to{transform:translateY(12px);opacity:0}}
 .hint.gone{opacity:0}
+.fx{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(20,8,2,.55);border-block:4vh solid #000}
+.fx::after{content:"";position:absolute;inset:0;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(4) infinite}
+@keyframes grain{25%{background-position:40px 70px}50%{background-position:90px 20px}75%{background-position:10px 110px}}
+.ttl{position:absolute;left:16px;right:16px;bottom:17vh;text-align:center;font:800 clamp(1.8rem,6vw,3.6rem)/1.1 var(--display);color:#FFF1DF;text-shadow:0 3px 24px #000;opacity:0;pointer-events:none}
+.ctl{position:absolute;left:14px;bottom:calc(4vh + 12px);display:flex;gap:10px;z-index:3}
+.flat .fx,.flat .ttl,.flat .ctl,.nogl .fx,.nogl .ctl,.nogl .ttl{display:none}
 header{transition:transform .45s ease}header.away{transform:translateY(-110%)}
 .hot3{background:none;border:0;padding:0;position:absolute;left:0;top:0;width:1px;height:1px;font-size:0;opacity:0;pointer-events:none;border-radius:14px}
 .hot3.on{opacity:1;pointer-events:auto;cursor:pointer}
@@ -591,6 +600,25 @@ const logo=[
  [[307,271],[506,271],[405,421]]
 ].map((p,i)=>{const B=batch(),orange=i>4;prism(B,L(p),-2.45,orange?(i===5?-2.385:-2.33):-2.32,orange?ORANGE:0x2A2625,orange?1.1:.9);return B});
 
+/* ---------- scene 1: the street at dusk ---------- */
+const ext=batch(),doors=[batch(),batch()],FZ=5.9,WALL=0x9A5A3C,WOOD=0x4A2A18,GLOW=0xFFC873;
+const bx=(x0,x1,y0,y1,z,d,c,sh=.05,B=ext)=>box(B,[(x0+x1)/2,(y0+y1)/2,z],[x1-x0,y1-y0,d],0,c,sh);
+for(const s of[-1,1]){const X=(a,b)=>s<0?[-b,-a]:[a,b];
+ bx(...X(.8,1.35),0,3.05,FZ,.2,WALL);bx(...X(3.15,8),0,3.05,FZ,.2,WALL);bx(...X(1.35,3.15),0,.9,FZ,.2,WALL);
+ bx(...X(1.35,3.15),.9,.98,FZ+.13,.12,WOOD,.3);bx(...X(1.35,3.15),2.98,3.05,FZ+.12,.08,WOOD,.3);
+ for(const x of[1.38,2.25,3.12])bx(...X(x-.03,x+.03),.9,3.05,FZ+.1,.06,WOOD,.3);
+ bx(...X(.8,.92),0,3.05,FZ+.12,.08,WOOD,.3);
+ bx(...X(3.5,3.62),0,5.4,3.05+1.4,2.9,0xD8B48C,.03);
+ box(ext,[s*1.12,2.35,FZ+.22],[.16,.26,.14],.04,GLOW,2);
+ const D=doors[s<0?0:1],d=X(0,.8);bx(d[0]+.01,d[1]-.01,0,.95,FZ,.07,WOOD,.3,D);bx(d[0]+.01,d[1]-.01,2.85,3.04,FZ,.07,WOOD,.3,D);bx(d[0]+.01,d[1]-.01,1.9,1.97,FZ,.06,WOOD,.3,D);
+ for(const x of[.04,.76])bx(...X(x-.04,x+.04),.9,2.9,FZ,.07,WOOD,.3,D);
+ ball(D,[s*.11,1.2,FZ+.07],.035,0xE0A94B,.9)}
+bx(-8,8,3.05,6.6,FZ,.2,WALL);bx(-3.4,3.4,3.05,3.2,FZ+.25,.5,0x2F6B4F,.3);
+for(let i=0;i<29;i++){const x=-3.5+i*.25;ball(ext,[x,3.02-.14*Math.sin(i%7/7*3.14),FZ+.55],.032,GLOW,2,8)}
+for(let i=0;i<9;i++)bx(-8,8,-.14,-.02,4.3+i*1.2,1.18,i%2?0x6D5A52:0x76635A);
+for(let i=0;i<20;i++){const x=-3.5+i*.35;bx(x,x+.343,-.012,0,4.95,1.9,[0x8A5836,0x7C4D2F,0x93603B][i%3],.25)}
+plant(-1.3,6.4,1.5);plant(1.3,6.4,1.5);
+
 /* ---------- shaders ---------- */
 function program(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);return gl.getProgramParameter(p,gl.LINK_STATUS)?p:null}
 const main=program(`attribute vec3 p,n;attribute vec4 c;uniform mat4 vp,m,lv;varying vec3 N,P;varying vec4 C,S;
@@ -617,7 +645,7 @@ const texP=program(`attribute vec3 p;attribute vec2 u;uniform mat4 vp;uniform ve
 `precision mediump float;varying vec2 U;uniform sampler2D t;uniform float dim;void main(){vec4 c=texture2D(t,U);if(c.a<.5)discard;gl_FragColor=vec4(c.rgb*dim,1);}`);
 if(!main||!depthP||!texP){film.classList.add('nogl','flat');return}
 const loc=(p,a)=>gl.getAttribLocation(p,a),uni=(p,u)=>gl.getUniformLocation(p,u);
-[room,props,head,steam,...logo].forEach(B=>{B.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,B.buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(B.d),gl.STATIC_DRAW);B.d=null});
+[room,props,head,steam,ext,...doors,...logo].forEach(B=>{B.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,B.buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(B.d),gl.STATIC_DRAW);B.d=null});
 
 /* ---------- textured planes ---------- */
 function makeTex(src){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([243,227,204,255]));
@@ -656,6 +684,7 @@ TEAM.forEach((m,i)=>{const z=(i-1)*.98,back=batch();box(back,[3.47,2.18,z],[.05,
  faces.push(plane([3.425,2.34,z],[0,0,1],[0,1,0],.72,.72,makeTex(m.img)));
  plaques.push(plane([3.425,1.76,z],[0,0,1],[0,1,0],.76,.27,makeTex()))});
 const teamTitle=plane([3.47,3.2,0],[0,0,1],[0,1,0],2.2,.4,makeTex());
+const shopSign=plane([0,3.65,6.02],[1,0,0],[0,1,0],2.6,.6,makeTex());
 let next=false;
 function paintHead(){headline.tex.set(panel(1024,320,'#2A1810','#EA7317',g=>{
  if(next){text(g,T('Your café next?','ቀጣዩ ካፌ የእርስዎ?'),512,165,110,940,'#FFF2E0')}
@@ -663,6 +692,7 @@ function paintHead(){headline.tex.set(panel(1024,320,'#2A1810','#EA7317',g=>{
 function paint(){
  [['About us','ስለ እኛ','☕'],['Services','አገልግሎቶች','★'],['Prices','ዋጋ','ETB'],['Contact us','ያግኙን','✆']].forEach((s,i)=>signs[i].tex.set(board(T(s[0],s[1]),s[2])));
  paintHead();
+ shopSign.tex.set(panel(1024,236,'#2A1810','#EA7317',g=>text(g,'Zaytan',512,124,160,940,'#FFF2E0')));
  clientTitle.tex.set(panel(1024,128,'#FFF2E0',null,g=>text(g,T('A few of our clients ↓','ከደንበኞቻችን ጥቂቶቹ ↓'),512,68,68,980,'#2A1810')));
  CLIENTS.forEach((c,i)=>chips[i].tex.set(panel(344,136,'#EA7317',null,g=>{const w=c.name.split(' '),h=Math.ceil(w.length/2);if(w.length<3)text(g,c.name,172,70,50,320,'#1B0D02');else{text(g,w.slice(0,h).join(' '),172,44,42,320,'#1B0D02');text(g,w.slice(h).join(' '),172,96,42,320,'#1B0D02')}})));
  cta.tex.set(panel(520,190,'#EA7317','#FFF2E0',g=>text(g,T('Register your café','ካፌዎን ያስመዝግቡ'),260,98,60,470,'#1B0D02')));
@@ -671,7 +701,7 @@ function paint(){
  teamTitle.tex.set(panel(1024,186,'#2A1810','#EA7317',g=>text(g,T('The founders','መሥራቾቹ'),512,98,100,940,'#FFF2E0')));
 }
 paint();document.fonts?.ready.then(paint);new MutationObserver(paint).observe(document.documentElement,{attributeFilter:['lang']});
-const pictures=[...signs,clientTitle,...chips,headline,cta,credit,...faces,...plaques,teamTitle];
+const pictures=[shopSign,...signs,clientTitle,...chips,headline,cta,credit,...faces,...plaques,teamTitle];
 /* tap targets that follow the 3D objects */
 function spot(q,stops,opt){const el=document.createElement(opt.href?'a':'button');el.className='hot3';if(opt.href){el.href=opt.href;if(opt.out){el.target='_blank';el.rel='noopener'}}else{el.type='button';el.onclick=opt.tap}el.setAttribute('aria-label',opt.label);$('#hots').append(el);return{el,q,stops}}
 const spots=[...hots.map((el,i)=>({el,q:signs[i],stops:[4]})),
@@ -708,6 +738,9 @@ const K=[
  [[0,2.3,-.5],0,5.9,.1,40,0,0,39]
 ];
 const smooth=t=>t*t*(3-2*t);
+const INTRO=still?0:.17,clamp=x=>Math.max(0,Math.min(1,x));
+/* street > doorstep > the first interior shot */
+function enter(C,t){const E=[[2.6,1.7,13.5],[0,1.75,7.4],C.eye],A=[[0,2.3,5.9],[0,1.8,2],C.target],i=t<.55?0:1,u=smooth(i?(t-.55)/.45:t/.55),mix=a=>a[i].map((x,k)=>lerp(x,a[i+1][k],u));return{...C,eye:mix(E),target:mix(A)}}
 function camera(p){const s=Math.min(p*(K.length-1),K.length-1.0001),i=s|0,t=smooth(Math.max(0,Math.min(1,(s-i-.12)/.76))),a=K[i],b=K[i+1],v=j=>lerp(a[j],b[j],t);
  const target=a[0].map((x,k)=>lerp(x,b[0][k],t)),az=v(1),r=v(2);
  return{target,eye:[target[0]+Math.sin(az)*r,target[1]+v(3),target[2]+Math.cos(az)*r],fov:v(4)*Math.PI/180,sx:v(5),sy:v(6),wide:v(7)*Math.PI/180}}
@@ -720,17 +753,22 @@ function frame(now){raf=0;if(!seen||document.hidden)return;
  read();cur+=(goal-cur)*(still||window.SNAP?1:Math.min(1,dt*5));if(Math.abs(goal-cur)<.0004)cur=goal;
  const d=Math.min(devicePixelRatio||1,low?1.25:2),w=cv.clientWidth*d|0,h=cv.clientHeight*d|0;
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
- const asp=w/h,wide=cv.clientWidth>=900,C=camera(cur);
+ const it=INTRO?clamp(cur/INTRO):1,p=clamp((cur-INTRO)/(1-INTRO));
+ const asp=w/h,wide=cv.clientWidth>=900;let C=camera(p);
  const fov=Math.max(C.fov,2*Math.atan(Math.tan(C.wide/2)/asp));
- if(wide){const lift=.4*Math.max(0,1-Math.min(cur*6,6-cur*6));C.target=add(C.target,[0,lift,0]);C.eye=add(C.eye,[0,lift,0])}
- const e=add(C.eye,still?[0,0,0]:[px*.12*Math.min(1,Math.hypot(...sub(C.eye,C.target))/3),-py*.06,0]);
+ if(wide){const lift=.4*Math.max(0,1-Math.min(p*6,6-p*6));C.target=add(C.target,[0,lift,0]);C.eye=add(C.eye,[0,lift,0])}
+ if(it<1)C=enter(C,it);
+ const e=add(C.eye,still?[0,0,0]:[Math.sin(time*.9)*.008+px*.12*Math.min(1,Math.hypot(...sub(C.eye,C.target))/3),-py*.06+Math.sin(time*1.3)*.006,0]);
  const view=look(e,C.target),proj=persp(fov,asp,wide?C.sx:0,wide?0:C.sy),vp=mm(proj,view);
- gl.viewport(0,0,w,h);gl.clearColor(.14,.08,.05,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.viewport(0,0,w,h);gl.clearColor(...[.29,.19,.3].map((v,i)=>lerp(v,[.14,.08,.05][i],clamp((it-.3)/.25))),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.useProgram(main);gl.uniformMatrix4fv(uni(main,'vp'),false,vp);gl.uniformMatrix4fv(uni(main,'lv'),false,lv);gl.uniform3fv(uni(main,'eye'),e);gl.uniform1f(uni(main,'alpha'),1);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,smTex);gl.uniform1i(uni(main,'sm'),0);
  const M=uni(main,'m'),A=[['p',3,0],['n',3,3],['c',4,6]];
  gl.uniformMatrix4fv(M,false,I);for(const B of[room,props,stand,...frames])mesh(B,main,A);
  if(Math.hypot(...sub(e,H))>.52)mesh(head,main,A);
+ if(!still){mesh(ext,main,A);const a=smooth(clamp((it-.25)/.35))*1.75;
+  doors.forEach((B,j)=>{const hx=j?.8:-.8,q=j?-a:a,c=Math.cos(q),n=Math.sin(q),m=ident();m[0]=c;m[2]=-n;m[8]=n;m[10]=c;m[12]=hx-c*hx-n*FZ;m[14]=FZ+n*hx-c*FZ;gl.uniformMatrix4fv(M,false,m);mesh(B,main,A)});gl.uniformMatrix4fv(M,false,I);
+  ttl.style.opacity=clamp((it-.6)*4)*clamp(1-p*30)}
  /* logo pieces fly in and lock */
  logo.forEach((B,i)=>{const k=still?1:Math.max(0,Math.min(1,(time-.15-i*.13)/.8)),o=1-(1-Math.pow(1-k,3)),m=ident(),a=i*2.3;m[12]=Math.cos(a)*o*1.6;m[13]=Math.sin(a)*o*1.1;m[14]=o*1.4;gl.uniformMatrix4fv(M,false,m);if(k>0)mesh(B,main,A)});
  if(!still){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
@@ -742,16 +780,27 @@ function frame(now){raf=0;if(!seen||document.hidden)return;
  const tp=loc(texP,'p'),tu=loc(texP,'u');gl.enableVertexAttribArray(tp);gl.enableVertexAttribArray(tu);
  /* the menu scrolls while the guest reads */
  const t=screen.tex,vis=Math.min(1,(t.w/t.h)/(screen.w/screen.h));if(!still)scrollT+=dt;screen.sc=[1,vis];screen.off=[0,(1-vis)*(.5-.5*Math.cos(Math.max(0,scrollT-1.5)*.45))];
- for(const q of[screen,qr,...pictures]){gl.bindTexture(gl.TEXTURE_2D,q.tex.t);gl.bindBuffer(gl.ARRAY_BUFFER,q.buf);gl.vertexAttribPointer(tp,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(tu,2,gl.FLOAT,false,20,12);gl.uniform2fv(uni(texP,'off'),q.off);gl.uniform2fv(uni(texP,'sc'),q.sc);gl.uniform1f(uni(texP,'dim'),q===screen?1:.94);gl.drawArrays(gl.TRIANGLES,0,6)}
+ for(const q of[screen,qr,...pictures]){if(still&&q===shopSign)continue;gl.bindTexture(gl.TEXTURE_2D,q.tex.t);gl.bindBuffer(gl.ARRAY_BUFFER,q.buf);gl.vertexAttribPointer(tp,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(tu,2,gl.FLOAT,false,20,12);gl.uniform2fv(uni(texP,'off'),q.off);gl.uniform2fv(uni(texP,'sc'),q.sc);gl.uniform1f(uni(texP,'dim'),q===screen?1:.94);gl.drawArrays(gl.TRIANGLES,0,6)}
  reset();
- const k=cur*(K.length-1),stop=Math.round(k),on=Math.abs(k-stop)<.34?stop:-1;
- film.dataset.p=cur.toFixed(3);
+ const k=p*(K.length-1),stop=Math.round(k),on=it===1&&Math.abs(k-stop)<.34?stop:-1;
+ film.dataset.p=p.toFixed(3);
  if((k>3.5)!==next){next=k>3.5;paintHead()}
  const project=p=>{const x=vp[0]*p[0]+vp[4]*p[1]+vp[8]*p[2]+vp[12],y=vp[1]*p[0]+vp[5]*p[1]+vp[9]*p[2]+vp[13],q=vp[3]*p[0]+vp[7]*p[1]+vp[11]*p[2]+vp[15];return[(x/q+1)/2*cv.clientWidth,(1-y/q)/2*cv.clientHeight]};
  spots.forEach(({el,q:s,stops})=>{const show=stops.includes(on);el.classList.toggle('on',show);el.tabIndex=show?0:-1;if(!show)return;const P=(a,b)=>project(add(s.c,add(mulS(s.right,a*s.w/2),mulS(s.up,b*s.h/2))));const c=[P(-1,1),P(1,1),P(1,-1),P(-1,-1)],xs=c.map(v=>v[0]),ys=c.map(v=>v[1]),x=Math.min(...xs),y=Math.min(...ys),st=el.style;st.left=x+'px';st.top=y+'px';st.width=Math.max(...xs)-x+'px';st.height=Math.max(...ys)-y+'px'});
  if(loading.style.opacity!=='0'){loading.style.opacity='0'}
  if(!still)raf=requestAnimationFrame(frame);
 }
+const ttl=$('#ttl'),play=$('#play');
+/* Play film: scrolls the page for the visitor; any touch or wheel hands control back */
+let playing=0,prev=0,pos=0;
+const span=()=>[film.getBoundingClientRect().top+scrollY,film.offsetHeight-cv.clientHeight];
+const label=()=>{const[a,m]=span(),am=lang==='am';play.textContent=playing?(am?'❚❚ አቁም':'❚❚ Pause'):scrollY>=a+m-4?(am?'↻ እንደገና':'↻ Replay'):(am?'▶ አጫውት':'▶ Play film')};
+const stopPlay=()=>{cancelAnimationFrame(playing);playing=0;label()};
+function step(now){const[a,m]=span();pos+=m*Math.min(.25,(now-prev)/1000)/48;prev=now;scrollTo({top:Math.min(a+m,pos),behavior:'instant'});if(pos>=a+m){stopPlay();return}playing=requestAnimationFrame(step)}
+play.onclick=()=>{if(playing)return stopPlay();const[a,m]=span();pos=scrollY>=a+m-4?a:Math.max(a,scrollY);prev=performance.now();playing=requestAnimationFrame(step);label()};
+for(const t of['wheel','touchstart','keydown','pointerdown'])addEventListener(t,e=>{if(playing&&e.target!==play)stopPlay()},{passive:true});
+addEventListener('scroll',()=>{if(!playing)label()},{passive:true});
+new MutationObserver(label).observe(document.documentElement,{attributeFilter:['lang']});label();
 const wake=()=>{if(!raf){last=0;raf=requestAnimationFrame(frame)}};
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake()}).observe(film);
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);document.addEventListener('visibilitychange',wake);
