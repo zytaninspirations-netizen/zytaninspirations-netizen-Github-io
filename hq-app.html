@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Zaytan HQ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#15203b;--card:#1f2c4d;--ink:#fbf5ea;--mut:#a9b0c6;--or:#ea7317;--ok:#22c65a;--bad:#ff5d52;--line:#31406a}
+*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}body{background:var(--bg);color:var(--ink);max-width:520px;margin:auto;padding:12px 12px 84px}
+input,select,textarea,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:9px 11px;background:#fff;color:#15203b;max-width:100%}input,textarea,.w{width:100%;margin-bottom:8px}
+button{cursor:pointer}button.p{background:var(--or);border-color:var(--or);color:#fff}button:disabled{opacity:.5}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px}.m{color:var(--mut);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;gap:8px}.tag{font-size:12px;border-radius:20px;padding:3px 9px;border:1px solid var(--line);white-space:nowrap;height:fit-content}
+.paying,.done{color:var(--ok)}.prospect,.open,.late{color:var(--or)}.missed{color:var(--bad)}.btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}h3{margin:14px 0 8px;font-size:15px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;max-width:520px;margin:auto;background:var(--card);border-top:1px solid var(--line)}nav button{flex:1;background:none;border:0;border-radius:0;color:var(--mut);font-size:12px;padding:13px 2px}nav button.on{color:var(--or);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.stats .c{text-align:center;margin:0}.stats b{font-size:22px;display:block}
+</style></head><body><main id="v"><p class="m">Loading…</p></main><nav id="n"></nav>
+<script>
+const API='https://wcmtlhqsbrebsvnwkwih.supabase.co/functions/v1/hq';
+const tg=window.Telegram&&window.Telegram.WebApp;
+let S=null,tab=null,q='',filter='all',picked=new Set(),busy=false;
+const $=id=>document.getElementById(id);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(x,f,c){const b=el('button',c,x);b.onclick=f;return b}
+const say=t=>tg&&tg.showAlert?tg.showAlert(t):alert(t);
+const can=p=>S.can.includes(p);
+async function call(body){if(busy)return false;busy=true;
+ try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...body,initData:tg?tg.initData:''})});const d=await r.json();
+  if(!r.ok){say(d.error||'Failed');if(!S)$('v').replaceChildren(el('p','c',d.error||'Failed'));return false}S=d;render();return true}
+ catch(e){say('No connection. Try again.');return false}finally{busy=false}}
+const cafe=id=>S.cafes.find(c=>c.id===id)||{name:'(removed)'};
+const person=id=>(S.users.find(u=>u.id===id)||{}).name||'?';
+const stateOf=m=>m.status==='open'&&m.day<S.today?'missed':m.status;
+function card(title,sub,tag,cls){const c=el('div','c'),r=el('div','row'),l=el('div');l.append(el('b',null,title));if(sub)l.append(el('div','m',sub));r.append(l);if(tag)r.append(el('span','tag '+(cls||tag),tag));c.append(r);return c}
+function btns(c,...b){const d=el('div','btns');d.append(...b.filter(Boolean));c.append(d)}
+function select(opts,val){const s=el('select','w');opts.forEach(([v,t])=>{const o=el('option',null,t);o.value=v;s.append(o)});if(val!=null)s.value=val;return s}
+function openUrl(u){tg&&tg.openLink?tg.openLink(u):window.open(u)}
+function mission(m,v){const s=stateOf(m),c=cafe(m.cafe_id),k=card(c.name,m.day+' · '+person(m.user_id)+(m.result?'\n'+m.result+': '+m.note:''),s);
+ if(m.status==='open'&&m.day<=S.today&&(m.user_id===S.me.id||S.me.role==='Owner')){const r=select([['','Result…'],['interested','Interested'],['follow up','Follow up'],['not interested','Not interested']]),t=el('textarea');t.placeholder='Who did you meet? What did they say?';
+  const d=el('div','btns');d.append(r,t,btn('Send report',()=>call({action:'report',id:m.id,result:r.value,note:t.value}),'p'));k.append(d)}
+ if(S.me.role==='Owner'&&m.status==='open')btns(k,btn('Cancel mission',()=>{if(confirm('Cancel this mission?'))call({action:'cancel',id:m.id})}));
+ v.append(k)}
+const views={
+ Home(v){const n=s=>S.cafes.filter(c=>c.status===s).length,missed=S.missions.filter(m=>stateOf(m)==='missed');
+  const g=el('div','stats');[['Paying',n('paying')],['Prospects',n('prospect')],['Missed',missed.length]].forEach(([a,b])=>{const c=el('div','c');c.append(el('b',a==='Missed'&&b?'missed':null,b),el('span','m',a));g.append(c)});v.append(g);
+  v.append(el('h3',null,'Team, last 30 days'));const from=new Date(Date.parse(S.today)-30*864e5).toISOString().slice(0,10);
+  S.users.filter(u=>!['pending','blocked'].includes(u.role)).forEach(u=>{const ms=S.missions.filter(m=>m.user_id===u.id&&m.day>=from&&m.day<=S.today),c=s=>ms.filter(m=>stateOf(m)===s).length;
+   v.append(card(u.name,`${u.role}\nOn time ${c('done')} · Late ${c('late')} · Missed ${c('missed')} · Open ${c('open')}`,!ms.length?'No missions':c('missed')?'Failing':'OK',!ms.length?'prospect':c('missed')?'missed':'done'))});
+  if(missed.length){v.append(el('h3',null,'Missed'));missed.forEach(m=>mission(m,v))}},
+ 'Cafés'(v){const i=el('input');i.placeholder='Search';i.value=q;const f=select([['all','All'],['paying','Paying'],['prospect','On the way'],['sample','Sample']],filter),list=el('div');
+  const draw=()=>{list.replaceChildren();S.cafes.filter(c=>(filter==='all'||c.status===filter)&&(c.name+' '+(c.area||'')).toLowerCase().includes(q.toLowerCase())).forEach(c=>{
+    const k=card(c.name,[c.area,c.phone].filter(Boolean).join(' · '),c.status);const b=[];
+    if(c.url)b.push(btn('Open',()=>openUrl(c.url),'p'),btn('Copy link',()=>{navigator.clipboard.writeText(c.url).then(()=>say('Copied'),()=>say(c.url))}));
+    if(c.sheet_url)b.push(btn('Price sheet',()=>openUrl(c.sheet_url)),btn('Copy sheet link',()=>{navigator.clipboard.writeText(c.sheet_url).then(()=>say('Copied'),()=>say(c.sheet_url))}));
+    if(can('pipe'))b.push(btn(c.sheet_url?'Change sheet':'+ Sheet link',()=>{const u=prompt('Google Sheet link for '+c.name,c.sheet_url||'');if(u!==null)call({action:'setSheet',id:c.id,url:u})}));
+    if(can('money'))b.push(c.status==='paying'?btn('Disable paying',()=>{if(confirm('Stop counting '+c.name+' as paying?'))call({action:'setStatus',id:c.id,status:'prospect'})}):btn('Mark paying',()=>{if(confirm('Has '+c.name+' really paid?'))call({action:'setStatus',id:c.id,status:'paying'})}));
+    if(can('pipe')&&c.status!=='paying')b.push(btn(c.status==='sample'?'To prospect':'To sample',()=>call({action:'setStatus',id:c.id,status:c.status==='sample'?'prospect':'sample'})));
+    if(can('assign')){const on=picked.has(c.id);b.push(btn(on?'✓ Picked':'Pick for mission',()=>{on?picked.delete(c.id):picked.add(c.id);draw()},on?'p':''))}
+    btns(k,...b);list.append(k)})};
+  i.oninput=()=>{q=i.value;draw()};f.onchange=()=>{filter=f.value;draw()};v.append(i,f);
+  if(can('add')){const d=el('details','c'),n=el('input'),a=el('input'),p=el('input'),u=el('input');n.placeholder='Café name';a.placeholder='Area';p.placeholder='Phone';u.placeholder='Website link (https://…)';d.append(el('summary',null,'+ Add café'),n,a,p,u,btn('Save',()=>call({action:'addCafe',name:n.value,area:a.value,phone:p.value,url:u.value}),'p'));v.append(d)}
+  v.append(list);draw()},
+ Missions(v){if(can('assign')){const c=el('div','c');const who=select(S.users.filter(u=>!['pending','blocked'].includes(u.role)).map(u=>[u.id,u.name+' ('+u.role+')'])),d=el('input');d.type='date';d.min=S.today;d.value=S.today;
+   c.append(el('b',null,'New mission'),el('div','m',picked.size?[...picked].map(i=>cafe(i).name).join(', '):'First pick cafés in the Cafés tab.'),who,d,btn('Assign',async()=>{const ids=[...picked];if(!ids.length)return say('Pick cafés first.');picked=new Set();if(!await call({action:'assign',cafeIds:ids,userId:who.value,day:d.value}))picked=new Set(ids)},'p'));v.append(c)}
+  if(!S.missions.length)v.append(el('p','m','No missions yet.'));S.missions.forEach(m=>mission(m,v))},
+ 'Sales kit'(v){[['Pitch','Your menu on every guest’s phone. Change a price without reprinting.'],['Prices','Starter 6,000 · Business 8,000 · Premium 10,000 ETB. Then 500 ETB a month after free support.'],['Too expensive?','Ask what one menu reprint costs them, and how often they reprint.'],['Before price','Show a sample menu on your phone.']].forEach(([a,b])=>v.append(card(a,b)))},
+ Team(v){const w=S.users.filter(u=>u.id!==S.me.id);if(can('announce')){const t=el('textarea');t.placeholder='Announcement to the whole team';v.append(t,btn('Send',async()=>{if(await call({action:'announce',text:t.value}))say('Sent')},'p'))}
+  if(can('approve')){v.append(el('h3',null,'People'));if(!w.length)v.append(el('p','m','Nobody yet. Ask them to press Start on the bot.'));w.forEach(u=>{const k=card(u.name,'ID '+u.id,u.role,u.role==='pending'?'prospect':u.role==='blocked'?'missed':'done');const s=select(['Team member','Manager','CSO','CMO','CFO','CEO','blocked'].map(r=>[r,r]),u.role==='pending'?'Team member':u.role);
+    btns(k,s,btn('Set role',()=>{if(confirm('Make '+u.name+' '+s.value+'?'))call({action:'setRole',userId:u.id,role:s.value})},'p'));v.append(k)})}}
+};
+function render(){const v=$('v'),n=$('n');v.replaceChildren();n.replaceChildren();
+ if(!S.can.length){v.append(card('Waiting for approval','The owner has to approve you.'));return}
+ const tabs=Object.keys(views).filter(t=>(t!=='Home'||can('monitor'))&&(t!=='Team'||can('announce')||can('approve')));if(!tabs.includes(tab))tab=tabs[0];
+ v.append(el('p','m',S.me.name+' · '+S.me.role));tabs.forEach(t=>n.append(btn(t,()=>{tab=t;render();scrollTo(0,0)},t===tab?'on':'')));views[tab](v)}
+if(tg){tg.ready();tg.expand()}
+call({action:'load'});
+</script></body></html>
