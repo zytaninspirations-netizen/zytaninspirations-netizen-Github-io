@@ -246,7 +246,10 @@ $("clr").onclick=function(){cart={};render()};
 $("sw").onclick=function(){render();$("sheet").className="ov";$("waiter").className="ov show"};
 $("wc").onclick=function(){$("waiter").className="ov"};$("tbl").oninput=render;
 $("send").onclick=function(){var t=$("ct").value.trim(),n=$("cn").value.trim();if(!t){$("ce").textContent="አስተያየትዎን ይጻፉ · Please write your comment first";return}
- $("ce").textContent="";location.href="https://t.me/+251928872727?text="+encodeURIComponent("Shegye Buna comment"+(n?"\nName: "+n:"")+"\n"+t)};
+ var msg=encodeURIComponent("Shegye Buna comment"+(n?"\nName: "+n:"")+"\n"+t);
+ /* opens the Telegram app with the message already typed; the link below is the backup */
+ $("ce").innerHTML="ቴሌግራም ውስጥ Send ይጫኑ · Just press Send in Telegram<br><a style='color:var(--gold)' href='https://t.me/+251928872727?text="+msg.replace(/'/g,"%27")+"'>ካልተከፈተ እዚህ ይጫኑ · Didn't open? Tap here</a>";
+ location.href="tg://resolve?phone=251928872727&text="+msg};
 
 /* ---------- steam (fades out before every canvas edge, so no box shows) ---------- */
 var steams=[];
