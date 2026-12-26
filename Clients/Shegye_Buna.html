@@ -76,7 +76,6 @@ footer p{margin:7px 0}footer a{color:var(--gold);font-weight:700;text-underline-
 .ol{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}.ol>div:first-child{flex:1;font-weight:700;font-size:14px}.ol small{display:block;font-weight:400;color:var(--mute)}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:19px;margin:12px 0;color:var(--gold)}.empty{color:var(--mute);text-align:center;padding:16px}
 .btn{border:0;border-radius:99px;padding:11px 20px;font-weight:700;font-size:14px;margin:3px;background:rgba(255,255,255,.14);color:var(--cream)}.btn.gd{background:linear-gradient(180deg,#f7d38c,#b9822f);color:#2a160b}
-#tbl{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--cream);font:600 16px Outfit,sans-serif;margin-bottom:8px}
 #waiter{background:var(--grain),#1d0f08;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:auto}
 #waiter h3{font-size:25px;margin:4px 0 0;text-align:center;color:var(--gold)}#waiter .bell{font-size:42px;text-align:center;animation:ring 1.2s infinite}
 @keyframes ring{0%,100%{transform:none}15%{transform:rotate(18deg)}30%{transform:rotate(-16deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}}
@@ -113,7 +112,7 @@ footer p{margin:7px 0}footer a{color:var(--gold);font-weight:700;text-underline-
 <footer>
 <p>Prices in ETB · ዋጋው በብር</p>
 <p>Powered by <a href="https://zaytan.site" target="_blank" rel="noopener">Zaytan Inspirations</a></p>
-<p>Coded by <a href="https://zaytan.site/portfolios/zeki.html" target="_blank" rel="noopener">Zeki</a> and Yakob</p>
+<p>Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Zeki</a> and Yakob</p>
 <p>© <span id="yr">2026</span> Shegye Buna · ሸግዬ ቡና. All rights reserved.</p>
 </footer>
 
@@ -121,7 +120,6 @@ footer p{margin:7px 0}footer a{color:var(--gold);font-weight:700;text-underline-
 <div class="ov" id="sheet"><div class="sheetbox" role="dialog" aria-label="Your order">
 <h3>ትዕዛዝዎ · Your Order</h3><div id="ol"></div>
 <div class="tot"><span>ጠቅላላ · Total</span><span id="tt"></span></div>
-<input id="tbl" placeholder="የጠረጴዛ ቁጥር · Table number" inputmode="numeric" maxlength="6">
 <button class="btn gd" id="sw">🔔 ለአስተናጋጅ አሳይ · Show waiter</button><button class="btn" id="clr">Clear</button><button class="btn" id="cs">Close</button>
 </div></div>
 <div class="ov" id="waiter"><div class="bell">🔔</div><h3>ይህን ትዕዛዝ ያቅርቡልኝ<br><span style="font-size:17px;font-family:Outfit">Please serve this order</span></h3><div id="wt"></div><div id="wl"></div>
@@ -228,7 +226,7 @@ function render(){
   h+="<div class='ol'><div class='am'>"+esc(it.am)+"<small>"+esc(it.en)+" · "+money(it.p)+"</small></div><div class='q has' data-id='"+esc(k)+"'><button class='m' aria-label='Remove one'>−</button><em>"+cart[k]+"</em><button class='p' aria-label='Add one'>+</button></div><b style='min-width:64px;text-align:right'>"+(cart[k]*it.p).toLocaleString("en-US")+"</b></div>";
   w+="<div><b>"+cart[k]+" ×</b><span class='am'>"+esc(it.am)+"<small>"+esc(it.en)+"</small></span></div>"}
  $("ol").innerHTML=h||"<div class='empty'>ምንም አልመረጡም · No items yet</div>";$("tt").textContent=money(T[1]);$("wl").innerHTML=w;
- $("wt").textContent=($("tbl").value?"Table "+$("tbl").value+" · ":"")+"Total "+money(T[1]);
+ $("wt").textContent="Total "+money(T[1]);
  if(!T[0]){$("sheet").className="ov";$("waiter").className="ov"}}
 function fly(x,y){
  if(reduce||!document.body.animate)return;
@@ -244,12 +242,9 @@ $("vo").onclick=function(){$("sheet").className="ov show"};$("cs").onclick=funct
 $("sheet").onclick=function(e){if(e.target===this)this.className="ov"};
 $("clr").onclick=function(){cart={};render()};
 $("sw").onclick=function(){render();$("sheet").className="ov";$("waiter").className="ov show"};
-$("wc").onclick=function(){$("waiter").className="ov"};$("tbl").oninput=render;
+$("wc").onclick=function(){$("waiter").className="ov"};
 $("send").onclick=function(){var t=$("ct").value.trim(),n=$("cn").value.trim();if(!t){$("ce").textContent="አስተያየትዎን ይጻፉ · Please write your comment first";return}
- var msg=encodeURIComponent("Shegye Buna comment"+(n?"\nName: "+n:"")+"\n"+t);
- /* opens the Telegram app with the message already typed; the link below is the backup */
- $("ce").innerHTML="ቴሌግራም ውስጥ Send ይጫኑ · Just press Send in Telegram<br><a style='color:var(--gold)' href='https://t.me/+251928872727?text="+msg.replace(/'/g,"%27")+"'>ካልተከፈተ እዚህ ይጫኑ · Didn't open? Tap here</a>";
- location.href="tg://resolve?phone=251928872727&text="+msg};
+ $("ce").textContent="";location.href="https://t.me/+251928872727?text="+encodeURIComponent("Shegye Buna comment"+(n?"\nName: "+n:"")+"\n"+t)};
 
 /* ---------- steam (fades out before every canvas edge, so no box shows) ---------- */
 var steams=[];
