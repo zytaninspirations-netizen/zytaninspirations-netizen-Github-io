@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smash Burgers & Chao Fan – Menu</title>
+<meta name="claude:search" content="Digital QR restaurant menu for Smash Burgers and Chao Fan fried rice. Browse burgers, vegan burgers, dips, extras and fried rice, tap prices to keep a running total of your picks at the table. Dark and yellow with red accents, like a street-food menu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0e0e10;--card:#19191d;--tx:#f6f3ea;--mu:#a8a59b;--y:#ffd000;--r:#e0262d;--ink:#111;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f7f3ea;--card:#fff;--tx:#18181b;--mu:#6b675c}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f3ea;--card:#fff;--tx:#18181b;--mu:#6b675c}}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:"Poppins",system-ui,sans-serif;padding-bottom:110px}
+.hero{padding:34px 20px 22px;text-align:center;background:radial-gradient(circle at 20% 0,rgba(255,208,0,.22),transparent 55%),radial-gradient(circle at 90% 20%,rgba(224,38,45,.28),transparent 50%)}
+.hero h1{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(34px,10vw,54px);letter-spacing:1px;line-height:1;text-transform:uppercase}
+.hero h1 span{color:var(--y)}.hero h1 b{color:var(--r);font-weight:400}
+.hero p{color:var(--mu);margin-top:10px;font-size:14px}
+.pill{display:inline-block;margin-top:14px;background:var(--y);color:var(--ink);font-weight:700;padding:6px 14px;border-radius:8px;transform:rotate(-2deg);font-size:13px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;padding:10px 14px;overflow-x:auto;border-bottom:1px solid rgba(128,128,128,.25)}
+.top button{flex:none;border:0;border-radius:99px;padding:9px 16px;font:600 13px inherit;font-family:inherit;background:var(--card);color:var(--tx);cursor:pointer}
+.top button.on{background:var(--y);color:var(--ink)}
+.top .lang{margin-left:auto;background:transparent;border:1px solid var(--mu)}
+section{padding:22px 16px 0;max-width:720px;margin:auto}
+h2{font-family:Impact,"Arial Black",sans-serif;font-size:28px;text-transform:uppercase;letter-spacing:.5px}
+.chao h2{color:var(--r)}.burg h2{color:var(--y)}
+.sub{color:var(--mu);font-size:12px;margin:2px 0 12px}
+.item{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;justify-content:space-between;border-left:4px solid var(--y)}
+.chao .item{border-left-color:var(--r)}
+.item h3{font-size:15px}.item p{color:var(--mu);font-size:12px;margin-top:3px;line-height:1.4}
+.px{display:flex;gap:6px;flex:none}
+.px button{border:0;border-radius:10px;padding:8px 10px;min-width:62px;cursor:pointer;background:var(--y);color:var(--ink);font:700 14px inherit;font-family:inherit;line-height:1.1}
+.chao .px button{background:var(--r);color:#fff}
+.px small{display:block;font-size:9px;font-weight:600;opacity:.75;text-transform:uppercase}
+.px button:active{transform:scale(.93)}
+.box{background:var(--y);color:var(--ink);border-radius:18px;padding:16px;margin-top:16px}
+.chao .box{background:#1d2a4d;color:#fff}
+.box h3{font-family:Impact,"Arial Black",sans-serif;font-size:22px;text-transform:uppercase}
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(0,0,0,.25);font-weight:600;font-size:14px}
+.chao .row{border-color:rgba(255,255,255,.25)}
+.row button{border:0;background:var(--ink);color:#fff;border-radius:8px;padding:6px 12px;font:700 13px inherit;font-family:inherit;cursor:pointer}
+.note{color:var(--mu);font-size:11px;text-align:center;margin:22px 16px 0}
+.credit{margin-top:8px}.credit a{color:var(--r);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);box-shadow:0 -6px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;z-index:9}
+.bar .t{flex:1;font-weight:700;font-size:15px}.bar .t small{display:block;color:var(--mu);font-weight:500;font-size:11px}
+.bar a,.bar button{border:0;border-radius:12px;padding:12px 16px;font:700 14px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.wa{background:#25d366;color:#04200e}.call{background:var(--y);color:var(--ink)}
+.clr{background:transparent;color:var(--mu);padding:12px 8px!important}
+.hide{display:none}
+.hero{position:relative;overflow:hidden}
+.hero h1,.hero p,.pill{position:relative;z-index:1}
+.hero h1{animation:up .7s both}.hero p{animation:up .7s .15s both}
+.hero h1 span{background:linear-gradient(90deg,var(--y) 30%,#fff 50%,var(--y) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 3.5s linear infinite}
+.pill{animation:pil 3s ease-in-out infinite}
+.fl i{position:absolute;font-style:normal;font-size:26px;opacity:.28;animation:flt 9s ease-in-out infinite}
+.fl i:nth-child(1){left:6%;top:18%}.fl i:nth-child(2){right:8%;top:12%;animation-delay:-2s}.fl i:nth-child(3){left:14%;bottom:12%;animation-delay:-4s}.fl i:nth-child(4){right:16%;bottom:16%;animation-delay:-6s}.fl i:nth-child(5){left:46%;top:4%;animation-delay:-3s}.fl i:nth-child(6){right:36%;bottom:4%;animation-delay:-5s}
+.item,.box{animation:up .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .2s}
+.item:active{transform:scale(.985)}
+.item .px button,.row button{transition:transform .15s,box-shadow .2s}
+.bump{animation:bmp .35s}
+.fly{position:fixed;z-index:20;font-weight:800;color:var(--y);pointer-events:none;animation:fy .8s ease-out forwards;text-shadow:0 1px 4px #000}
+.bar:not(.hide){animation:bu .4s cubic-bezier(.2,.8,.2,1)}
+.top button{transition:background .2s,transform .15s}.top button:active{transform:scale(.92)}
+.burg:not(.hide),.chao:not(.hide){animation:fd .35s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+@keyframes sh{to{background-position:-250% 0}}
+@keyframes pil{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(1deg) scale(1.06)}}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(10deg)}}
+@keyframes bmp{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes fy{to{transform:translateY(-46px);opacity:0}}
+@keyframes bu{from{transform:translateY(100%)}to{transform:none}}
+.bar .t{cursor:pointer}.vw{background:var(--y);color:var(--ink)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10;animation:fd .25s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--card);color:var(--tx);border-radius:22px 22px 0 0;max-height:80vh;max-width:720px;margin:auto;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+.sheet.open{transform:none}
+.sh-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}
+.sh-h h3{font-family:Impact,"Arial Black",sans-serif;font-size:24px;text-transform:uppercase;color:var(--y)}
+.sh-h button{border:0;background:rgba(128,128,128,.25);color:var(--tx);width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer}
+#lst{overflow:auto;padding:0 18px;flex:1}
+.cr{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(128,128,128,.25);animation:up .3s both}
+.cn{flex:1}.cn b{font-size:14px}.cn small{display:block;color:var(--mu);font-size:12px}
+.st{display:flex;align-items:center;gap:8px}.st button{width:30px;height:30px;border:0;border-radius:50%;background:var(--y);color:var(--ink);font:800 16px inherit;font-family:inherit;cursor:pointer}.st span{min-width:18px;text-align:center;font-weight:700}
+.cp{min-width:56px;text-align:right;font-weight:700}
+.sh-f{padding:12px 18px 16px}.sh-t{display:flex;justify-content:space-between;font-size:19px;font-weight:700}
+.sh-n{color:var(--mu);font-size:12px;text-align:center;margin:8px 0 2px}
+.sh-f .clr{display:block;margin:4px auto 0;border:0;font:600 13px inherit;font-family:inherit;cursor:pointer;text-decoration:underline}
+.sbtn{position:relative;z-index:1;margin-top:14px;border:0;border-radius:14px;padding:13px 24px;font:800 16px inherit;font-family:inherit;background:var(--r);color:#fff;cursor:pointer;animation:gl 2s infinite;box-shadow:0 6px 0 #9d1a20}
+.sbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #9d1a20}
+.sbtn i,.top .sun i{display:inline-block;font-style:normal;animation:dc 2.4s ease-in-out infinite}
+.top .sun{background:var(--r);color:#fff}
+@keyframes gl{0%{box-shadow:0 6px 0 #9d1a20,0 0 0 0 rgba(224,38,45,.55)}70%,100%{box-shadow:0 6px 0 #9d1a20,0 0 0 18px rgba(224,38,45,0)}}
+@keyframes dc{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-25deg) scale(1.2)}85%{transform:rotate(20deg) scale(1.2)}}
+#su{z-index:12}
+#sb2{overflow:auto;padding:0 18px;flex:1}
+.chs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.chs button{border:0;border-radius:99px;padding:7px 13px;font:600 12px inherit;font-family:inherit;background:rgba(128,128,128,.2);color:var(--tx);cursor:pointer}
+.chs button.on{background:var(--y);color:var(--ink)}
+.chs small{align-self:center;color:var(--mu);font-size:11px;margin-right:2px}
+.rl{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:10px 12px;margin-bottom:8px;border-left:4px solid var(--y);position:relative;overflow:hidden;min-height:78px}
+.rl:nth-of-type(2){border-left-color:var(--r)}
+.rl.spin{box-shadow:inset 0 0 0 1px var(--y)}
+.rl.spin .rb b,.rl.spin .re{filter:blur(1.6px);transform:translateY(2px)}
+.rl.spin::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),transparent 30%,transparent 70%,var(--bg));pointer-events:none;opacity:.9}
+.re{font-size:30px;width:38px;text-align:center;flex:none}
+.rb{flex:1;min-width:0}.rb small{display:block;color:var(--mu);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.rb b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.rb span{display:block;color:var(--mu);font-size:12px}
+.rp{font-weight:800;color:var(--y);min-width:36px;text-align:right}
+.hd{border:1px solid var(--mu);background:transparent;color:var(--mu);border-radius:8px;padding:5px 9px;font:600 11px inherit;font-family:inherit;cursor:pointer;flex:none}
+.hd.on{background:var(--r);border-color:var(--r);color:#fff}
+.rl.land{animation:ld .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ld{from{transform:translateY(-14px) scale(.96);opacity:.4}}
+.sa{display:flex;gap:10px;margin-top:12px}
+.sa button{flex:1;border:0;border-radius:12px;padding:13px 10px;font:800 14px inherit;font-family:inherit;cursor:pointer}
+.sa button:disabled{opacity:.45}
+.sg{background:var(--r);color:#fff}.sd{background:var(--y);color:var(--ink)}
+.tst{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--y);color:var(--ink);font-weight:700;font-size:14px;padding:10px 18px;border-radius:99px;z-index:30;animation:up .3s both;white-space:nowrap}
+.fbx{margin-top:26px}.fbx h2{color:var(--tx)}
+.fbx .stars{display:flex;gap:4px;margin:6px 0 10px}
+.fbx .stars button{border:0;background:none;font-size:34px;line-height:1;color:rgba(128,128,128,.45);cursor:pointer;padding:2px}
+.fbx .stars button.on{color:var(--y)}
+.fbx input,.fbx textarea{width:100%;display:block;margin-bottom:8px;background:var(--card);color:var(--tx);border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:12px 14px;font:500 15px inherit;font-family:inherit;resize:vertical}
+.fbx input:focus,.fbx textarea:focus{outline:2px solid var(--y);outline-offset:1px}
+.fbx .two{display:flex;gap:8px}.fbx .two input:first-child{flex:2}.fbx .two input:last-child{flex:1}
+.fsend{width:100%;border:0;border-radius:14px;padding:14px;font:800 16px inherit;font-family:inherit;background:var(--r);color:#fff;cursor:pointer;box-shadow:0 5px 0 #9d1a20}
+.fsend:active{transform:translateY(3px);box-shadow:0 2px 0 #9d1a20}.fsend:disabled{opacity:.5}
+.fr{min-height:20px;margin-top:10px;text-align:center;font-weight:600;font-size:14px}.fr.ok{color:#1f9d55}.fr.er{color:var(--r)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.hero{--mu:#e4ddca;color:#fff;padding-top:44px;perspective:800px;background:radial-gradient(circle at 15% 0,rgba(23,128,72,.6),transparent 55%),radial-gradient(circle at 90% 10%,rgba(224,38,45,.55),transparent 55%),#0c1512}
+.lights{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-around;border-top:2px solid #2c5a40}
+.lights b{width:10px;height:15px;border-radius:50%;margin-top:2px;color:#ffd000;background:currentColor;box-shadow:0 0 12px 3px currentColor;animation:tw 1.4s infinite}
+.lights b:nth-child(3n){color:#ff4248}.lights b:nth-child(3n+1){color:#3ee08a;animation-delay:.5s}
+@keyframes tw{50%{opacity:.35}}
+.xm{position:relative;z-index:1;transform-style:preserve-3d;transition:transform .2s;margin-bottom:22px}
+.tree{width:96px;height:120px;margin:0 auto 6px;position:relative;transform-style:preserve-3d;animation:spin 7s linear infinite}
+.tree i{position:absolute;inset:0;background:linear-gradient(#35c873,#0d5c31);clip-path:polygon(50% 8%,74% 38%,62% 38%,86% 66%,70% 66%,98% 90%,56% 90%,56% 100%,44% 100%,44% 90%,2% 90%,30% 66%,14% 66%,38% 38%,26% 38%)}
+.tree i:nth-child(2){transform:rotateY(60deg);filter:brightness(.8)}.tree i:nth-child(3){transform:rotateY(120deg);filter:brightness(1.2)}
+.tree em{position:absolute;top:-8px;left:0;right:0;font-style:normal;font-size:26px;color:#ffd000;text-shadow:0 0 14px #ffd000}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.merry{font:italic 900 clamp(32px,9.5vw,54px)/1.1 Georgia,serif;color:#ffe27a;text-shadow:0 1px 0 #d9a400,0 2px 0 #b98700,0 3px 0 #9a6f00,0 4px 0 #7c5800,0 5px 0 #5e4200,0 10px 18px rgba(0,0,0,.6)}
+.gena{font-weight:700;margin-top:8px}
+.hero h1{filter:drop-shadow(0 3px 0 #000) drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.snow{position:absolute;top:-20px;color:#fff;font-style:normal;pointer-events:none;animation:sn linear infinite}
+@keyframes sn{to{transform:translate(30px,720px) rotate(360deg)}}
+.credit{line-height:1.9}
+#tb{width:100%;margin:10px 0;padding:11px;border-radius:12px;border:1px solid var(--mu);background:transparent;color:var(--tx);font:inherit}
+.big{display:block;width:100%;border:0;border-radius:14px;padding:14px;background:var(--y);color:#111;font:800 16px inherit;font-family:inherit;cursor:pointer}
+#wt{position:fixed;inset:0;z-index:50;background:#fff;color:#111;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 30px}
+#wt.hide{display:none}#wt h2{margin-bottom:10px}
+#wt .wl{display:flex;justify-content:space-between;gap:12px;font-size:20px;font-weight:700;padding:12px 0;border-bottom:1px solid #ddd}
+#wt .tl{font-size:28px;font-weight:900;margin:16px 0}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.snow{display:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="lights" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="xm" id="xm"><div class="tree" aria-hidden="true"><i></i><i></i><i></i><em>★</em></div><div class="merry">Merry Christmas</div><p class="gena">🎄 መልካም ገና 🎁</p></div>
+<div class="fl" aria-hidden="true"><i>🍔</i><i>🍚</i><i>🔥</i><i>🍟</i><i>🥢</i><i>🌶️</i></div>
+<h1><span>Smash</span> Burgers<br><b>+ Chao Fan</b></h1>
+<p id="tag">Smashed fresh. Wok-fired hot. Tap a price to keep your total.</p>
+<div class="pill" id="hrs">Open 8:30 AM – 2:30 AM</div><br><button class="sbtn" id="sb"><i>🎲</i> <span id="sbt">Surprise me</span></button>
+</header>
+<nav class="top">
+<button class="on" data-t="burg" id="nb">Burgers</button>
+<button data-t="chao" id="nc">Chao Fan</button>
+<button class="sun" id="nsu"><i>🎲</i> <span id="nsut">Surprise me</span></button>
+<button class="lang" id="lg">አማ</button>
+</nav>
+
+<section class="burg" id="burg"></section>
+<section class="chao hide" id="chao"></section>
+<section class="fbx" id="fbx"><h2 id="fbt">Leave a comment</h2><p class="sub" id="fbs">Tell us how we did. Your comment goes straight to our team.</p>
+<div class="stars" id="stars" role="group" aria-label="Rating"><button type="button" data-s="1" aria-label="1 star">★</button><button type="button" data-s="2" aria-label="2 stars">★</button><button type="button" data-s="3" aria-label="3 stars">★</button><button type="button" data-s="4" aria-label="4 stars">★</button><button type="button" data-s="5" aria-label="5 stars">★</button></div>
+<input id="fn" maxlength="40" placeholder="Your name" autocomplete="name" aria-label="Your name">
+<textarea id="fm" maxlength="500" rows="4" placeholder="Your comment" aria-label="Your comment"></textarea>
+<button class="fsend" id="fs" type="button">Send comment</button><p class="fr" id="fr" role="status" aria-live="polite"></p></section>
+<p class="note" id="vat">Prices in birr and include 15% VAT & 5% service charge.</p>
+<p class="note credit">© <span class="yr"></span> Smash Burgers &amp; Chao Fan. All rights reserved.<br>Powered by <a href="https://zaytan.site" target="_blank" rel="noopener">Zaytan Inspirations</a><br>Coded by <a href="https://zaytan.site/portfolios/zeki.html" target="_blank" rel="noopener">ZEKI</a></p>
+
+<div id="wt" class="hide"><div id="wc"></div><button class="big" id="wx">Back</button></div>
+<div class="ov hide" id="ov"></div>
+<div class="sheet" id="sh"><div class="sh-h"><h3 id="sht">Your cart</h3><button id="cls" aria-label="Close">✕</button></div><div id="lst"></div><div class="sh-f"><div class="sh-t"><span id="stl">Total</span><b id="sum"></b></div><p class="sh-n" id="shn">Show this to your waiter to order.</p><input id="tb" inputmode="numeric" maxlength="6" placeholder="Table number" aria-label="Table number"><button class="big" id="wb">🧾 Show order to waiter</button><button class="clr" id="clr">Clear</button></div></div>
+<div class="sheet" id="su" role="dialog" aria-modal="true"><div class="sh-h"><h3 id="sut">Surprise me</h3><button id="suc" aria-label="Close">✕</button></div>
+<div id="sb2"><div class="chs" id="mch"></div><div class="chs" id="bch"></div><div id="rls"><div class="rl" id="rl0"></div><div class="rl" id="rl1"></div><div class="rl" id="rl2"></div></div></div>
+<div class="sh-f"><div class="sh-t"><span id="sul">Total</span><b id="sus"></b></div><div class="sa"><button class="sg" id="sag">Spin again</button><button class="sd" id="sad">Add to cart</button></div></div></div>
+<div class="bar hide" id="bar">
+<div class="t"><span id="cnt">0</span> <span id="it">items</span><small id="tot"></small></div>
+<button class="vw" id="vw">View cart</button>
+</div>
+
+<script>
+var L={en:{b:"Burgers",c:"Chao Fan",tag:"Smashed fresh. Wok-fired hot. Tap a price to keep your total.",hrs:"Open 8:30 AM – 2:30 AM",vat:"Prices in birr and include 15% VAT & 5% service charge.",it:"items",clr:"Clear",call:"Call",s:"Single",d:"Double",t:"Triple",r:"Regular",l:"Large",dips:"Dips",dn:"50 each",ex:"Extras",ad:"Add-ons",total:"Total",hi:"Hi! I'd like to order:",birr:"birr",fr:"Chao Fan – Fried Rice",su:"Surprise me",again:"Spin again",add:"Add to cart",hold:"Hold",held:"Held",any:"Any",m:"Main",dp:"Dip",tp:"Topping",xt:"Extra",none:"No extra",added:"Added to your cart",bd:"Budget",fbt:"Leave a comment",fbs:"Write your name and comment, then tap Send. Telegram opens with your message already written.",fbn:"Your name",fbtb:"Table (optional)",fbm:"Your comment",fbsend:"Send comment",fbsending:"Sending…",fbok:"Opening Telegram… just press Send there.",fber:"Sorry, we could not send it. Please tell your waiter.",fbwait:"Please wait a moment before sending another comment.",fbempty:"Please write a comment or pick a rating."},
+am:{b:"በርገር",c:"ቻው ፋን",tag:"ትኩስ ተሰምቶ፣ በእሳት ተጠብሶ። ዋጋውን ነክተው ትዕዛዝዎን ይምረጡ።",hrs:"ክፍት ከጠዋቱ 2:30 – ሌሊቱ 8:30 ሰዓት",vat:"ዋጋዎች በብር ሲሆኑ 15% ቫት እና 5% የአገልግሎት ክፍያን ያካትታሉ።",it:"ዕቃዎች",clr:"አጽዳ",call:"ደውል",s:"ነጠላ",d:"ድርብ",t:"ሶስትዮሽ",r:"መደበኛ",l:"ትልቅ",dips:"ዲፕ",dn:"እያንዳንዱ 50",ex:"ተጨማሪ",ad:"ተጨማሪ ምግብ",total:"ጠቅላላ",hi:"ሰላም! ማዘዝ እፈልጋለሁ፦",birr:"ብር",fr:"ቻው ፋን – የተጠበሰ ሩዝ",su:"አስገርመኝ",again:"እንደገና",add:"ወደ ጋሪ ጨምር",hold:"ያዝ",held:"ተይዟል",any:"ሁሉም",m:"ዋና",dp:"ዲፕ",tp:"ተጨማሪ ምግብ",xt:"ተጨማሪ",none:"ተጨማሪ የለም",added:"ወደ ጋሪ ተጨምሯል",bd:"በጀት",fbt:"አስተያየት ይስጡ",fbs:"ስምዎንና አስተያየትዎን ይጻፉና ላክ ይጫኑ። ቴሌግራም መልዕክትዎ ተጽፎ ይከፈታል።",fbn:"ስምዎ",fbtb:"ጠረጴዛ",fbm:"አስተያየትዎ",fbsend:"አስተያየት ላክ",fbsending:"በመላክ ላይ…",fbok:"ቴሌግራም እየተከፈተ ነው… እዚያ ላክን ብቻ ይጫኑ።",fber:"ይቅርታ፣ መላክ አልተቻለም። እባክዎ አስተናጋጁን ይንገሩ።",fbwait:"ሌላ አስተያየት ከመላክዎ በፊት እባክዎ ትንሽ ይጠብቁ።",fbempty:"እባክዎ አስተያየት ይጻፉ ወይም ደረጃ ይስጡ።"}};
+/* Comments open this Telegram chat. To change the number, edit it here. */
+var TGLINK="https://t.me/+251944662288";
+var lang="en",cart={};
+var B=[["Beef Burger","beef, house sauce, ketchup, lettuce, tomato, onion",[680,840]],["Cheese","beef, cheese, house sauce, ketchup, lettuce, tomato, onion",[750,880]],["BBQ Cheese","beef, cheese, BBQ sauce, house sauce, ketchup, lettuce, tomato, onion",[780,900]],["Malmö Smash","beef, cheese, smash mayo, pickles, caramelized onion",[950]],["Loqito Bandito","beef, cheese, chili mayo, pico de gallo, pickled red onions",[950]],["Chili","beef, cheese, chili mayo, jalapeño",[780,900]],["Sausage","beef, sausage, house sauce, ketchup, tomato, onion",[780,950]],["Hillbilly BBQ","beef, cheese, BBQ mayo, jalapeno, tomato, caramelized onion",[950]],["Vegan Burger","falafel, vegan sauce, lettuce, tomato",[400,500]],["Vegan Burger with BBQ","falafel, vegan sauce, BBQ sauce, lettuce, tomato",[450,580]],["Triple","beef x3, cheese, house sauce, ketchup, lettuce, tomato, onion",[1200],"t"]];
+var DIPS=["Smash Mayo","Chili Mayo","BBQ Mayo","House Sauce","BBQ Sauce"];
+var EX=[["Beef Patty",280],["Cheese",80],["French Fries",300]];
+var C=[["Chicken Chaofan","Classic fried rice with tender chicken, egg and vegetables.",[600,700]],["Beef Chaofan","Savory fried rice with tender beef, egg and vegetables.",[570,650]],["Egg Chaofan","Simple, tasty and satisfying fried rice with egg and vegetables.",[400,500]],["Veggie Chaofan","Fresh vegetables and aromatic fried rice.",[370,465]]];
+var AD=[["Chicken Thigh",350],["Orange Chicken",350],["Seoul Chicken",350],["Beijing Beef",300],["Extra Egg",40],["Take away",50]];
+function $(i){return document.getElementById(i)}
+function lab(k,n,two){if(k==="t")return L[lang].t;if(two)return n?L[lang].d:L[lang].s;return ""}
+function pb(name,price,label){return '<button data-n="'+name.replace(/"/g,"&quot;")+(label?" ("+label+")":"")+'" data-p="'+price+'">'+(label?'<small>'+label+'</small>':'')+price+'</button>'}
+function render(){
+var t=L[lang],h="";
+h+='<h2>'+t.b+'</h2><div class="sub">8:30 AM – 2:30 AM</div>';
+B.forEach(function(x){var two=x[2].length>1,ps="";x[2].forEach(function(p,i){ps+=pb(x[0],p,x[3]?t.t:(two?(i?t.d:t.s):""))});h+='<div class="item"><div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div><div class="px">'+ps+'</div></div>'});
+h+='<div class="box"><h3>'+t.dips+' <small>('+t.dn+')</small></h3>';
+DIPS.forEach(function(d){h+='<div class="row"><span>'+d+'</span><button data-n="'+d+'" data-p="50">+ 50</button></div>'});
+h+='<h3 style="margin-top:14px">'+t.ex+'</h3>';
+EX.forEach(function(d){h+='<div class="row"><span>'+d[0]+'</span><button data-n="'+d[0]+'" data-p="'+d[1]+'">+ '+d[1]+'</button></div>'});
+$("burg").innerHTML=h+'</div>';
+h='<h2>'+t.c+'</h2><div class="sub">'+t.fr+'</div>';
+C.forEach(function(x){var ps="";x[2].forEach(function(p,i){ps+=pb(x[0],p,i?t.l:t.r)});h+='<div class="item"><div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div><div class="px">'+ps+'</div></div>'});
+h+='<div class="box"><h3>'+t.ad+'</h3>';
+AD.forEach(function(d){h+='<div class="row"><span>'+d[0]+'</span><button data-n="'+d[0]+'" data-p="'+d[1]+'">+ '+d[1]+'</button></div>'});
+$("chao").innerHTML=h+'</div>';
+$("nb").textContent=t.b;$("nc").textContent=t.c;$("tag").textContent=t.tag;$("hrs").textContent=t.hrs;$("vat").textContent=t.vat;$("clr").textContent=t.clr;$("it").textContent=t.it;$("vw").textContent=lang==="en"?"View cart":"ጋሪ ይመልከቱ";$("sht").textContent=lang==="en"?"Your cart":"የእርስዎ ጋሪ";$("shn").textContent=lang==="en"?"Show this to your waiter to order.":"ለማዘዝ ይህን ለአስተናጋጁ ያሳዩ።";$("stl").textContent=t.total;$("sbt").textContent=t.su;$("nsut").textContent=t.su;$("sut").textContent="🎲 "+t.su;$("sul").textContent=t.total;$("sag").textContent=t.again;$("sad").textContent=t.add;$("fbt").textContent=t.fbt;$("fbs").textContent=t.fbs;$("fn").placeholder=t.fbn;$("fm").placeholder=t.fbm;$("fs").textContent=t.fbsend;document.querySelectorAll(".item,.box").forEach(function(el,i){el.style.animationDelay=(i%12)*70+"ms"});
+upd();
+}
+function upd(){
+var n=0,s=0,keys=Object.keys(cart),msg=L[lang].hi;
+keys.forEach(function(k){var c=cart[k];n+=c.q;s+=c.q*c.p;msg+="\n"+c.q+" x "+k+" – "+(c.q*c.p)+" "+L[lang].birr});
+msg+="\n"+L[lang].total+": "+s+" "+L[lang].birr;
+$("bar").classList.toggle("hide",!n);
+$("cnt").textContent=n;$("tot").textContent=L[lang].total+": "+s+" "+L[lang].birr;renderCart(n,s);
+
+}
+document.addEventListener("click",function(e){
+var b=e.target.closest("button");if(!b)return;
+if(b.dataset.p){var k=b.dataset.n;cart[k]=cart[k]||{q:0,p:+b.dataset.p};cart[k].q++;upd();pop(b);if(navigator.vibrate)try{navigator.vibrate(20)}catch(x){}}
+else if(b.dataset.t){["burg","chao"].forEach(function(i){$(i).classList.toggle("hide",i!==b.dataset.t)});document.querySelectorAll(".top button[data-t]").forEach(function(x){x.classList.toggle("on",x===b)});window.scrollTo({top:0})}
+});
+function pop(b){b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");var f=document.createElement("span"),r=b.getBoundingClientRect();f.className="fly";f.textContent="+1";f.style.left=(r.left+r.width/2-10)+"px";f.style.top=r.top+"px";document.body.appendChild(f);setTimeout(function(){f.remove()},800);var c=$("cnt");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
+function renderCart(n,s){var h="";Object.keys(cart).forEach(function(k){var c=cart[k],q=k.replace(/"/g,"&quot;");h+='<div class="cr"><div class="cn"><b>'+k+'</b><small>'+c.p+' × '+c.q+'</small></div><div class="st"><button data-k="'+q+'" data-a="-1">−</button><span>'+c.q+'</span><button data-k="'+q+'" data-a="1">+</button></div><div class="cp">'+(c.p*c.q)+'</div></div>'});$("lst").innerHTML=h;$("sum").textContent=s+" "+L[lang].birr;if(!n)closeCart()}
+function openCart(){$("sh").classList.add("open");$("ov").classList.remove("hide")}
+function closeCart(){$("sh").classList.remove("open");if(!$("su").classList.contains("open"))$("ov").classList.add("hide")}
+$("vw").onclick=openCart;$("cls").onclick=closeCart;$("ov").onclick=function(){closeCart();closeSu()};document.querySelector(".bar .t").onclick=openCart;
+$("lst").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k;cart[k].q+=+b.dataset.a;if(cart[k].q<=0)delete cart[k];upd()});
+$("lg").onclick=function(){lang=lang==="en"?"am":"en";$("lg").textContent=lang==="en"?"አማ":"EN";render()};
+$("clr").onclick=function(){cart={};upd()};
+
+/* ---------- Surprise me: slot machine ---------- */
+var SU={mode:"any",cap:0,held:[0,0,0],cur:[null,null,null],busy:false,iv:[],to:[]};
+var CAPS=[0,800,1000,1500];
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function mains(mode){
+  var out=[],t=L[lang];
+  if(mode!=="chao")B.forEach(function(x){var two=x[2].length>1;x[2].forEach(function(p,i){out.push({n:x[0],p:p,l:x[3]?t.t:(two?(i?t.d:t.s):""),ty:"b",e:"🍔"})})});
+  if(mode!=="burg")C.forEach(function(x){x[2].forEach(function(p,i){out.push({n:x[0],p:p,l:i?t.l:t.r,ty:"c",e:"🍚"})})});
+  return out;
+}
+function sides(ty){return ty==="b"?DIPS.map(function(d){return{n:d,p:50,l:"",e:"🥫"}}):AD.filter(function(a){return a[0]!=="Extra Egg"&&a[0]!=="Take away"}).map(function(a){return{n:a[0],p:a[1],l:"",e:"🍗"}})}
+function extras(ty){return ty==="b"?EX.map(function(x){return{n:x[0],p:x[1],l:"",e:x[0]==="French Fries"?"🍟":(x[0]==="Cheese"?"🧀":"🥩")}}):[{n:"Extra Egg",p:40,l:"",e:"🥚"}]}
+function sum(a){var s=0;a.forEach(function(x){if(x)s+=x.p});return s}
+function keep(i,pool){var c=SU.cur[i];if(!SU.held[i]||!c)return null;return pool.filter(function(x){return x.n===c.n&&x.l===c.l})[0]||null}
+function roll(){
+  var i,m,s,x,all=mains(SU.mode);
+  for(i=0;i<80;i++){
+    m=keep(0,all)||rnd(all);
+    s=keep(1,sides(m.ty))||rnd(sides(m.ty));
+    x=keep(2,extras(m.ty))||rnd(extras(m.ty));
+    if(!SU.cap||sum([m,s,x])<=SU.cap)return[m,s,x];
+    if(sum([m,s])<=SU.cap)return[m,s,null];
+    if(sum([m,x])<=SU.cap)return[m,null,x];
+  }
+  var cheap=all.filter(function(a){return a.p<=SU.cap});
+  if(!cheap.length)cheap=[all.sort(function(a,b){return a.p-b.p})[0]];
+  return[rnd(cheap),null,null];
+}
+function paintReel(i,it,ty){
+  var t=L[lang],lb=[t.m,ty==="c"?t.tp:t.dp,t.xt][i];
+  $("rl"+i).innerHTML='<div class="re">'+(it?it.e:"✨")+'</div><div class="rb"><small>'+lb+'</small><b>'+(it?it.n:"—")+'</b><span>'+(it?(it.l||"\u00a0"):t.none)+'</span></div><div class="rp">'+(it?it.p:"")+'</div><button class="hd'+(SU.held[i]?" on":"")+'" data-h="'+i+'">'+(SU.held[i]?t.held:t.hold)+'</button>';
+}
+function clearT(){SU.iv.forEach(clearInterval);SU.to.forEach(clearTimeout);SU.iv=[];SU.to=[]}
+function conf(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches||!document.body.animate)return;
+  var cols=["#ffd000","#e0262d","#fff","#ff8a1f"],i,p,s,a,d,x=innerWidth/2,y=innerHeight*.45;
+  for(i=0;i<60;i++){p=document.createElement("i");s=6+Math.random()*7;a=Math.random()*6.283;d=70+Math.random()*230;
+    p.style.cssText="position:fixed;left:"+x+"px;top:"+y+"px;width:"+s+"px;height:"+s*1.4+"px;background:"+cols[i%4]+";border-radius:2px;z-index:40;pointer-events:none";document.body.appendChild(p);
+    p.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:"translate("+Math.cos(a)*d+"px,"+(Math.sin(a)*d+240)+"px) rotate("+Math.random()*720+"deg)",opacity:0}],{duration:1200+Math.random()*800,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=(function(q){return function(){q.remove()}})(p);}
+}
+function spin(){
+  if(SU.busy)return;
+  var fin=roll(),ty=fin[0].ty,rd=matchMedia("(prefers-reduced-motion:reduce)").matches,done=0,pools;
+  [0,1,2].forEach(function(i){if(SU.held[i]&&!(SU.cur[i]&&fin[i]&&fin[i].n===SU.cur[i].n&&fin[i].l===SU.cur[i].l))SU.held[i]=0});
+  pools=[mains(SU.mode),sides(ty),extras(ty)];
+  SU.busy=true;$("sag").disabled=$("sad").disabled=true;$("sus").textContent="…";clearT();
+  function end(){if(++done<3)return;SU.cur=fin;SU.busy=false;$("sag").disabled=$("sad").disabled=false;$("sus").textContent=sum(fin)+" "+L[lang].birr;conf()}
+  [0,1,2].forEach(function(i){
+    var rw=$("rl"+i);
+    if(SU.held[i]){paintReel(i,fin[i],ty);end();return}
+    rw.classList.add("spin");
+    if(!rd)SU.iv.push(setInterval(function(){paintReel(i,rnd(pools[i]),ty)},75));
+    SU.to.push(setTimeout(function(){
+      clearInterval(SU.iv[i]);rw.classList.remove("spin");SU.cur[i]=fin[i];paintReel(i,fin[i],ty);
+      rw.classList.remove("land");void rw.offsetWidth;rw.classList.add("land");
+      if(navigator.vibrate)try{navigator.vibrate(25)}catch(x){}
+      end();
+    },rd?0:800+i*480));
+  });
+}
+function chips(){
+  var t=L[lang],h="";
+  [["any",t.any],["burg",t.b],["chao",t.c]].forEach(function(m){h+='<button data-m="'+m[0]+'" class="'+(SU.mode===m[0]?"on":"")+'">'+m[1]+'</button>'});
+  $("mch").innerHTML=h;h='<small>'+t.bd+'</small>';
+  CAPS.forEach(function(c){h+='<button data-b="'+c+'" class="'+(SU.cap===c?"on":"")+'">'+(c?"≤ "+c:t.any)+'</button>'});
+  $("bch").innerHTML=h;
+}
+function openSu(){SU.held=[0,0,0];SU.cur=[null,null,null];SU.busy=false;chips();$("ov").classList.remove("hide");$("su").classList.add("open");spin()}
+function closeSu(){clearT();SU.busy=false;$("su").classList.remove("open");if(!$("sh").classList.contains("open"))$("ov").classList.add("hide");document.querySelectorAll(".rl").forEach(function(r){r.classList.remove("spin")})}
+function tst(m){var e=document.createElement("div");e.className="tst";e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove()},1900)}
+$("sb").onclick=$("nsu").onclick=openSu;$("suc").onclick=closeSu;$("sag").onclick=spin;
+$("su").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||SU.busy)return;
+  if(b.dataset.h!==undefined){var i=+b.dataset.h;if(SU.cur[i]){SU.held[i]=SU.held[i]?0:1;paintReel(i,SU.cur[i],SU.cur[0].ty)}}
+  else if(b.dataset.m){SU.mode=b.dataset.m;SU.held=[0,0,0];chips();spin()}
+  else if(b.dataset.b!==undefined){SU.cap=+b.dataset.b;SU.held=[0,0,0];chips();spin()}
+});
+$("sad").onclick=function(){
+  if(SU.busy)return;
+  SU.cur.forEach(function(it){if(!it)return;var k=it.n+(it.l?" ("+it.l+")":"");cart[k]=cart[k]||{q:0,p:it.p};cart[k].q++});
+  upd();closeSu();tst(L[lang].added);var c=$("cnt");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");
+};
+/* ---------- comments ---------- */
+var rate=0;
+function paintStars(){document.querySelectorAll("#stars button").forEach(function(b){b.classList.toggle("on",+b.dataset.s<=rate)})}
+$("stars").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;rate=rate===+b.dataset.s?0:+b.dataset.s;paintStars()});
+function fmsg(m,ok){var r=$("fr");r.textContent=m;r.className="fr "+(ok?"ok":"er")}
+$("fs").onclick=function(){
+  var t=L[lang],msg=$("fm").value.trim(),nm=$("fn").value.trim();
+  if(!msg&&!rate)return fmsg(t.fbempty,0);
+  var text="Comment: Smash Burgers & Chao Fan"+(nm?"\nName: "+nm:"")+(rate?"\nRating: "+"★".repeat(rate)+"☆".repeat(5-rate):"")+(msg?"\n\n"+msg:"");
+  var url=TGLINK+"?text="+encodeURIComponent(text);
+  var w=window.open(url,"_blank");if(!w)location.href=url;
+  fmsg(t.fbok,1);$("fm").value="";$("fn").value="";rate=0;paintStars();
+};
+addEventListener("keydown",function(e){if(e.key==="Escape"){closeSu();closeCart()}});
+render();
+document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()});
+for(var i=0;i<26;i++){var f=document.createElement("i");f.className="snow";f.textContent="❄";f.style.cssText="left:"+Math.random()*100+"%;font-size:"+(8+Math.random()*12)+"px;opacity:"+(.35+Math.random()*.5)+";animation-duration:"+(6+Math.random()*7)+"s;animation-delay:-"+Math.random()*12+"s";document.querySelector(".hero").appendChild(f)}
+var H=document.querySelector(".hero");
+H.addEventListener("pointermove",function(e){var r=H.getBoundingClientRect();$("xm").style.transform="rotateY("+((e.clientX-r.left)/r.width-.5)*24+"deg) rotateX("+(.5-(e.clientY-r.top)/r.height)*16+"deg)"});
+H.addEventListener("pointerleave",function(){$("xm").style.transform=""});
+$("wb").onclick=function(){var s=0,h="",t=$("tb").value.trim();for(var k in cart){var c=cart[k];s+=c.q*c.p;h+='<div class="wl"><span>'+c.q+' × '+k+'</span><span>'+c.q*c.p+'</span></div>'}
+$("wc").innerHTML=(t?"<h2>Table "+t.replace(/</g,"&lt;")+"</h2>":"")+h+'<div class="tl">'+L[lang].total+": "+s+" "+L[lang].birr+"</div>";$("wt").classList.remove("hide")};
+$("wx").onclick=function(){$("wt").classList.add("hide")};
+</script>
+</body>
+</html>
