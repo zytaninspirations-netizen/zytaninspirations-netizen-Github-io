@@ -1,74 +1,172 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Zaytan HQ</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
 <style>
-:root{--bg:#15203b;--card:#1f2c4d;--ink:#fbf5ea;--mut:#a9b0c6;--or:#ea7317;--ok:#22c65a;--bad:#ff5d52;--line:#31406a}
-*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}body{background:var(--bg);color:var(--ink);max-width:520px;margin:auto;padding:12px 12px 84px}
-input,select,textarea,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:9px 11px;background:#fff;color:#15203b;max-width:100%}input,textarea,.w{width:100%;margin-bottom:8px}
-button{cursor:pointer}button.p{background:var(--or);border-color:var(--or);color:#fff}button:disabled{opacity:.5}
-.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px}.m{color:var(--mut);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.row{display:flex;justify-content:space-between;gap:8px}.tag{font-size:12px;border-radius:20px;padding:3px 9px;border:1px solid var(--line);white-space:nowrap;height:fit-content}
-.paying,.done{color:var(--ok)}.prospect,.open,.late{color:var(--or)}.missed{color:var(--bad)}.btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}h3{margin:14px 0 8px;font-size:15px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;max-width:520px;margin:auto;background:var(--card);border-top:1px solid var(--line)}nav button{flex:1;background:none;border:0;border-radius:0;color:var(--mut);font-size:12px;padding:13px 2px}nav button.on{color:var(--or);font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.stats .c{text-align:center;margin:0}.stats b{font-size:22px;display:block}
-</style></head><body><main id="v"><p class="m">Loading…</p></main><nav id="n"></nav>
+:root{--ink:#f8eee8;--mut:#bba69b;--or:#ff6a2a;--ok:#5fe08f;--bad:#ff6b60;--amb:#ffb04a;--line:#4d2c1f;--card:#1d110ddd}
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,sans-serif}
+body{background:#0e0908 radial-gradient(circle at 50% 0,#43200f,transparent 70%) fixed;color:var(--ink);min-height:100vh;padding-bottom:84px}
+main{max-width:980px;margin:auto;padding:14px}h1{font-size:22px;letter-spacing:2px;margin:4px 0 12px}h2{font-size:12px;letter-spacing:2px;color:#ff9a66;margin:18px 0 8px;text-transform:uppercase}
+input,select,textarea,button{font:inherit;border-radius:11px;border:1px solid var(--line);padding:11px;background:#120b09;color:var(--ink);max-width:100%}
+input,select,textarea{width:100%;margin-bottom:8px}textarea{min-height:76px}input[type=checkbox]{width:auto;margin:0 8px 0 0}label.l{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+button{cursor:pointer;min-height:44px}button.p{background:var(--or);border-color:var(--or);color:#1a0a04;font-weight:700}button.d{color:var(--bad)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:9px}.tap{cursor:pointer}
+.m{color:var(--mut);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.btns>*{flex:1 1 130px}.btns select,.btns input{margin:0}
+.tag{font-size:12px;border:1px solid currentColor;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.paying,.done{color:var(--ok)}.prospect,.open,.late,.pending{color:var(--amb)}.sample{color:var(--mut)}.missed,.blocked,.archived{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px}.grid .c{margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats .c{text-align:center;margin:0}.stats b{display:block;font-size:30px}
+.chips{display:flex;gap:7px;overflow-x:auto;margin-bottom:10px}.chips button{white-space:nowrap;border-radius:22px}
+.core{display:block;width:min(100%,330px);margin:auto}.core g{transform-origin:150px 150px;animation:spin 30s linear infinite}.core g.b{animation:spin 18s linear infinite reverse}.core g.s{animation-duration:6s}
+@keyframes spin{to{transform:rotate(360deg)}}.pulse{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.say{text-align:center}.bar{height:8px;border-radius:8px;background:#38201a;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:var(--or)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#140c0af2;border-top:1px solid var(--line);z-index:5}nav button{flex:1;background:none;border:0;border-radius:0;color:var(--mut);font-size:12px;padding:13px 2px}nav button.on{color:var(--or);font-weight:800}nav b{display:none}
+.qr{display:block;width:200px;max-width:100%;margin:0 auto 8px;border-radius:12px;background:#fff;padding:8px}
+.check{display:flex;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line)}.scroll{max-height:230px;overflow:auto;margin-bottom:8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:#1a0a04;border-radius:12px;padding:11px 15px;font-size:14px;width:max-content;max-width:92%;display:none;z-index:9}
+@media(min-width:860px){body{padding:0 0 0 210px}nav{top:0;right:auto;width:210px;flex-direction:column;justify-content:flex-start;padding:20px 12px;border:0;border-right:1px solid var(--line)}nav b{display:block;letter-spacing:5px;margin:0 10px 20px}nav button{flex:0;text-align:left;font-size:15px;padding:12px;border-radius:10px}nav button.on{background:var(--or);color:#1a0a04}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+</style></head><body><main id="v"><p class="m">Booting HQ…</p></main><nav id="n"></nav><div id="toast" role="status"></div>
 <script>
 const API='https://ipjbjlvivldrdsqnlnsv.supabase.co/functions/v1/hq';
 const tg=window.Telegram&&window.Telegram.WebApp;
-let S=null,tab=null,q='',filter='all',picked=new Set(),busy=false;
+let S=null,tab='Home',openId=null,q='',filter='all',busy=false;
+let M={cafes:new Set(),people:new Set(),lead:'',day:'',brief:'',q:''};
 const $=id=>document.getElementById(id);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function btn(x,f,c){const b=el('button',c,x);b.onclick=f;return b}
-const say=t=>tg&&tg.showAlert?tg.showAlert(t):alert(t);
-const can=p=>S.can.includes(p);
-async function call(body){if(busy)return false;busy=true;
- try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...body,initData:tg?tg.initData:''})});const d=await r.json();
-  if(!r.ok){say(d.error||'Failed');if(!S)$('v').replaceChildren(el('p','c',d.error||'Failed'));return false}S=d;render();return true}
- catch(e){say('No connection. Try again.');return false}finally{busy=false}}
+function add(p,...k){p.append(...k.filter(Boolean));return p}
+const div=(c,...k)=>add(el('div',c),...k);
+function btn(x,f,c){const b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',3500)}
+const can=p=>S.can.includes(p),boss=()=>S.me.role==='Owner';
+async function api(body){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...body,initData:tg?tg.initData:''})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Failed');return d}
+async function call(body,ok){if(busy)return false;busy=true;
+ try{S=await api(body);render();if(ok)toast(ok);return true}
+ catch(e){const t=e instanceof TypeError?'No connection. Try again.':e.message;toast(t);if(!S)$('v').replaceChildren(el('p','c',t));return false}finally{busy=false}}
 const cafe=id=>S.cafes.find(c=>c.id===id)||{name:'(removed)'};
-const person=id=>(S.users.find(u=>u.id===id)||{}).name||'?';
+const person=id=>(S.users.find(u=>u.id===id)||S.board.find(u=>u.id===id)||{}).name||'Teammate';
+const team=()=>S.users.filter(u=>!['pending','blocked'].includes(u.role));
 const stateOf=m=>m.status==='open'&&m.day<S.today?'missed':m.status;
-function card(title,sub,tag,cls){const c=el('div','c'),r=el('div','row'),l=el('div');l.append(el('b',null,title));if(sub)l.append(el('div','m',sub));r.append(l);if(tag)r.append(el('span','tag '+(cls||tag),tag));c.append(r);return c}
-function btns(c,...b){const d=el('div','btns');d.append(...b.filter(Boolean));c.append(d)}
-function select(opts,val){const s=el('select','w');opts.forEach(([v,t])=>{const o=el('option',null,t);o.value=v;s.append(o)});if(val!=null)s.value=val;return s}
-function openUrl(u){tg&&tg.openLink?tg.openLink(u):window.open(u)}
-function mission(m,v){const s=stateOf(m),c=cafe(m.cafe_id),k=card(c.name,m.day+' · '+person(m.user_id)+(m.result?'\n'+m.result+': '+m.note:''),s);
- if(m.status==='open'&&m.day<=S.today&&(m.user_id===S.me.id||S.me.role==='Owner')){const r=select([['','Result…'],['interested','Interested'],['follow up','Follow up'],['not interested','Not interested']]),t=el('textarea');t.placeholder='Who did you meet? What did they say?';
-  const d=el('div','btns');d.append(r,t,btn('Send report',()=>call({action:'report',id:m.id,result:r.value,note:t.value}),'p'));k.append(d)}
- if(S.me.role==='Owner'&&m.status==='open')btns(k,btn('Cancel mission',()=>{if(confirm('Cancel this mission?'))call({action:'cancel',id:m.id})}));
- v.append(k)}
+const LABEL={sample:'Sample',prospect:'Chasing',paying:'Paying'};
+const days=n=>new Date(Date.parse(S.today)+n*864e5).toISOString().slice(0,10);
+const weekStart=()=>days(-((new Date(S.today).getUTCDay()+6)%7));
+function tag(t,c){return el('span','tag '+c,t)}
+function field(box,label,value,type){const i=el(type==='area'?'textarea':'input');if(type&&type!=='area')i.type=type;i.value=value??'';const l=el('label','l',label);l.append(i);box.append(l);return i}
+function select(opts,val){const s=el('select');opts.forEach(([v,t])=>{const o=el('option',null,t);o.value=v;s.append(o)});if(val!=null)s.value=val;return s}
+function openUrl(u){if(!/^https:\/\//.test(u||''))return;tg&&tg.openLink?tg.openLink(u):window.open(u,'_blank','noopener')}
+function copy(t){navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('Copied'),()=>toast(t)):toast(t)}
+function go(t){tab=t;openId=null;render();scrollTo(0,0)}
+function openCafe(id){openId=id;render();scrollTo(0,0)}
+
+function core(done,target){const NS='http://www.w3.org/2000/svg';const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 300 300');s.setAttribute('class','core');s.setAttribute('role','img');s.setAttribute('aria-label',done+' of '+target+' café visits this week');
+ const n=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+ const ring=(cls,r,w,dash,op)=>{const g=n(s,'g',{class:cls});n(g,'circle',{cx:150,cy:150,r,fill:'none',stroke:'#ff6a2a','stroke-width':w,'stroke-dasharray':dash,opacity:op})};
+ ring('a',143,1,'2 8',.6);ring('b',132,8,'70 22 8 22',.35);ring('a',116,14,'3 7',.3);ring('b',102,3,'170 40 50 40',.9);
+ const sw=n(s,'g',{class:'s'});n(sw,'path',{d:'M150 150 L150 7 A143 143 0 0 1 251 49 Z',fill:'#ff8a4a',opacity:.13});
+ n(s,'circle',{cx:150,cy:150,r:82,fill:'none',stroke:'#3d2118','stroke-width':10});
+ const L=2*Math.PI*82;n(s,'circle',{cx:150,cy:150,r:82,fill:'none',stroke:done>=target?'#5fe08f':'#ff6a2a','stroke-width':10,'stroke-linecap':'round','stroke-dasharray':Math.min(1,done/target)*L+' '+L,transform:'rotate(-90 150 150)'});
+ n(s,'circle',{cx:150,cy:150,r:66,fill:'#ff6a2a',opacity:.16,class:'pulse'});
+ n(s,'text',{x:150,y:157,'text-anchor':'middle',fill:'#fff','font-size':40,'font-weight':800}).textContent=done+'/'+target;
+ n(s,'text',{x:150,y:182,'text-anchor':'middle',fill:'#ffc7a8','font-size':11,'letter-spacing':2}).textContent='CAFÉS VISITED';return s}
+
+function advice(){const mine=S.missions.filter(m=>m.user_id===S.me.id),missed=(can('monitor')?S.missions:mine).filter(m=>stateOf(m)==='missed');
+ if(missed.length)return[missed.length+' visit(s) overdue. Report '+cafe(missed[0].cafe_id).name+' first.','Missions'];
+ const t=mine.filter(m=>m.status==='open'&&m.day===S.today);if(t.length)return['You have '+t.length+' visit(s) today. Start with '+cafe(t[0].cafe_id).name+'.','Missions'];
+ const f=S.cafes.filter(c=>!c.archived&&c.next_date&&c.next_date<=S.today);if(f.length&&can('pipe'))return['Follow up with '+f[0].name+' today.','Cafés'];
+ if(can('assign')&&!S.missions.some(m=>m.status==='open'&&m.day>=S.today))return['No visits planned. Pick cafés and send the team out.','Missions'];
+ return['Clear for now. Find a new café.','Cafés']}
+
+function missionCard(m,showCafe=true){const s=stateOf(m),c=cafe(m.cafe_id),k=div('c');
+ const t=div('',el('b',null,showCafe?c.name:m.day),el('div','m',(showCafe?m.day+' · ':'')+person(m.user_id)+(m.lead?' (lead)':'')+(m.brief?'\n📝 '+m.brief:'')+(m.result?'\n'+m.result+': '+m.note:'')));
+ k.append(div('row',t,tag(s,s)));
+ if(showCafe&&c.id){t.className='tap';t.onclick=()=>openCafe(c.id)}
+ if(m.status==='open'&&m.day<=S.today&&(m.user_id===S.me.id||boss())){const r=select([['','Result…'],['interested','Interested'],['follow up','Follow up'],['not interested','Not interested']]),x=el('textarea');x.placeholder='Who did you meet? What did they say?';
+  k.append(el('h2',null,'Report this visit'),r,x,btn('Send report',()=>call({action:'report',id:m.id,result:r.value,note:x.value},'Report sent'),'p'))}
+ if(m.status==='open'&&can('assign')){const d=el('details');d.append(el('summary','m','Change day or person'));const who=select(team().map(u=>[u.id,u.name]),m.user_id),day=el('input'),b=el('input');day.type='date';day.value=m.day<S.today?S.today:m.day;day.min=S.today;b.value=m.brief||'';b.placeholder='Instructions';
+  d.append(who,day,b,div('btns',btn('Save',()=>call({action:'editMission',id:m.id,userId:who.value,day:day.value,brief:b.value},'Mission updated')),boss()&&btn('Cancel mission',()=>{if(confirm('Cancel this mission?'))call({action:'cancel',id:m.id},'Cancelled')},'d')));k.append(d)}
+ return k}
+
+function cafeCard(c){const k=div('c tap',div('row',div('',el('b',null,c.name),el('div','m',[c.area||'No area yet',c.has_qr?'QR ✓':'No QR'].join(' · '))),tag(c.archived?'Archived':LABEL[c.status],c.archived?'archived':c.status)));k.tabIndex=0;k.onclick=()=>openCafe(c.id);k.onkeydown=e=>{if(e.key==='Enter')openCafe(c.id)};return k}
+function cafeForm(c){const box=div('');const f={name:field(box,'Café name',c.name),area:field(box,'Area',c.area),contact:field(box,'Contact person',c.contact),phone:field(box,'Phone',c.phone,'tel'),url:field(box,'Website link (https://…)',c.url,'url')};
+ if(c.id){f.next_action=field(box,'Next action',c.next_action);f.next_date=field(box,'Follow-up date',c.next_date,'date')}
+ f.notes=field(box,'Notes',c.notes,'area');
+ box.append(btn(c.id?'Save changes':'Add café',()=>{const d={action:c.id?'editCafe':'addCafe',id:c.id};for(const k in f)d[k]=f[k].value;call(d,'Saved')},'p'));return box}
+
+async function readImage(file){const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)});
+ const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+ const k=Math.min(1,1000/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);
+ let data=cv.toDataURL('image/png');if(data.length>1400000)data=cv.toDataURL('image/jpeg',.9);
+ const found=window.jsQR?window.jsQR(x.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height):null;return{data,text:found&&found.data}}
+const same=(a,b)=>{const n=u=>{try{return decodeURI(u).replace(/\/+$/,'').replace('://www.','://')}catch{return u}};return n(a)===n(b)};
+function qrBox(c){const box=div('c',el('h2',null,'QR given to the client'));
+ if(c.has_qr){const img=el('img','qr');img.alt='QR code for '+c.name;box.append(img);const note=el('p','m');box.append(note);
+  api({action:'getQr',id:c.id}).then(d=>{if(!d.data)return;img.src=d.data;img.onload=()=>{if(!window.jsQR)return;const cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;const x=cv.getContext('2d');x.drawImage(img,0,0);const r=window.jsQR(x.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);
+     note.textContent=!r?'Could not read this QR. Scan it with a phone.':c.url&&same(r.data,c.url)?'✓ Opens the right page':'⚠ Opens: '+r.data+'\nNot the website link saved here.';note.className='m '+(r&&c.url&&same(r.data,c.url)?'done':'missed')}}).catch(e=>note.textContent=e.message)}
+ else box.append(el('p','m','No QR uploaded yet.'));
+ const file=el('input');file.type='file';file.accept='image/png,image/jpeg';file.hidden=true;
+ file.onchange=async()=>{if(!file.files[0])return;try{const r=await readImage(file.files[0]);
+   if(r.text&&c.url&&!same(r.text,c.url)&&!confirm('This QR opens:\n'+r.text+'\n\nThe café link is:\n'+c.url+'\n\nUpload anyway?'))return;
+   call({action:'setQr',id:c.id,data:r.data},'QR saved')}catch{toast('Could not read that image.')}};
+ box.append(file,div('btns',can('pipe')&&btn(c.has_qr?'Replace QR':'Upload QR',()=>file.click(),'p'),c.has_qr&&btn('Send to my Telegram',()=>call({action:'sendQr',id:c.id},'Sent to your chat. Save or forward it there.')),c.has_qr&&can('pipe')&&btn('Remove',()=>{if(confirm('Remove this QR?'))call({action:'removeQr',id:c.id})},'d')));return box}
+
+function cafePage(v,c){v.append(btn('‹ Back',()=>{openId=null;render()}),el('h1',null,c.name),div('row',el('span','m',[c.area,c.contact,c.phone].filter(Boolean).join(' · ')||'No details yet'),tag(c.archived?'Archived':LABEL[c.status],c.archived?'archived':c.status)));
+ const L=div(''),R=div('');v.append(div('two',L,R));
+ const act=div('btns',c.url&&btn('Open site',()=>openUrl(c.url),'p'),c.url&&btn('Copy link',()=>copy(c.url)),c.phone&&btn('Copy phone',()=>copy(c.phone)),can('assign')&&!c.archived&&btn('Plan a visit',()=>{M.cafes.add(c.id);go('Missions')}));L.append(act);
+ L.append(el('h2',null,'Status'));const st=div('btns');['sample','prospect','paying'].forEach(s=>{const b=btn(LABEL[s],()=>{if(s===c.status)return;if(confirm(c.name+': change to '+LABEL[s]+'?'))call({action:'setStatus',id:c.id,status:s},'Status changed')},s===c.status?'p':'');b.disabled=s!==c.status&&!can(s==='paying'||c.status==='paying'?'money':'pipe');st.append(b)});L.append(st);
+ if(c.next_action||c.next_date)L.append(div('c',el('b',null,'Next: '+(c.next_action||'follow up')),el('div','m',c.next_date||'')));
+ if(c.notes)L.append(div('c',el('div','m',c.notes)));
+ L.append(qrBox(c));
+ if(can('pipe')||can('money')){const s=div('c',el('h2',null,'Price sheet'));if(c.sheet_url)s.append(div('btns',btn('Open sheet',()=>openUrl(c.sheet_url),'p'),btn('Copy sheet link',()=>copy(c.sheet_url))));else s.append(el('p','m','No sheet linked.'));
+  if(can('pipe')){const d=el('details');const i=el('input');i.value=c.sheet_url||'';i.placeholder='https://docs.google.com/spreadsheets/…';d.append(el('summary','m',c.sheet_url?'Change link':'Add link'),i,btn('Save link',()=>call({action:'setSheet',id:c.id,url:i.value},'Saved')));s.append(d)}R.append(s)}
+ if(can('money')){const s=div('c',el('h2',null,'Payment'));if(c.paid_amount)s.append(el('p','m',c.paid_amount+' ETB on '+c.paid_date+(c.renew_date?'\nRenews '+c.renew_date:'')+(c.pay_ref?'\nProof: '+c.pay_ref:'')));
+  const d=el('details');d.append(el('summary','m','Record a payment'));const a=field(d,'Amount (ETB)','','number'),p=field(d,'Date paid',S.today,'date'),r=field(d,'Next renewal','','date'),f=field(d,'Proof (transaction number)','');d.append(btn('Save payment',()=>{if(confirm('Has the money actually arrived?'))call({action:'savePay',id:c.id,amount:a.value,paid_date:p.value,renew_date:r.value,pay_ref:f.value},'Payment saved')},'p'));s.append(d);R.append(s)}
+ if(can('pipe')){const d=el('details','c');d.append(el('summary',null,'Edit café'),cafeForm(c));R.append(d)}
+ const ms=S.missions.filter(m=>m.cafe_id===c.id);R.append(el('h2',null,'Visits'));if(!ms.length)R.append(el('p','m','Nobody has been sent here yet.'));ms.forEach(m=>R.append(missionCard(m,false)));
+ const h=S.history.filter(x=>x.cafe_id===c.id);if(h.length){R.append(el('h2',null,'History'));h.slice(0,20).forEach(x=>R.append(el('p','m',String(x.at||'').slice(0,10)+' · '+x.user_name+' · '+x.what)))}
+ if(boss()){const d=el('details','c');const i=el('input');i.placeholder='Type: '+c.name;d.append(el('summary','missed','Archive or delete'),div('btns',btn(c.archived?'Restore':'Archive (keeps history)',()=>call({action:'archive',id:c.id},'Done'))),el('p','m','Delete also erases this café\'s visits and QR here. Its website stays online.'),i,btn('Delete for good',async()=>{if(await call({action:'deleteCafe',id:c.id,confirmName:i.value},'Deleted')){openId=null;render()}},'d'));R.append(d)}}
+
 const views={
- Home(v){const n=s=>S.cafes.filter(c=>c.status===s).length,missed=S.missions.filter(m=>stateOf(m)==='missed');
-  const g=el('div','stats');[['Paying',n('paying')],['Prospects',n('prospect')],['Missed',missed.length]].forEach(([a,b])=>{const c=el('div','c');c.append(el('b',a==='Missed'&&b?'missed':null,b),el('span','m',a));g.append(c)});v.append(g);
-  v.append(el('h3',null,'Team, last 30 days'));const from=new Date(Date.parse(S.today)-30*864e5).toISOString().slice(0,10);
-  S.users.filter(u=>!['pending','blocked'].includes(u.role)).forEach(u=>{const ms=S.missions.filter(m=>m.user_id===u.id&&m.day>=from&&m.day<=S.today),c=s=>ms.filter(m=>stateOf(m)===s).length;
-   v.append(card(u.name,`${u.role}\nOn time ${c('done')} · Late ${c('late')} · Missed ${c('missed')} · Open ${c('open')}`,!ms.length?'No missions':c('missed')?'Failing':'OK',!ms.length?'prospect':c('missed')?'missed':'done'))});
-  if(missed.length){v.append(el('h3',null,'Missed'));missed.forEach(m=>mission(m,v))}},
- 'Cafés'(v){const i=el('input');i.placeholder='Search';i.value=q;const f=select([['all','All'],['paying','Paying'],['prospect','On the way'],['sample','Sample']],filter),list=el('div');
-  const draw=()=>{list.replaceChildren();S.cafes.filter(c=>(filter==='all'||c.status===filter)&&(c.name+' '+(c.area||'')).toLowerCase().includes(q.toLowerCase())).forEach(c=>{
-    const k=card(c.name,[c.area,c.phone].filter(Boolean).join(' · '),c.status);const b=[];
-    if(c.url)b.push(btn('Open',()=>openUrl(c.url),'p'),btn('Copy link',()=>{navigator.clipboard.writeText(c.url).then(()=>say('Copied'),()=>say(c.url))}));
-    if(c.sheet_url)b.push(btn('Price sheet',()=>openUrl(c.sheet_url)),btn('Copy sheet link',()=>{navigator.clipboard.writeText(c.sheet_url).then(()=>say('Copied'),()=>say(c.sheet_url))}));
-    if(can('pipe'))b.push(btn(c.sheet_url?'Change sheet':'+ Sheet link',()=>{const u=prompt('Google Sheet link for '+c.name,c.sheet_url||'');if(u!==null)call({action:'setSheet',id:c.id,url:u})}));
-    if(can('money'))b.push(c.status==='paying'?btn('Disable paying',()=>{if(confirm('Stop counting '+c.name+' as paying?'))call({action:'setStatus',id:c.id,status:'prospect'})}):btn('Mark paying',()=>{if(confirm('Has '+c.name+' really paid?'))call({action:'setStatus',id:c.id,status:'paying'})}));
-    if(can('pipe')&&c.status!=='paying')b.push(btn(c.status==='sample'?'To prospect':'To sample',()=>call({action:'setStatus',id:c.id,status:c.status==='sample'?'prospect':'sample'})));
-    if(can('assign')){const on=picked.has(c.id);b.push(btn(on?'✓ Picked':'Pick for mission',()=>{on?picked.delete(c.id):picked.add(c.id);draw()},on?'p':''))}
-    btns(k,...b);list.append(k)})};
-  i.oninput=()=>{q=i.value;draw()};f.onchange=()=>{filter=f.value;draw()};v.append(i,f);
-  if(can('add')){const d=el('details','c'),n=el('input'),a=el('input'),p=el('input'),u=el('input');n.placeholder='Café name';a.placeholder='Area';p.placeholder='Phone';u.placeholder='Website link (https://…)';d.append(el('summary',null,'+ Add café'),n,a,p,u,btn('Save',()=>call({action:'addCafe',name:n.value,area:a.value,phone:p.value,url:u.value}),'p'));v.append(d)}
-  v.append(list);draw()},
- Missions(v){if(can('assign')){const c=el('div','c');const who=select(S.users.filter(u=>!['pending','blocked'].includes(u.role)).map(u=>[u.id,u.name+' ('+u.role+')'])),d=el('input');d.type='date';d.min=S.today;d.value=S.today;
-   c.append(el('b',null,'New mission'),el('div','m',picked.size?[...picked].map(i=>cafe(i).name).join(', '):'First pick cafés in the Cafés tab.'),who,d,btn('Assign',async()=>{const ids=[...picked];if(!ids.length)return say('Pick cafés first.');picked=new Set();if(!await call({action:'assign',cafeIds:ids,userId:who.value,day:d.value}))picked=new Set(ids)},'p'));v.append(c)}
-  if(!S.missions.length)v.append(el('p','m','No missions yet.'));S.missions.forEach(m=>mission(m,v))},
- 'Sales kit'(v){[['Pitch','Your menu on every guest’s phone. Change a price without reprinting.'],['Prices','Starter 6,000 · Business 8,000 · Premium 10,000 ETB. Then 500 ETB a month after free support.'],['Too expensive?','Ask what one menu reprint costs them, and how often they reprint.'],['Before price','Show a sample menu on your phone.']].forEach(([a,b])=>v.append(card(a,b)))},
- Team(v){const w=S.users.filter(u=>u.id!==S.me.id);if(can('announce')){const t=el('textarea');t.placeholder='Announcement to the whole team';v.append(t,btn('Send',async()=>{if(await call({action:'announce',text:t.value}))say('Sent')},'p'))}
-  if(can('approve')){v.append(el('h3',null,'People'));if(!w.length)v.append(el('p','m','Nobody yet. Ask them to press Start on the bot.'));w.forEach(u=>{const k=card(u.name,'ID '+u.id,u.role,u.role==='pending'?'prospect':u.role==='blocked'?'missed':'done');const s=select(['Team member','Manager','CSO','CMO','CFO','CEO','blocked'].map(r=>[r,r]),u.role==='pending'?'Team member':u.role);
-    btns(k,s,btn('Set role',()=>{if(confirm('Make '+u.name+' '+s.value+'?'))call({action:'setRole',userId:u.id,role:s.value})},'p'));v.append(k)})}}
+ Home(v){const[say,where]=advice(),live=S.cafes.filter(c=>!c.archived),mine=S.missions.filter(m=>m.user_id===S.me.id);
+  const L=div(''),R=div('');v.append(div('two',L,R));
+  L.append(core(S.visited,S.target));const b=div('c say tap',el('b',null,say),el('div','m','Tap to act'));b.onclick=()=>go(where);L.append(b);
+  const g=div('stats');[['Paying',live.filter(c=>c.status==='paying').length,'done'],['Chasing',live.filter(c=>c.status==='prospect').length,'open'],['Missed',(can('monitor')?S.missions:mine).filter(m=>stateOf(m)==='missed').length,'missed']].forEach(([a,n,k])=>g.append(div('c',el('b',k,n),el('span','m',a))));L.append(g);
+  L.append(div('btns',can('add')&&btn('+ New café',()=>{filter='add';go('Cafés')},'p'),can('assign')&&btn('Send team out',()=>go('Missions'))));
+  if(boss()){const d=el('details','c'),i=el('input');i.type='number';i.min=1;i.value=S.target;d.append(el('summary','m','Weekly visit target'),i,btn('Save target',()=>call({action:'setTarget',target:i.value},'Target set')));L.append(d)}
+  R.append(el('h2',null,'This week’s scoreboard'));if(!S.board.length)R.append(el('p','m','No team yet.'));const top=Math.max(1,...S.board.map(u=>u.done+u.late));
+  S.board.forEach((u,i)=>{const bar=div('bar',el('i'));bar.firstChild.style.width=(u.done+u.late)/top*100+'%';R.append(div('c',div('row',el('b',null,(i+1)+'. '+u.name),tag(u.missed?u.missed+' missed':(u.done+u.late)+' visits',u.missed?'missed':u.done+u.late?'done':'sample')),el('div','m','On time '+u.done+' · Late '+u.late+' · New cafés '+u.found),bar))});
+  const soon=live.filter(c=>c.renew_date&&c.renew_date<=days(7));if(soon.length){R.append(el('h2',null,'Money due'));soon.forEach(c=>R.append(cafeCard(c)))}
+  if(can('assign')){const busyIds=new Set(S.missions.map(m=>m.cafe_id));const next=live.filter(c=>c.status!=='paying'&&!busyIds.has(c.id)).slice(0,5);if(next.length){R.append(el('h2',null,'Never visited: go get them'));next.forEach(c=>R.append(cafeCard(c)))}}},
+ 'Cafés'(v){if(filter==='add'){v.append(btn('‹ Back',()=>{filter='all';render()}),el('h1',null,'New café'),div('c',cafeForm({})));return}
+  v.append(div('row',el('h1',null,'Cafés'),can('add')&&btn('+ New',()=>{filter='add';render()},'p')));const i=el('input');i.placeholder='Search name, area or phone';i.value=q;const chips=div('chips'),list=div('grid');
+  const draw=()=>{chips.replaceChildren();[['all','All'],['paying','Paying'],['prospect','Chasing'],['sample','Sample'],['noqr','No QR'],...(boss()?[['archived','Archived']]:[])].forEach(([k,t])=>chips.append(btn(t,()=>{filter=k;draw()},filter===k?'p':'')));
+   const f=S.cafes.filter(c=>(filter==='archived'?c.archived:!c.archived&&(filter==='all'||(filter==='noqr'?!c.has_qr:c.status===filter)))&&[c.name,c.area,c.phone].join(' ').toLowerCase().includes(q.toLowerCase()));list.replaceChildren(...f.map(cafeCard));if(!f.length)list.append(el('p','m','Nothing here.'))};
+  i.oninput=()=>{q=i.value;draw()};v.append(i,chips,list);draw()},
+ Missions(v){v.append(el('h1',null,'Missions'));const L=div(''),R=div('');v.append(div('two',L,R));
+  if(can('assign')){const c=div('c',el('h2',null,'1. Cafés'));const s=el('input');s.placeholder='Search café';s.value=M.q;const list=div('scroll'),count=el('p','m');
+   const check=(label,on,f)=>{const l=el('label','check'),x=el('input');x.type='checkbox';x.checked=on;x.onchange=()=>f(x.checked);l.append(x,label);return l};
+   const draw=()=>{count.textContent=M.cafes.size+' picked'+(M.cafes.size?': '+[...M.cafes].map(i=>cafe(i).name).join(', '):'');list.replaceChildren(...S.cafes.filter(k=>!k.archived&&(k.name+' '+(k.area||'')).toLowerCase().includes(M.q.toLowerCase())).map(k=>check(k.name+' · '+LABEL[k.status],M.cafes.has(k.id),on=>{on?M.cafes.add(k.id):M.cafes.delete(k.id);draw()})))};
+   s.oninput=()=>{M.q=s.value;draw()};c.append(s,list,count,el('h2',null,'2. Who goes'));
+   const lead=el('select');const leads=()=>{lead.replaceChildren(...team().filter(u=>M.people.has(u.id)).map(u=>{const o=el('option',null,'Lead: '+u.name);o.value=u.id;return o}));if(M.people.has(Number(M.lead)))lead.value=M.lead;M.lead=lead.value};lead.onchange=()=>M.lead=lead.value;
+   team().forEach(u=>c.append(check(u.name+' ('+u.role+')',M.people.has(u.id),on=>{on?M.people.add(u.id):M.people.delete(u.id);leads()})));c.append(lead,el('h2',null,'3. When and what'));
+   const d=el('input');d.type='date';d.min=S.today;d.value=M.day&&M.day>=S.today?M.day:S.today;d.onchange=()=>M.day=d.value;const b=el('textarea');b.placeholder='Instructions for the team';b.value=M.brief;b.oninput=()=>M.brief=b.value;
+   c.append(d,b,btn('Send mission',async()=>{if(!M.cafes.size)return toast('Pick at least one café.');if(!M.people.size)return toast('Tick at least one person.');
+     const keep=M;M={cafes:new Set(),people:new Set(),lead:'',day:'',brief:'',q:''};if(!await call({action:'assign',cafeIds:[...keep.cafes],userIds:[...keep.people],leadId:keep.lead,day:d.value,brief:keep.brief},'Mission sent'))M=keep},'p'));draw();leads();L.append(c)}
+  const groups=[['Missed',S.missions.filter(m=>stateOf(m)==='missed')],['Today',S.missions.filter(m=>m.day===S.today)],['Coming',S.missions.filter(m=>m.day>S.today).reverse()],['Reported',S.missions.filter(m=>m.day<S.today&&m.status!=='open').slice(0,30)]];
+  groups.forEach(([t,ms])=>{if(ms.length){R.append(el('h2',null,t+' ('+ms.length+')'));ms.forEach(m=>R.append(missionCard(m)))}});if(!S.missions.length)R.append(el('p','m','No missions yet. Send someone to a café.'))},
+ 'Sales kit'(v){v.append(el('h1',null,'Sales kit'));S.kit.split(/\n\s*\n/).forEach(p=>{const k=div('c',el('div','m',p));k.firstChild.style.color='var(--ink)';k.append(div('btns',btn('Copy',()=>copy(p))));v.append(k)});
+  if(boss()||S.me.role==='CEO'){const d=el('details','c'),t=el('textarea');t.value=S.kit;t.style.minHeight='260px';d.append(el('summary',null,'Edit sales kit'),el('p','m','Leave an empty line between cards.'),t,btn('Save',()=>call({action:'setKit',text:t.value},'Saved'),'p'));v.append(d)}},
+ Team(v){v.append(el('h1',null,'Team'));if(can('announce')){const t=el('textarea');t.placeholder='Announcement to the whole team';v.append(t,btn('Send announcement',()=>call({action:'announce',text:t.value},'Sent'),'p'))}
+  if(can('approve')){v.append(el('h2',null,'People'));const w=S.users.filter(u=>u.id!==S.me.id);if(!w.length)v.append(el('p','m','Nobody yet. Ask them to press Start on the bot.'));w.forEach(u=>{const s=select(['Team member','Manager','CSO','CMO','CFO','CEO','blocked'].map(r=>[r,r]),u.role==='pending'?'Team member':u.role);
+    v.append(div('c',div('row',div('',el('b',null,u.name),el('div','m','ID '+u.id)),tag(u.role,u.role==='pending'?'pending':u.role==='blocked'?'blocked':'done')),div('btns',s,btn('Set role',()=>{if(confirm('Make '+u.name+' '+s.value+'?'))call({action:'setRole',userId:u.id,role:s.value},'Role set')},'p'))))})}
+  if(S.history.length){v.append(el('h2',null,'Latest changes'));S.history.slice(0,25).forEach(x=>v.append(el('p','m',String(x.at||'').slice(0,10)+' · '+x.user_name+' · '+x.what)))}}
 };
+const ICON={Home:'◎',"Cafés":'☕',Missions:'🎯','Sales kit':'💬',Team:'👥'};
 function render(){const v=$('v'),n=$('n');v.replaceChildren();n.replaceChildren();
- if(!S.can.length){v.append(card('Waiting for approval','The owner has to approve you.'));return}
- const tabs=Object.keys(views).filter(t=>(t!=='Home'||can('monitor'))&&(t!=='Team'||can('announce')||can('approve')));if(!tabs.includes(tab))tab=tabs[0];
- v.append(el('p','m',S.me.name+' · '+S.me.role));tabs.forEach(t=>n.append(btn(t,()=>{tab=t;render();scrollTo(0,0)},t===tab?'on':'')));views[tab](v)}
-if(tg){tg.ready();tg.expand()}
+ if(!S.can.length){v.append(div('c',el('b',null,'Waiting for approval'),el('div','m','The owner has to approve you.')));return}
+ const tabs=Object.keys(views).filter(t=>t!=='Team'||can('announce')||can('approve'));if(!tabs.includes(tab))tab='Home';
+ n.append(el('b',null,'ZAYTAN'));tabs.forEach(t=>n.append(btn(ICON[t]+' '+t,()=>{filter='all';go(t)},t===tab?'on':'')));
+ const c=openId&&S.cafes.find(x=>x.id===openId);if(c)cafePage(v,c);else{openId=null;if(tab==='Home')v.append(div('row',el('h1',null,'COMMAND CENTER'),el('span','m',S.me.name+' · '+S.me.role)));views[tab](v)}}
+if(tg){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#140c0a')}
 call({action:'load'});
 </script></body></html>
