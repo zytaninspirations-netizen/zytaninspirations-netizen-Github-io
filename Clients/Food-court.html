@@ -98,7 +98,6 @@ section .orn{margin-bottom:.6rem}
 #tray.on{transform:translate(-50%,0)}
 footer{text-align:center;padding:2rem 1rem calc(5rem + env(safe-area-inset-bottom));font-size:.85rem;color:var(--mute);border-top:1px solid var(--line)}
 footer a{color:var(--gold2)}
-.promo{max-width:520px;margin:0 auto 1.2rem;border:1px dashed var(--gold);border-radius:12px;padding:1rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* brand + polish */
@@ -106,7 +105,7 @@ footer a{color:var(--gold2)}
 @keyframes beat{50%{transform:scale(1.06)}}
 .hero .emb{width:58px;height:58px;font-size:1.5rem}
 .frame h1,.hero h1{color:var(--cream);text-shadow:0 2px 20px rgba(224,172,63,.28);letter-spacing:.04em}
-.frame h1 span{display:block}.r{color:#ff5a4d}
+.frame h1 span{display:block}.court{color:#ff5a4d}
 .frame h1{font-size:clamp(2.4rem,12vw,3.6rem)}
 .hero h1{font-size:clamp(2rem,9vw,3.4rem)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(45deg,rgba(224,172,63,.05) 25%,transparent 25%,transparent 75%,rgba(224,172,63,.05) 75%),linear-gradient(45deg,rgba(224,172,63,.05) 25%,transparent 25%,transparent 75%,rgba(224,172,63,.05) 75%);background-size:46px 46px;background-position:0 0,23px 23px}
@@ -119,13 +118,39 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .it:hover{background:rgba(224,172,63,.07)}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 .chips a{white-space:nowrap}
+
+/* layout and alignment */
+.frame{width:min(420px,calc(100% - 2.4rem))}
+.frame h1,.hero h1{text-align:center}
+.frame .t,.hero .t{padding-left:.35em}
+.hero .t{padding-left:.4em}
+.orn i{box-shadow:11px -11px 0 -3px var(--gold),-11px 11px 0 -3px var(--gold);margin:0 12px}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;max-width:560px}
+.tiles a{flex:0 0 calc((100% - 1.5rem)/4);justify-content:center;overflow-wrap:anywhere}
+.cta .btn{min-width:230px}
+section{scroll-margin-top:0}
+.ico{margin-top:0}
+.it{align-items:start}
+.it .l{min-width:0}
+.it b .am{display:inline-block}
+.r{align-items:center;min-width:92px;gap:.45rem}
+.pr{text-align:center;line-height:1.2}
+.add,.st{min-width:92px;height:36px;justify-content:center}
+.card{max-width:640px;margin-left:auto;margin-right:auto;width:calc(100% - 12px)}
+#tray{white-space:nowrap}
+@media(max-width:420px){.tiles a{flex-basis:calc((100% - 1rem)/3);font-size:.72rem}.cta{flex-direction:column;align-items:center}.row input{font-size:16px}}
+@media(min-width:700px){.tiles{max-width:720px}.tiles a{flex-basis:calc((100% - 2.5rem)/6);font-size:.72rem}}
+@media(min-width:900px){
+main,.row,.chips{max-width:1080px}
+.items{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
+}
 </style>
 </head>
 <body>
-<div id="splash"><div class="frame"><div class="emb">F</div><h1><span>FOOD</span> <span class="r">COURT</span></h1><div class="t">À LA CARTE</div><div class="orn"><i></i></div><button id="enter">Tap to enter · ግባ</button></div></div>
+<div id="splash"><div class="frame"><div class="emb">F</div><h1><span>FOOD</span> <span class="court">COURT</span></h1><div class="t">À LA CARTE</div><div class="orn"><i></i></div><button id="enter">Tap to enter · ግባ</button></div></div>
 
 <header class="hero">
-<div class="emb">F</div><h1><span>FOOD</span> <span class="r">COURT</span></h1><div class="t">À LA CARTE</div><div class="orn"><i></i></div>
+<div class="emb">F</div><h1><span>FOOD</span> <span class="court">COURT</span></h1><div class="t">À LA CARTE</div><div class="orn"><i></i></div>
 <p>À la carte. Breakfast, pizza, pasta, grills, fresh juice and coffee. · ፉድ ኮርት</p>
 <div class="cta"><a class="btn g" href="#bar">See the menu · ሜኑ</a><button class="btn o" id="sur">Surprise me · አስገርመኝ</button></div>
 <div class="tiles" id="tiles"></div>
@@ -164,8 +189,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </main>
 
 <footer>
-<div class="promo"><b>Want your own QR menu like this?</b><br>Over 50 clients already use our QR menu service.<br><a href="https://zaytan.site">zaytan.site</a> · <a href="https://t.me/ZAYTANS">Telegram @ZAYTANS</a> · <a href="https://wa.me/251923231497?text=Hello%20Zaytan%20Inspirations%2C%20I%20want%20a%20QR%20menu.">WhatsApp</a> · <a href="tel:+251923231497">Call</a></div>
-Developed by Zaytan Inspirations<br>Coded by <a href="https://zaytan.site/Portfolio/zeki.html">Zeki</a>
+Developed by <a href="https://zaytan.site">Zaytan Inspirations</a><br>Coded by <a href="https://zaytan.site/Portfolio/zeki.html">Zeki</a>
 </footer>
 <button id="tray" type="button" aria-label="Open your order"></button>
 <div id="sheet" hidden><div class="panel" role="dialog" aria-label="Your order"><h2>Your order · ትዕዛዝዎ</h2><div class="orn"><i></i></div>
@@ -216,7 +240,7 @@ function render(){
   for(const c of cats){
     const rows = items.filter(i => i.c===c && (!fastOn||i.f) && (!q || (i.n+" "+i.d+" "+i.a).toLowerCase().includes(q)));
     if(!rows.length) continue; shown.push(c);
-    out += `<section id="${slug(c)}"><div class="ico">${ic(c)}</div><h2>${esc(c)}</h2><div class="orn"><i></i></div>` + rows.map(i => { const k=K(i), nm=i.n+(i.s?" ("+i.s+")":""); return `<div class="it"><div class="l"><b>${esc(i.n)}${i.s?` <span class="am">(${esc(i.s)})</span>`:""}${i.a?`<span class="am">${esc(i.a)}</span>`:""}${i.f?'<span class="tag">fasting</span>':""}</b>${i.d?`<div class="d">${esc(i.d)}</div>`:""}</div><div class="r"><div class="pr">${i.p}<small>birr</small></div><div class="ctl" data-k="${esc(k)}" data-n="${esc(nm)}" data-p="${i.p}">${ctl((cart[k]||{q:0}).q)}</div></div></div>`; }).join("") + "</section>";
+    out += `<section id="${slug(c)}"><div class="ico">${ic(c)}</div><h2>${esc(c)}</h2><div class="orn"><i></i></div><div class="items">` + rows.map(i => { const k=K(i), nm=i.n+(i.s?" ("+i.s+")":""); return `<div class="it"><div class="l"><b>${esc(i.n)}${i.s?` <span class="am">(${esc(i.s)})</span>`:""}${i.a?`<span class="am">${esc(i.a)}</span>`:""}${i.f?'<span class="tag">fasting</span>':""}</b>${i.d?`<div class="d">${esc(i.d)}</div>`:""}</div><div class="r"><div class="pr">${i.p}<small>birr</small></div><div class="ctl" data-k="${esc(k)}" data-n="${esc(nm)}" data-p="${i.p}">${ctl((cart[k]||{q:0}).q)}</div></div></div>`; }).join("") + "</div></section>";
   }
   $("list").innerHTML = out || `<div class="msg">Nothing found. Try another word. · ምንም አልተገኘም</div>`;
   $("chips").innerHTML = shown.map(c=>`<a href="#${slug(c)}">${ic(c)} ${esc(c)}</a>`).join("");
