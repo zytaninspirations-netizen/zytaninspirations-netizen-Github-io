@@ -2,41 +2,49 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ሶሊ Soli Restaurant</title>
-<meta name="claude:search" content="Ordering menu for Soli Restaurant in English and Amharic. Diners add or remove dishes, spin a 3D burger, send a table bill and show it to the waiter to pay.">
+<meta name="claude:search" content="Ordering menu for Soli Restaurant in English and Amharic. Diners add or remove dishes, spin a colorful mesob to pick food, send a table bill and show it to the waiter to pay.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+Ethiopic:wght@400;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#3a0d14;--card:#531621;--ink:#fff3df;--dim:#d9aeaa;--gold:#ffbd2e;--green:#2fbf71;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:500 16px/1.4 'Bricolage Grotesque','Noto Sans Ethiopic',sans-serif;padding-bottom:110px}
+:root{color-scheme:light;--bg:#ffc21a;--card:#fff8e6;--ink:#24103a;--dim:#6d5578;--gold:#d7263d;--on:#fff;--green:#0b8a4a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d0b33;--card:#35184f;--ink:#fff3d6;--dim:#cdb3dc;--gold:#ffc21a;--on:#24103a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d0b33;--card:#35184f;--ink:#fff3d6;--dim:#cdb3dc;--gold:#ffc21a;--on:#24103a}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:500 16px/1.4 'Bricolage Grotesque','Noto Sans Ethiopic',sans-serif;padding-bottom:110px;overflow-x:hidden}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 .w{max-width:680px;margin:auto;padding:0 16px}
-header{text-align:center;padding-top:22px}h1{font-size:clamp(2.6rem,13vw,4.6rem);font-weight:800;line-height:1;color:var(--gold)}
-.stage{height:270px;perspective:800px;touch-action:pan-y;cursor:grab}
-.b{position:relative;width:0;height:0;left:50%;top:60%;transform-style:preserve-3d;transform:rotateX(-20deg)}
-.l{position:absolute;width:180px;height:180px;margin:-90px;border-radius:50%;transition:transform .5s}
-h2{font-size:1.5rem;margin:30px 0 8px;color:var(--gold)}
+.tibeb{height:26px;background:conic-gradient(from 45deg,#d7263d 25%,#0b8a4a 0 50%,#24103a 0 75%,#ffc21a 0) 0 0/26px 26px;border-block:4px solid #fff8e6}
+header{text-align:center}h1{font-size:clamp(5rem,30vw,10rem);font-weight:800;line-height:1.1;color:var(--gold);text-shadow:4px 4px 0 var(--card),8px 8px 0 var(--green)}
+.stage{isolation:isolate;position:relative;height:330px;touch-action:pan-y;cursor:grab;user-select:none;margin-top:10px}
+#mat{position:absolute;left:50%;top:175px;width:320px;height:320px;margin:-160px;border-radius:50%;border:10px solid #24103a;background:repeating-radial-gradient(circle,#0000 0 17px,#24103a 0 21px),repeating-conic-gradient(#d7263d 0 10deg,#ffc21a 0 20deg,#0b8a4a 0 30deg);box-shadow:0 34px 0 #8a1c2b,0 60px 30px #0005}
+.pl{position:absolute;left:50%;top:175px;width:74px;height:74px;margin:-55px -37px;border-radius:50%;background:#fff8e6;border:4px solid #24103a;font-size:38px;line-height:66px;padding:0}
+.pl.on{background:#fff;box-shadow:0 0 0 7px #fff8}
+#go{font-size:1.3rem;margin:22px 0 8px}
+h2{font-size:1.5rem;margin:0 0 4px}
+#menu section{background:var(--card);border:3px solid var(--ink);border-radius:26px 26px 8px 8px;box-shadow:7px 7px 0 var(--green);padding:16px 14px 6px;margin-top:28px}
+#menu section:nth-child(3n+2){box-shadow:7px 7px 0 #d7263d}#menu section:nth-child(3n){box-shadow:7px 7px 0 #7b2ff7}
 nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:3;padding:10px 0}
-nav div{display:flex;gap:8px;overflow-x:auto}nav button,.pill{white-space:nowrap;padding:8px 14px;border-radius:30px;background:var(--card)}
-#q{width:100%;margin-top:8px;padding:11px 16px;border-radius:30px;border:2px solid var(--card);background:none}
-.i{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dotted #a8646a}
-.i>span{flex:1;min-width:0}.i small{display:block;color:var(--dim)}.i b{color:var(--gold)}
-.step{display:flex;align-items:center;gap:6px}.step button{width:38px;height:38px;border-radius:50%;background:var(--card);font-size:1.4rem;line-height:1}
-.step .add{background:var(--gold);color:#3a0d14}.step em{min-width:20px;text-align:center;font-style:normal;font-weight:800}
-.big{display:block;width:100%;padding:15px;border-radius:14px;background:var(--gold);color:#3a0d14;font-weight:800;margin-top:12px}
-.big:disabled{opacity:.45}
-#bar{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg)}#bar .big{max-width:648px;margin:auto}
-dialog{width:min(560px,94vw);max-height:88vh;border:2px solid var(--gold);border-radius:20px;background:var(--card);color:var(--ink);padding:18px}
-dialog::backdrop{background:#000a}select{background:var(--bg);padding:8px;border-radius:10px}
+nav div{display:flex;gap:8px;overflow-x:auto}nav button,.pill{white-space:nowrap;padding:8px 14px;border-radius:30px;background:var(--card);border:2px solid var(--ink)}
+#q{width:100%;margin-top:8px;padding:11px 16px;border-radius:30px;border:3px solid var(--ink);background:var(--card)}
+.i{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px dashed #9996}
+.i>span{flex:1;min-width:0}.i small{display:block}.i b{color:var(--gold);font-size:1.15rem}
+.step{display:flex;align-items:center;gap:6px}.step button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);font-size:1.4rem;line-height:1}
+.step .add{background:var(--gold);color:var(--on)}.step em{min-width:20px;text-align:center;font-style:normal;font-weight:800}
+.big{display:block;width:100%;padding:15px;border-radius:40px;background:var(--gold);color:var(--on);font-weight:800;margin-top:12px;border:3px solid var(--ink)}
+.big:disabled{background:var(--card);color:var(--dim)}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px))}#bar .big{max-width:648px;margin:auto;box-shadow:0 6px 20px #0006}
+dialog{width:min(560px,94vw);max-height:88vh;border:4px solid var(--ink);border-radius:28px;background:var(--card);color:var(--ink);padding:18px}
+dialog::backdrop{background:#24103acc}select{background:var(--card);padding:8px;border-radius:10px}
 .tot{display:flex;justify-content:space-between;font-size:1.5rem;font-weight:800;margin-top:14px}
-.dot{position:fixed;z-index:9;font-size:30px;pointer-events:none;transition:transform .65s cubic-bezier(.4,-.4,.8,1),opacity .65s}
-footer{padding:30px 0;color:var(--dim)}footer a{color:var(--gold)}
-:focus-visible{outline:3px solid var(--green)}
+.dot{position:fixed;z-index:9;font-size:42px;pointer-events:none;transition:transform .65s cubic-bezier(.4,-.4,.8,1),opacity .65s}
+footer{margin-top:34px;padding-bottom:20px}footer a{font-weight:800;color:inherit}
+:focus-visible{outline:4px solid var(--green)}
 </style></head><body>
-<header class="w"><h1>ሶሊ ሬስቶራንት</h1><p>Soli Restaurant. Drag the burger, tap it to open it.</p>
-<div class="stage" id="stage"><div class="b" id="b"></div></div>
-<button class="pill" id="lucky">🎲 Can’t decide? Surprise me</button></header>
+<div class="tibeb"></div><header class="w"><h1>ሶሊ</h1><p>Soli Restaurant. Spin the mesob and pick your craving.</p>
+<div class="stage" id="stage"><div id="mat"></div></div>
+<button class="big" id="go"></button>
+<button class="pill" id="lucky">🎲 Surprise me</button></header>
 <nav><div class="w"><div id="tabs"></div><input id="q" type="search" placeholder="Search food or drink / ፈልግ" aria-label="Search the menu"></div></nav>
 <main class="w" id="menu"></main>
-<footer class="w">እንግዳ መስተንግዶ እና ኬተሪንግ: ሠርግ (ሽምግልና)፣ ምርቃት፣ ልደት፣ ሰርፕራይዝ፣ ሀዘን<br><a href="tel:0943683333">0943 68 33 33</a>, <a href="tel:0902974143">0902 97 41 43</a><br>ስለመረጡን እናመሰግናለን!</footer>
+<div class="tibeb" style="margin-top:34px"></div><footer class="w">እንግዳ መስተንግዶ እና ኬተሪንግ: ሠርግ (ሽምግልና)፣ ምርቃት፣ ልደት፣ ሰርፕራይዝ፣ ሀዘን<br><a href="tel:0943683333">0943 68 33 33</a>, <a href="tel:0902974143">0902 97 41 43</a><br>ስለመረጡን እናመሰግናለን!</footer>
 <div id="bar"><button class="big" id="open"></button></div>
 <dialog id="d"></dialog>
 <script>
@@ -85,15 +93,18 @@ else if(t.dataset.s!=null){$('q').value='';menu();$('s'+t.dataset.s).scrollIntoV
 $('d').addEventListener('change',e=>{S.table=e.target.value;save()});
 $('q').oninput=menu;
 $('tabs').style.display='flex';$('tabs').innerHTML=D.map((c,n)=>`<button data-s="${n}">${c[0]} ${c[1]}</button>`).join('');
-/* 3D burger: stacked discs */
-const L=[['#b9651f',0,6],['#6b3218',20,5],['#ffc52e',34,2],['#d93a2b',46,3],['#4fae3c',58,3],['#e89a3c',74,8]];
-let h='';L.forEach(([col,y,t],n)=>{for(let j=0;j<t;j++){const top=n==5,s=top?1-j*j/130:1;h+=`<div class="l" data-y="${y+j*3}" data-n="${n}" data-s="${s}" style="background:radial-gradient(circle at 35% 35%,${col},color-mix(in srgb,${col},#000 ${j==t-1?5:25}%))"></div>`}});
-$('b').innerHTML=h;let open=0,a=0,drag=null,moved=0;
-const lay=()=>[...$('b').children].forEach(e=>e.style.transform=`translateY(${40-e.dataset.y-open*(e.dataset.n-2)*22}px) rotateX(90deg) scale(${e.dataset.s})`);
-const st=$('stage');st.onpointerdown=e=>{drag=e.clientX;moved=0};
-st.onpointermove=e=>{if(drag!=null){const d=e.clientX-drag;a+=d;moved+=Math.abs(d);drag=e.clientX}};
-st.onpointerup=()=>{if(moved<6){open^=1;lay()}drag=null};st.onpointercancel=st.onpointerleave=()=>drag=null;
+/* spinning mesob */
+const st=$('stage'),P=D.map((c,n)=>{const b=document.createElement('button');b.className='pl';b.textContent=c[0];b.setAttribute('aria-label',c[1]);b.onclick=e=>{e.stopPropagation();if(moved<8)aim=near(-n*G)};st.append(b);return b});
+const G=Math.PI*2/D.length;let a=0,aim=0,drag=null,moved=0,cur=-1;
+const near=t=>t+Math.round((a-t)/(Math.PI*2))*Math.PI*2;
+st.onpointerdown=e=>{drag=e.clientX;moved=0};
+addEventListener('pointermove',e=>{if(drag==null)return;const d=e.clientX-drag;drag=e.clientX;moved+=Math.abs(d);a+=d/130;aim=a});
+const end=()=>{if(drag!=null){drag=null;aim=Math.round(a/G)*G}};addEventListener('pointerup',end);addEventListener('pointercancel',end);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-(function spin(){if(drag==null&&!still)a+=.4;$('b').style.transform=`rotateX(-22deg) rotateY(${a}deg)`;requestAnimationFrame(spin)})();
-lay();menu();refresh();
+function draw(){if(drag==null)a+=still?aim-a:(aim-a)*.1;const R=Math.min(150,st.clientWidth/2-30);
+P.forEach((p,n)=>{const t=n*G+a,z=(Math.cos(t)+1)/2;p.style.transform=`translate(${Math.sin(t)*R}px,${Math.cos(t)*78}px) scale(${.6+z*z*.8})`;p.style.zIndex=Math.round(z*100)>>4});
+$('mat').style.transform=`scaleY(.52) rotate(${a}rad)`;
+const f=((Math.round(-a/G)%D.length)+D.length)%D.length;if(f!=cur){cur=f;P.forEach((p,n)=>p.classList.toggle('on',n==f));$('go').textContent=`Open ${D[f][1]}`;$('go').dataset.s=f}
+requestAnimationFrame(draw)}
+menu();refresh();draw();
 </script></body></html>
