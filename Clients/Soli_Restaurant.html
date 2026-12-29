@@ -37,11 +37,15 @@ dialog::backdrop{background:#24103acc}select{background:var(--card);padding:8px;
 .dot{position:fixed;z-index:9;font-size:42px;pointer-events:none;transition:transform .65s cubic-bezier(.4,-.4,.8,1),opacity .65s}
 footer{margin-top:34px;padding-bottom:20px}footer a{font-weight:800;color:inherit}
 :focus-visible{outline:4px solid var(--green)}
+.f{display:block;margin-top:10px;font-weight:800}.f input,.f select{display:block;width:100%;margin-top:4px;padding:11px;border-radius:12px;border:2px solid var(--ink);background:var(--card)}
+.reels{display:flex;gap:10px;margin-top:16px}.reels span{flex:1;font-size:52px;text-align:center;padding:12px 0;border:4px solid var(--ink);border-radius:16px;background:var(--bg)}.mix{text-align:center;margin-top:8px;min-height:2.8em}
+.pop{animation:pop .45s both cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{opacity:0;transform:scale(.4)}}
+.con{position:fixed;top:-40px;font-size:26px;font-style:normal;pointer-events:none;animation:fall 1.7s ease-in forwards}@keyframes fall{to{top:100%;transform:rotate(600deg)}}
 </style></head><body>
 <div class="tibeb"></div><header class="w"><h1>ሶሊ</h1><p>Soli Restaurant. Spin the mesob and pick your craving.</p>
 <div class="stage" id="stage"><div id="mat"></div></div>
 <button class="big" id="go"></button>
-<button class="pill" id="lucky">🎲 Surprise me</button></header>
+<button class="pill" id="lucky">🎰 Food lottery: surprise me</button></header>
 <div class="w" id="tabs"></div>
 <nav><div class="w bar2"><input id="q" type="search" placeholder="Search food or drink / ፈልግ" aria-label="Search the menu"><button class="pill" id="cats">☰ Menu</button></div></nav>
 <main class="w" id="menu"></main>
@@ -72,7 +76,7 @@ const save=()=>{try{localStorage.soli=JSON.stringify(S)}catch(e){}};
 const sum=o=>Object.entries(o).reduce((a,[k,q])=>a+q*I[k].p,0);
 const step=k=>`<span class="step"><button data-k="${k}" data-v="-1" aria-label="Remove one ${I[k].t}">−</button><em data-n="${k}">${S.cart[k]||0}</em><button class="add" data-k="${k}" data-v="1" aria-label="Add one ${I[k].t}">+</button></span>`;
 const row=k=>`<div class="i"><span>${I[k].t}<small><b>${I[k].p} birr</b></small></span>${step(k)}</div>`;
-function menu(){const q=$('q').value.toLowerCase();$('menu').innerHTML=D.map((c,n)=>{const r=I.map((x,k)=>x.c==n&&(x.t+c[1]).toLowerCase().includes(q)?row(k):'').join('');return r&&`<section id="s${n}" style="scroll-margin-top:130px"><h2>${c[0]} ${c[1]}</h2>${r}</section>`}).join('')||'<h2>No match. Try another word.</h2>'}
+function menu(){const q=$('q').value.toLowerCase();$('menu').innerHTML=D.map((c,n)=>{const r=I.map((x,k)=>x.c==n&&!(S.age=='young'&&isAlc(k))&&(x.t+c[1]).toLowerCase().includes(q)?row(k):'').join('');return r&&`<section id="s${n}" style="scroll-margin-top:130px"><h2>${c[0]} ${c[1]}</h2>${r}</section>`}).join('')||'<h2>No match. Try another word.</h2>'}
 function refresh(){document.querySelectorAll('[data-n]').forEach(e=>e.textContent=S.cart[e.dataset.n]||0);
 const n=Object.values(S.cart).reduce((a,b)=>a+b,0),due=sum(S.bill);
 $('open').textContent=n?`Check my order: ${n} items, ${sum(S.cart)} birr`:due?`Unpaid bill: ${due} birr. Pay now`:'Your order is empty. Tap + to add';$('open').disabled=!n&&!due;save()}
@@ -89,7 +93,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 if(t.dataset.k){const k=t.dataset.k;if(t.dataset.v>0&&!$('d').open)fly(t,D[I[k].c][0]);change(k,+t.dataset.v);if($('d').open)sheet()}
 else if(t.id=='open')sheet();else if(t.id=='x')$('d').close();
 else if(t.id=='send'){for(const k in S.cart)S.bill[k]=(S.bill[k]||0)+S.cart[k];S.cart={};refresh();sheet()}
-else if(t.id=='lucky'){const m=I.map((x,k)=>k).filter(k=>I[k].c<12),k=m[Math.random()*m.length|0];$('d').innerHTML=`<h2 style="margin-top:0">${D[I[k].c][0]} Try this</h2>${row(k)}<button class="big" id="lucky">Pick another</button><button class="big" id="x">Back to menu</button>`;if(!$('d').open)$('d').showModal()}
+else if(t.id=='lucky')lotto();else if(t.id=='roll')roll();
+else if(t.id=='all'){pick.forEach(k=>S.cart[k]=(S.cart[k]||0)+1);refresh();sheet()}
 else if(t.id=='cats'){$('d').innerHTML=`<h2>All categories</h2><div class="grid">${$('tabs').innerHTML}</div><button class="big" id="x">Close</button>`;$('d').showModal()}
 else if(t.dataset.s!=null){$('d').close();$('q').value='';menu();$('s'+t.dataset.s).scrollIntoView({behavior:'smooth'})}});
 
@@ -108,5 +113,31 @@ P.forEach((p,n)=>{const t=n*G+a,z=(Math.cos(t)+1)/2;p.style.transform=`translate
 $('mat').style.transform=`scaleY(.52) rotate(${a}rad)`;
 const f=((Math.round(-a/G)%D.length)+D.length)%D.length;if(f!=cur){cur=f;P.forEach((p,n)=>p.classList.toggle('on',n==f));$('go').textContent=`Open ${D[f][1]}`;$('go').dataset.s=f}
 requestAnimationFrame(draw)}
+/* food lottery */
+function isAlc(k){return /^(Jambo|Single|Heineken|Bedele|Beer)/.test(I[k].t)}
+var pick=[],timer;
+function lotto(){clearInterval(timer);$('d').innerHTML=`<h2>🎰 Food lottery</h2>
+<label class="f">Your budget (birr)<input id="bud" type="number" inputmode="numeric" min="250" value="${S.budget||1000}"></label>
+<label class="f">People at the table<input id="ppl" type="number" inputmode="numeric" min="1" max="20" value="${S.people||2}"></label>
+<label class="f">Ages<select id="age"><option value="">Choose (no beer)</option><option value="adult">Everyone is 21 or older</option><option value="young">Someone is under 21</option></select></label>
+<div id="out" aria-live="polite"></div><button class="big" id="roll">Spin the lottery</button><button class="big" id="x">Back to menu</button>`;
+$('age').value=S.age||'';
+$('age').onchange=()=>{S.age=$('age').value;if(S.age=='young')for(const k in S.cart)if(isAlc(k))delete S.cart[k];$('out').innerHTML='';menu();refresh()};
+if(!$('d').open)$('d').showModal()}
+const any=a=>a[Math.random()*a.length|0];
+function roll(){const money=+$('bud').value,n=Math.min(20,Math.max(1,Math.floor(+$('ppl').value)||1));S.budget=money;S.people=n;save();
+const all=I.map((x,k)=>k),food=all.filter(k=>I[k].c<10&&!/Punch/.test(I[k].t)),drink=all.filter(k=>I[k].c>9&&I[k].c<13&&(S.age=='adult'||!isAlc(k)));
+const lowF=Math.min(...food.map(k=>I[k].p)),lowD=Math.min(...drink.map(k=>I[k].p));
+if(!(money>=n*(lowF+lowD))){$('out').innerHTML=`<p>For ${n} ${n>1?'people':'person'} you need at least <b>${n*(lowF+lowD)} birr</b> for food and a drink each.</p>`;return}
+pick=[];let left=money;
+for(let i=0;i<n;i++){const share=left/(n-i),fit=food.filter(k=>I[k].p<=share-lowD),nice=fit.filter(k=>I[k].p>=share*.4),f=any(nice.length?nice:fit),d=any(drink.filter(k=>I[k].p<=share-I[f].p));pick.push(f,d);left-=I[f].p+I[d].p}
+const out=$('out'),btn=$('roll');btn.disabled=true;out.innerHTML='<div class="reels"><span></span><span></span><span></span></div><p class="mix"></p>';
+let t=0;const icons=D.slice(0,13).map(c=>c[0]),reels=out.querySelectorAll('span');
+clearInterval(timer);timer=setInterval(()=>{if(!out.isConnected||!$('d').open)return clearInterval(timer);
+reels.forEach((r,i)=>{if(t<14+i*7)r.textContent=any(icons);else r.textContent=['🍽️','🥤','🎉'][i]});
+out.querySelector('.mix').textContent=I[any(food)].t;
+if(++t>32){clearInterval(timer);btn.disabled=false;btn.textContent='Spin again';
+out.innerHTML=pick.map((k,i)=>`<div class="i pop" style="animation-delay:${i*.18}s"><span>${D[I[k].c][0]} ${I[k].t}<small>Person ${(i>>1)+1}</small></span><b>${I[k].p}</b></div>`).join('')+`<div class="tot"><span>Total ${money-left} birr</span><span>${left} left</span></div><button class="big" id="all">Add all to my order</button>`;confetti()}},80)}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<30;i++){const e=document.createElement('i');e.className='con';e.textContent=any(['🎉','✨','🍕','🍔','🥭','☕']);e.style.cssText=`left:${Math.random()*92}%;animation-delay:${Math.random()*.5}s`;$('d').append(e);setTimeout(()=>e.remove(),2400)}}
 menu();refresh();draw();
 </script></body></html>
