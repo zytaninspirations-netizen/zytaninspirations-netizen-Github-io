@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ሶሊ Soli Restaurant</title>
-<meta name="claude:search" content="Ordering menu for Soli Restaurant in English and Amharic. Diners add or remove dishes, spin a colorful mesob to pick food, send a table bill and show it to the waiter to pay.">
+<meta name="claude:search" content="Ordering menu for Soli Restaurant in English and Amharic. Diners add or remove dishes, spin a colorful mesob to pick food, confirm the order and show it to the waiter to pay.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+Ethiopic:wght@400;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ffc21a;--card:#fff8e6;--ink:#24103a;--dim:#6d5578;--gold:#d7263d;--on:#fff;--green:#0b8a4a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -22,8 +22,8 @@ h2{font-size:1.5rem;margin:0 0 4px}
 #menu section{background:var(--card);border:3px solid var(--ink);border-radius:26px 26px 8px 8px;box-shadow:7px 7px 0 var(--green);padding:16px 14px 6px;margin-top:28px}
 #menu section:nth-child(3n+2){box-shadow:7px 7px 0 #d7263d}#menu section:nth-child(3n){box-shadow:7px 7px 0 #7b2ff7}
 nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:3;padding:10px 0}
-nav div{display:flex;gap:8px;overflow-x:auto}nav button,.pill{white-space:nowrap;padding:8px 14px;border-radius:30px;background:var(--card);border:2px solid var(--ink)}
-#q{width:100%;margin-top:8px;padding:11px 16px;border-radius:30px;border:3px solid var(--ink);background:var(--card)}
+.bar2{display:flex;gap:8px}#tabs,.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#tabs{margin-top:18px}#tabs button,.grid button{text-align:left;padding:10px 12px;border-radius:16px;background:var(--card);border:2px solid var(--ink)}.pill{white-space:nowrap;padding:8px 14px;border-radius:30px;background:var(--card);border:2px solid var(--ink)}
+#q{flex:1;min-width:0;padding:11px 16px;border-radius:30px;border:3px solid var(--ink);background:var(--card)}
 .i{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:2px dashed #9996}
 .i>span{flex:1;min-width:0}.i small{display:block}.i b{color:var(--gold);font-size:1.15rem}
 .step{display:flex;align-items:center;gap:6px}.step button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);font-size:1.4rem;line-height:1}
@@ -42,9 +42,10 @@ footer{margin-top:34px;padding-bottom:20px}footer a{font-weight:800;color:inheri
 <div class="stage" id="stage"><div id="mat"></div></div>
 <button class="big" id="go"></button>
 <button class="pill" id="lucky">🎲 Surprise me</button></header>
-<nav><div class="w"><div id="tabs"></div><input id="q" type="search" placeholder="Search food or drink / ፈልግ" aria-label="Search the menu"></div></nav>
+<div class="w" id="tabs"></div>
+<nav><div class="w bar2"><input id="q" type="search" placeholder="Search food or drink / ፈልግ" aria-label="Search the menu"><button class="pill" id="cats">☰ Menu</button></div></nav>
 <main class="w" id="menu"></main>
-<div class="tibeb" style="margin-top:34px"></div><footer class="w">እንግዳ መስተንግዶ እና ኬተሪንግ: ሠርግ (ሽምግልና)፣ ምርቃት፣ ልደት፣ ሰርፕራይዝ፣ ሀዘን<br><a href="tel:0943683333">0943 68 33 33</a>, <a href="tel:0902974143">0902 97 41 43</a><br>ስለመረጡን እናመሰግናለን!</footer>
+<div class="tibeb" style="margin-top:34px"></div><footer class="w">እንግዳ መስተንግዶ እና ኬተሪንግ: ሠርግ (ሽምግልና)፣ ምርቃት፣ ልደት፣ ሰርፕራይዝ፣ ሀዘን<br><a href="tel:0943683333">0943 68 33 33</a>, <a href="tel:0902974143">0902 97 41 43</a><br>ስለመረጡን እናመሰግናለን!<p style="margin-top:18px">Developed by <a href="https://zaytan.site" target="_blank" rel="noopener">Zaytan Inspirations</a><br>Coded by <a href="https://zaytan.site/Portfolio/zeki.html" target="_blank" rel="noopener">Zeki</a></p></footer>
 <div id="bar"><button class="big" id="open"></button></div>
 <dialog id="d"></dialog>
 <script>
@@ -76,7 +77,7 @@ function refresh(){document.querySelectorAll('[data-n]').forEach(e=>e.textConten
 const n=Object.values(S.cart).reduce((a,b)=>a+b,0),due=sum(S.bill);
 $('open').textContent=n?`Check my order: ${n} items, ${sum(S.cart)} birr`:due?`Unpaid bill: ${due} birr. Pay now`:'Your order is empty. Tap + to add';$('open').disabled=!n&&!due;save()}
 function sheet(){const c=Object.keys(S.cart),b=Object.entries(S.bill);
-$('d').innerHTML=`<h2 style="margin-top:0">Table <select id="tb">${Array.from({length:30},(_,i)=>`<option ${S.table==i+1?'selected':''}>${i+1}</option>`).join('')}</select></h2>
+$('d').innerHTML=`<h2 style="margin-top:0">Your order</h2>
 ${c.length?'<p>Not sent yet. Use − to remove mistakes.</p>'+c.map(row).join('')+`<div class="tot"><span>New</span><span>${sum(S.cart)} birr</span></div><button class="big" id="send">Confirm order</button>`:''}
 ${b.length?'<h2>Your bill: show this to the waiter</h2>'+b.map(([k,q])=>`<div class="i"><span>${q} × ${I[k].t}</span><b>${q*I[k].p}</b></div>`).join('')+`<div class="tot"><span>To pay</span><span>${sum(S.bill)} birr</span></div><p>Pay by cash, telebirr or bank transfer at the counter.</p><button class="big" id="paid">Staff only: hold 2 seconds to mark paid</button>`:''}
 <button class="big pill" style="background:var(--bg);color:var(--ink)" id="x">Back to menu</button>`;
@@ -89,10 +90,11 @@ if(t.dataset.k){const k=t.dataset.k;if(t.dataset.v>0&&!$('d').open)fly(t,D[I[k].
 else if(t.id=='open')sheet();else if(t.id=='x')$('d').close();
 else if(t.id=='send'){for(const k in S.cart)S.bill[k]=(S.bill[k]||0)+S.cart[k];S.cart={};refresh();sheet()}
 else if(t.id=='lucky'){const m=I.map((x,k)=>k).filter(k=>I[k].c<12),k=m[Math.random()*m.length|0];$('d').innerHTML=`<h2 style="margin-top:0">${D[I[k].c][0]} Try this</h2>${row(k)}<button class="big" id="lucky">Pick another</button><button class="big" id="x">Back to menu</button>`;if(!$('d').open)$('d').showModal()}
-else if(t.dataset.s!=null){$('q').value='';menu();$('s'+t.dataset.s).scrollIntoView({behavior:'smooth'})}});
-$('d').addEventListener('change',e=>{S.table=e.target.value;save()});
+else if(t.id=='cats'){$('d').innerHTML=`<h2>All categories</h2><div class="grid">${$('tabs').innerHTML}</div><button class="big" id="x">Close</button>`;$('d').showModal()}
+else if(t.dataset.s!=null){$('d').close();$('q').value='';menu();$('s'+t.dataset.s).scrollIntoView({behavior:'smooth'})}});
+
 $('q').oninput=menu;
-$('tabs').style.display='flex';$('tabs').innerHTML=D.map((c,n)=>`<button data-s="${n}">${c[0]} ${c[1]}</button>`).join('');
+$('tabs').innerHTML=D.map((c,n)=>`<button data-s="${n}">${c[0]} ${c[1]}</button>`).join('');
 /* spinning mesob */
 const st=$('stage'),P=D.map((c,n)=>{const b=document.createElement('button');b.className='pl';b.textContent=c[0];b.setAttribute('aria-label',c[1]);b.onclick=e=>{e.stopPropagation();if(moved<8)aim=near(-n*G)};st.append(b);return b});
 const G=Math.PI*2/D.length;let a=0,aim=0,drag=null,moved=0,cur=-1;
