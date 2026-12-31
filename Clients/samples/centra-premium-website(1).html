@@ -22,7 +22,7 @@ section{scroll-margin-top:80px}.intro{padding:110px 0 105px;background:var(--cre
 @media(max-width:560px){.wrap{width:calc(100% - 36px)}.topline{font-size:8px;gap:8px}.topline span:nth-child(2){display:none}header{height:68px}.navlinks{inset:102px 0 0}.brandname{font-size:18px}.hero{height:670px;min-height:0}.hero-content{padding-bottom:75px}.hero h1{font-size:62px}.hero p{font-size:13px;max-width:310px}.hero-actions{flex-wrap:wrap}.sectionhead{display:block}.sectionhead p{margin-top:15px}.dishgrid{grid-template-columns:1fr}.dish,.dish img{min-height:350px;height:350px}.dish:last-child{display:block}.menu-grid{grid-template-columns:1fr}.menu-tools{align-items:stretch}.search{flex-basis:100%}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 130px}.gallery-grid img:first-child{grid-row:span 2}.gallery-grid img:last-child{display:none}.footer{flex-direction:column}.cart-fab{right:13px;bottom:13px}.cart{padding:22px}.contact h2{font-size:40px}}
 
 /* premium layer */
-.eyebrow{display:none}
+.eyebrow{display:block}
 h2.serif{letter-spacing:-.015em}
 .goldbtn,.navorder{background:linear-gradient(120deg,#c9a661,#ecd9a6 50%,#c9a661);border-radius:1px}
 .hero-content:before{content:"";display:block;width:70px;height:1px;background:var(--gold)}
@@ -58,9 +58,100 @@ h2.serif{letter-spacing:-.015em}
 @media(max-width:560px){.cart-fab{right:13px}.waiter-fab{left:13px;bottom:13px}.menu-item{flex-wrap:wrap;gap:8px}.menu-item>div:first-child{flex-basis:100%}.stepper{margin-left:auto}.toast{bottom:80px;width:max-content;max-width:90%}}
 .footer{padding-bottom:90px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* CENTRA SIGNATURE EXPERIENCE — refinement layer */
+:root{--gold:#c7a76a;--gold-light:#ead8aa;--ink:#151510;--cream:#f5f1e8}
+body{letter-spacing:.005em}
+.reading-progress{position:fixed;z-index:100;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,#8d7040,#ead8aa);box-shadow:0 0 12px #c7a76a66}
+.topline{font-size:9px;letter-spacing:.16em}
+header{height:76px}
+.brandmark{width:40px;height:40px;border-radius:50%;outline:1px solid #c7a76a55;outline-offset:3px}
+.brandname{font-size:24px}
+.navlinks a{position:relative;padding:8px 0}
+.navlinks a:after{content:"";position:absolute;left:0;bottom:1px;width:0;height:1px;background:var(--gold);transition:width .25s}
+.navlinks a:hover:after{width:100%}
+.hero{min-height:680px}
+.hero-photo{background-position:center 55%;filter:saturate(.82)}
+.hero-content{padding-bottom:112px}
+.hero h1{font-size:clamp(68px,9vw,122px);line-height:.88}
+.hero p{font-size:15px;max-width:450px}
+.hero-actions .goldbtn,.hero-actions .outlinebtn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.intro{position:relative}
+.intro:before,.delivery:before{content:"";position:absolute;top:0;left:50%;width:1px;height:45px;background:var(--gold);opacity:.6}
+.intro h2,.sectionhead h2,.outdoor-copy h2,.delivery h2,.comments h2,.contact h2{line-height:1.02}
+.signature{background:radial-gradient(ellipse at 50% 0,#2c2a20 0,#1b1b16 55%)}
+.dish{isolation:isolate}
+.dish img{transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .7s}
+.dish-info h3{font-size:32px}
+.menu-section{background:linear-gradient(180deg,#171711,#11110e);padding-top:115px}
+.menu-section .sectionhead{margin-bottom:36px}
+.menu-tools{position:relative;margin:28px 0 20px}
+.search{border-radius:2px;min-height:52px;padding-left:46px;background:rgba(255,255,255,.025) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23b99a63' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 16px center}
+.search::placeholder{color:#918b7e}
+.tabwrap{top:76px;background:rgba(20,20,15,.96);backdrop-filter:blur(14px);padding:12px 0}
+.tabs{scrollbar-width:thin;scrollbar-color:#75613b transparent;padding-bottom:3px}
+.tab{border-radius:999px;padding:11px 17px;transition:.2s}
+.tab:hover{border-color:var(--gold);color:var(--gold-light)}
+.menu-grid{gap:0 62px}
+.cathead{font-size:38px;letter-spacing:-.02em;margin-top:45px}
+.menu-item{padding:21px 0;transition:background .2s,padding .2s}
+.menu-item:hover{padding-left:9px;padding-right:9px;background:rgba(255,255,255,.025)}
+.item-name{font-size:21px;line-height:1.15}
+.item-am{font-size:13px;margin-top:7px;color:#b5ad9e}
+.item-price{font-size:21px}
+.stepper button{transition:.2s}
+.stepper button:hover{background:var(--gold);color:#171713;transform:scale(1.06)}
+.confirm-tag{display:inline-block;border:1px solid #8c673b;color:#d6ad78;padding:7px 10px;font:9px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.notice{border-left-width:3px}
+.combo{background:linear-gradient(115deg,#1e1e17,#242219);box-shadow:0 25px 65px #0003}
+.combo img{border:1px solid #c7a76a;box-shadow:0 0 0 7px #c7a76a12}
+.combo h3{font-size:46px}
+.outdoor-image{position:relative;box-shadow:22px 22px 0 -20px var(--gold)}
+.outdoor-image:after{content:"";position:absolute;inset:12px;border:1px solid #e3c88b66;pointer-events:none}
+.gallery-grid{gap:10px}
+.gallery-grid img{transition:transform .7s,filter .5s}
+.gallery-grid img:hover{transform:scale(1.025);z-index:1}
+.delivery{position:relative}
+.delivery .form input,.delivery .form textarea,.comments .form input,.comments .form textarea{border-radius:1px;transition:border-color .2s,box-shadow .2s}
+.delivery .form input:focus,.delivery .form textarea:focus,.comments .form input:focus,.comments .form textarea:focus{box-shadow:0 0 0 3px #667b5518}
+.goldbtn{background:linear-gradient(115deg,#b18d50,#e5cc91 48%,#b18d50);background-size:180% 100%;transition:background-position .5s,transform .25s,box-shadow .25s}
+.goldbtn:hover{background-position:100% 0;box-shadow:0 9px 24px #b99a6333}
+.cart-fab,.waiter-fab{min-height:48px;border-radius:2px;transition:transform .2s,box-shadow .2s}
+.cart-fab:hover,.waiter-fab:hover{transform:translateY(-3px);box-shadow:0 14px 38px #0008}
+.cart{box-shadow:-20px 0 70px #0004}
+.cart-row{align-items:center}
+.cart-row .qty button:hover{background:var(--gold);border-color:var(--gold)}
+.panel{box-shadow:0 -18px 60px #0004}
+.choices button{transition:.2s}
+.choices button:hover,.plain:hover{background:#e7dfd1;border-color:var(--gold)}
+.ticket{font-family:var(--sans)}
+.back-top{position:fixed;right:25px;bottom:82px;z-index:24;width:42px;height:42px;border:1px solid #c7a76a;background:#171713;color:#ead8aa;font-size:20px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}
+.back-top.visible{opacity:1;transform:none;pointer-events:auto}
+.sample-note{line-height:1.6}
+:focus-visible{outline:2px solid var(--gold)!important;outline-offset:3px}
+@media(max-width:900px){header{height:68px}.tabwrap{top:68px}.hero{min-height:620px}.hero-content{padding-bottom:88px}.menu-grid{gap:0 28px}}
+@media(max-width:560px){
+ .topline{height:30px}
+ .hero{height:calc(100svh - 98px);min-height:590px;max-height:760px}
+ .hero-photo{background-position:58% center}
+ .hero h1{font-size:clamp(66px,18vw,88px)}
+ .hero-content{padding-bottom:82px}
+ .hero p{font-size:14px;max-width:320px}
+ .intro-grid{gap:26px}
+ .sectionhead h2{font-size:48px}
+ .menu-section{padding-top:76px}
+ .cathead{font-size:32px}
+ .item-name,.item-price{font-size:19px}
+ .menu-item:hover{padding-left:0;padding-right:0}
+ .back-top{right:14px;bottom:75px}
+ .combo h3{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){.reading-progress{display:none}.back-top,.dish img,.goldbtn{transition:none}}
+
 </style>
 </head>
 <body>
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
 <div class="topline"><span>Ayat 49 · Addis Ababa</span><span>Warm moments, thoughtfully served</span><span>096 592 7074</span></div>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><div class="brandmark">C</div><div class="brandname">Centra<small>Meat & Cafe · ሴንትራ</small></div></a>
@@ -95,7 +186,7 @@ h2.serif{letter-spacing:-.015em}
 <button class="plain" style="width:100%" data-ticket>Show my order to the waiter</button>
 <p class="smallnote">Telegram opens with the message written. Tap Send.</p></aside>
 <div class="ticket" id="ticket" role="dialog" aria-label="Your order"></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><button class="back-top" id="backTop" aria-label="Back to top">↑</button>
 <script>
 const menuData=[
 {cat:'Fasting shiro',fast:true,am:'አልጫ ሽሮ',name:'Alicha Shiro',price:300},{cat:'Fasting shiro',fast:true,am:'ሽሮ ወጥ',name:'Shiro Wot',price:350},{cat:'Fasting shiro',fast:true,am:'ሽሮ ፍትፍት',name:'Shiro Fitfit',price:350},{cat:'Fasting shiro',fast:true,am:'ሽሮ በጎመን / ሀፍ ሀፍ',name:'Shiro with Greens, Half & Half',price:390},{cat:'Fasting shiro',fast:true,am:'ተጋቢኖ',name:'Tegabino',price:450},{cat:'Fasting shiro',fast:true,am:'ቤቲ ስፔሻል ሽሮ',name:'Beti Special Shiro',price:450},{cat:'Fasting shiro',fast:true,am:'ሽሮ ፍርፍር',name:'Shiro Firfir',price:500},{cat:'Fasting shiro',fast:true,am:'ሽምብራ ዓሳ',name:'Shimbra Asa',price:550},
@@ -119,13 +210,13 @@ function renderMenu(){const q=$('search').value.trim().toLowerCase(),fast=$('fas
  out+=`<article class="menu-item"><div><div class="item-name">${x.name}${x.confirm?' <span style="color:#d69a5c;font:11px var(--sans)">price to confirm</span>':''}</div>${x.am?`<div class="item-am">${x.am}</div>`:''}</div><div class="item-price">${fmt(x.price)}</div><span class="stepper" data-step="${x.name}"></span></article>`}));
  $('menuGrid').innerHTML=out||'<div class="empty">No matching dishes. Try another word.</div>';
  $('coming').innerHTML=active==='All'&&!q&&!fast?'<div class="soon"><b>Breakfast, lunch, wraps, snacks, burgers, pizza and extras</b><span>Coming soon</span></div>':'';steppers()}
-function steppers(){qa('[data-step]').forEach(s=>{const n=s.dataset.step,q=cart[n]||0;s.innerHTML=`${q?`<button data-name="${n}" data-delta="-1" aria-label="Remove one ${n}">−</button><output>${q}</output>`:''}<button data-name="${n}" data-delta="1" aria-label="Add one ${n}">+</button>`})}
+function steppers(){qa('[data-step]').forEach(s=>{const n=s.dataset.step,x=item(n),q=cart[n]||0;if(x.confirm){s.innerHTML='<span class="confirm-tag" title="This price needs owner approval">Price to confirm</span>';return}s.innerHTML=`${q?`<button data-name="${n}" data-delta="-1" aria-label="Remove one ${n}">−</button><output>${q}</output>`:''}<button data-name="${n}" data-delta="1" aria-label="Add one ${n}">+</button>`})}
 function updateCart(){try{localStorage.setItem('centraCart2',JSON.stringify(cart))}catch(e){}
  const count=entries().reduce((s,e)=>s+e[1],0);$('cartCount').textContent=count;
  $('cartItems').innerHTML=count?entries().map(([n,q])=>`<div class="cart-row"><div><b>${n}</b><div style="color:#777;margin-top:5px">${fmt(item(n).price)} each</div></div><div class="qty"><button data-name="${n}" data-delta="-1" aria-label="Remove one ${n}">−</button><b>${q}</b><button data-name="${n}" data-delta="1" aria-label="Add one ${n}">+</button></div><b>${fmt(item(n).price*q)}</b></div>`).join(''):'<div class="cart-empty">Your basket is empty. Add something from the menu.</div>';
  $('cartTotal').textContent=fmt(total());steppers()}
-function showCart(o){$('cart').classList.toggle('open',o);$('waiter').classList.remove('open');$('overlay').classList.toggle('open',o)}
-function showWaiter(o){$('cart').classList.remove('open');$('waiter').classList.toggle('open',o);$('overlay').classList.toggle('open',o)}
+function showCart(o){$('cart').classList.toggle('open',o);$('waiter').classList.remove('open');$('overlay').classList.toggle('open',o);document.body.style.overflow=o?'hidden':''}
+function showWaiter(o){$('cart').classList.remove('open');$('waiter').classList.toggle('open',o);$('overlay').classList.toggle('open',o);document.body.style.overflow=o?'hidden':''}
 let timer;function showToast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
 function telegram(text){const a=document.createElement('a');a.href='https://t.me/+251965927074?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();showToast('Tap Send in Telegram to finish.')}
 function needTable(){const t=$('table').value.trim();if(!t){showWaiter(true);$('table').focus();showToast('Enter your table number first.')}return t}
@@ -140,13 +231,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.ask){const t=needTable();if(t)telegram(`CENTRA, TABLE ${t}\n${d.ask}`)}
  else if(b.id==='closeTicket')$('ticket').classList.remove('open');
  else if(b.id==='tableSend'){if(!entries().length){showToast('Your basket is empty.');return}const t=needTable();if(t)telegram(`CENTRA, DINE-IN ORDER, TABLE ${t}\n\n${orderLines()}\n\nSubtotal: ETB ${total()}\n5% service charge not included.`)}});
-$('openCart').onclick=()=>showCart(true);$('closeCart').onclick=()=>showCart(false);$('closeWaiter').onclick=()=>showWaiter(false);$('overlay').onclick=()=>showCart(false);$('checkout').onclick=()=>showCart(false);
+$('openCart').onclick=()=>showCart(true);$('closeCart').onclick=()=>{showCart(false);document.body.style.overflow=''};$('closeWaiter').onclick=()=>{showWaiter(false);document.body.style.overflow=''};$('overlay').onclick=()=>{showCart(false);showWaiter(false);document.body.style.overflow=''};$('checkout').onclick=()=>showCart(false);
 $('search').addEventListener('input',renderMenu);$('fasting').onchange=renderMenu;
 $('table').value=(new URLSearchParams(location.search).get('table')||'').replace(/\D/g,'');
 $('deliveryForm').onsubmit=e=>{e.preventDefault();if(!entries().length){showToast('Add at least one item to your basket first.');return}telegram(`CENTRA MEAT & CAFE, DELIVERY ORDER\nName: ${$('custName').value}\nPhone: ${$('custPhone').value}\nLocation: ${$('custLocation').value}\n\n${orderLines()}\n\nSubtotal: ETB ${total()}\n5% service charge not included.\nNote: ${$('custNote').value||'None'}`)};
 $('commentForm').onsubmit=e=>{e.preventDefault();telegram(`Comment for Centra\nName: ${$('commentName').value||'Not provided'}\nMessage: ${$('commentText').value}`)};
 $('toggle').onclick=()=>{const o=$('navlinks').classList.toggle('show');$('toggle').textContent=o?'×':'☰'};qa('.navlinks a').forEach(a=>a.onclick=()=>{$('navlinks').classList.remove('show');$('toggle').textContent='☰'});
 renderTabs();renderMenu();updateCart();
+const progress=$('readingProgress'),backTop=$('backTop');
+function updateScrollUI(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';backTop.classList.toggle('visible',scrollY>650)}
+addEventListener('scroll',updateScrollUI,{passive:true});updateScrollUI();
+backTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('keydown',e=>{if(e.key==='Escape'){showCart(false);showWaiter(false);$('ticket').classList.remove('open');document.body.style.overflow=''}});
 const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});qa('.reveal').forEach(el=>observer.observe(el));
 </script>
 </body></html>
