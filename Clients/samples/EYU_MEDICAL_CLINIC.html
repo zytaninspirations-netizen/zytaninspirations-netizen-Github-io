@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073b91">
+<meta name="description" content="Eyu Medical Clinic, Ayat 49, Addis Ababa. Your Health, Our Priority.">
+<title>Eyu Medical Clinic | Your Health, Our Priority</title>
+<style>
+:root {
+  --navy:#073477;
+  --blue:#087de1;
+  --pale:#eaf5ff;
+  --ink:#102b4c;
+  --muted:#63778d;
+  --white:#fff;
+  --line:#e2ebf4;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ font-family:Inter,"Segoe UI",Arial,sans-serif;
+ background:#fff;color:var(--ink);
+ line-height:1.6;overflow-x:hidden
+}
+button,input,select{font:inherit}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,91%);margin:auto}
+header{
+ position:sticky;top:0;z-index:20;
+ background:rgba(255,255,255,.95);
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--line)
+}
+.nav{
+ min-height:76px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+ width:45px;height:45px;border-radius:14px;
+ background:var(--navy);display:grid;place-items:center;
+ color:white;flex-shrink:0
+}
+.logo svg{width:29px}
+.brand strong{display:block;font-size:16px;color:var(--navy)}
+.brand small{font-size:10px;color:var(--muted)}
+.links{display:flex;gap:25px;align-items:center;font-size:13px;font-weight:650}
+.links a:hover{color:var(--blue)}
+.actions{display:flex;align-items:center;gap:10px}
+.lang{
+ border:1px solid var(--line);background:white;
+ padding:9px 12px;border-radius:10px;color:var(--navy);
+ cursor:pointer;font-weight:700
+}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:9px;border:0;border-radius:12px;padding:13px 19px;
+ background:var(--blue);color:white;font-weight:750;
+ cursor:pointer;transition:.2s
+}
+.btn:hover{transform:translateY(-2px);background:#0568bf}
+.btn.dark{background:var(--navy)}
+.btn.light{background:white;color:var(--navy);border:1px solid var(--line)}
+.hero{
+ padding:75px 0 85px;
+ background:
+ radial-gradient(circle at 85% 25%,#c9e9ff 0,transparent 29%),
+ linear-gradient(120deg,#f2f8ff,#fff 65%);
+ position:relative;overflow:hidden
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center}
+.eyebrow{
+ display:inline-flex;gap:8px;align-items:center;
+ background:#e1f1ff;color:#0768bd;
+ border-radius:30px;padding:8px 13px;
+ font-size:12px;font-weight:800;margin-bottom:22px
+}
+.dot{width:8px;height:8px;background:#12b981;border-radius:50%}
+h1{
+ font-size:clamp(43px,6vw,70px);line-height:1.08;
+ letter-spacing:-2.8px;color:var(--navy);margin-bottom:20px
+}
+h1 span{color:var(--blue)}
+.hero p{font-size:17px;color:var(--muted);max-width:490px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-note{font-size:12px!important;margin-top:20px}
+.visual{
+ min-height:390px;border-radius:32px;position:relative;
+ background:linear-gradient(145deg,#0b438e,#0789e9);
+ overflow:hidden;display:grid;place-items:center;
+ box-shadow:0 25px 65px #0a4d8b30
+}
+.visual:before{
+ content:"";position:absolute;width:320px;height:320px;
+ border:1px solid #ffffff45;border-radius:50%
+}
+.visual:after{
+ content:"";position:absolute;width:240px;height:240px;
+ border:1px solid #ffffff45;border-radius:50%
+}
+.visual-icon{
+ width:165px;height:165px;border-radius:45px;
+ background:#ffffff19;border:1px solid #ffffff50;
+ display:grid;place-items:center;z-index:1;
+ backdrop-filter:blur(10px)
+}
+.visual-icon svg{width:100px;color:white}
+.visual-label{
+ position:absolute;bottom:22px;left:22px;right:22px;
+ background:#ffffffed;border-radius:16px;padding:16px;
+ display:flex;align-items:center;justify-content:space-between;
+ z-index:2
+}
+.visual-label strong{font-size:14px;color:var(--navy)}
+.visual-label small{color:var(--muted);font-size:11px}
+.emergency{background:#fff1f1;border-block:1px solid #ffdddd}
+.emergency-inner{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:20px;padding:17px 0
+}
+.emergency strong{color:#b42332;font-size:14px}
+.emergency p{font-size:12px;color:#80545a}
+.emergency .btn{background:#d52c40}
+section{padding:80px 0}
+.section-head{text-align:center;margin-bottom:42px}
+.kicker{
+ color:var(--blue);font-size:11px;font-weight:850;
+ text-transform:uppercase;letter-spacing:2px
+}
+h2{
+ color:var(--navy);font-size:clamp(29px,4vw,43px);
+ line-height:1.2;letter-spacing:-1.2px;margin:10px 0
+}
+.section-head p{color:var(--muted);font-size:14px}
+.service-group{margin-bottom:34px}
+.group-title{
+ display:flex;align-items:center;gap:12px;
+ color:var(--navy);font-size:19px;margin-bottom:16px
+}
+.group-title:after{content:"";height:1px;background:var(--line);flex:1}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.service{
+ padding:23px;border:1px solid var(--line);
+ border-radius:17px;background:#fff;transition:.25s
+}
+.service:hover{border-color:#8fcaff;transform:translateY(-4px);box-shadow:0 12px 30px #0a4d8b0b}
+.service-icon{
+ width:44px;height:44px;display:grid;place-items:center;
+ background:var(--pale);border-radius:13px;color:var(--blue);
+ font-size:21px;margin-bottom:15px
+}
+.service h3{font-size:15px;color:var(--navy);line-height:1.4}
+.service p{font-size:12px;color:var(--muted);margin-top:6px}
+.why{background:#f3f8fe}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.why-list{display:grid;gap:18px;margin-top:25px}
+.why-item{display:flex;gap:13px;align-items:flex-start}
+.check{
+ background:#d9efff;color:var(--blue);width:30px;height:30px;
+ border-radius:50%;display:grid;place-items:center;flex-shrink:0
+}
+.why-item strong{font-size:14px;color:var(--navy)}
+.why-item p{font-size:12px;color:var(--muted)}
+.info-panel{
+ background:var(--navy);color:white;padding:35px;
+ border-radius:25px;position:relative;overflow:hidden
+}
+.info-panel h3{font-size:25px;line-height:1.3;margin-bottom:15px}
+.info-panel p{color:#d2e8ff;font-size:13px}
+.info-panel .mini{
+ margin-top:25px;padding:17px;background:#ffffff14;
+ border:1px solid #ffffff2c;border-radius:14px
+}
+.appointment{background:#fff}
+.form-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.form-intro{background:var(--navy);padding:32px;border-radius:23px;color:white}
+.form-intro h3{font-size:26px;margin-bottom:12px}
+.form-intro p{color:#d4e6f8;font-size:13px}
+.form-intro .contact{margin-top:25px;border-top:1px solid #ffffff35;padding-top:18px}
+.form-card{border:1px solid var(--line);border-radius:23px;padding:30px}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:12px;font-weight:750;margin-bottom:7px}
+.field input,.field select{
+ width:100%;padding:14px;border:1px solid #dce6ef;
+ border-radius:11px;outline:none;background:#fbfdff;color:var(--ink)
+}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-card button{width:100%}
+.notice{font-size:11px;color:var(--muted);margin-top:12px}
+.map-section{background:#f5f9fd}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.map-frame{height:340px;border:0;width:100%;border-radius:20px}
+.address-box{padding:28px;background:white;border-radius:20px;border:1px solid var(--line)}
+.address-box h3{color:var(--navy);font-size:22px;margin:10px 0}
+.address-box p{font-size:13px;color:var(--muted);margin-bottom:17px}
+footer{background:#082a59;color:white;padding:48px 0 85px}
+.footer-grid{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer p,footer a{color:#c5d9ed;font-size:12px}
+footer h3{font-size:17px;margin-bottom:10px}
+.footer-bottom{border-top:1px solid #ffffff25;margin-top:35px;padding-top:20px;font-size:11px;color:#b4cee8}
+.mobile-bar{
+ display:none;position:fixed;bottom:0;left:0;right:0;
+ z-index:30;padding:10px 14px;background:#ffffffef;
+ backdrop-filter:blur(14px);border-top:1px solid var(--line)
+}
+.mobile-bar a{width:100%}
+.reveal{opacity:0;transform:translateY(17px);transition:.6s}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:800px){
+ .links{display:none}
+ .hero{padding:52px 0}
+ .hero-grid,.why-grid,.form-layout,.map-grid{grid-template-columns:1fr}
+ .visual{min-height:290px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .why-grid{gap:25px}
+ section{padding:60px 0}
+ .emergency-inner{align-items:flex-start;flex-direction:column}
+ .mobile-bar{display:flex}
+ footer{padding-bottom:95px}
+}
+@media(max-width:480px){
+ .brand strong{font-size:13px}
+ .brand small{font-size:9px}
+ .logo{width:39px;height:39px}
+ .nav{min-height:66px}
+ .hero-grid{gap:35px}
+ h1{letter-spacing:-1.8px}
+ .hero p{font-size:15px}
+ .cards{grid-template-columns:1fr}
+ .form-row{grid-template-columns:1fr}
+ .form-card,.form-intro{padding:22px}
+ .visual{min-height:260px}
+ .hero-buttons .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#" class="brand">
+   <div class="logo">
+    <svg viewBox="0 0 50 50" fill="none">
+     <path d="M25 5v40M5 25h40" stroke="white" stroke-width="10" stroke-linecap="round"/>
+     <circle cx="25" cy="25" r="20" stroke="#65c3ff" stroke-width="2"/>
+    </svg>
+   </div>
+   <div>
+    <strong>EYU MEDICAL CLINIC</strong>
+    <small>Your Health, Our Priority</small>
+   </div>
+  </a>
+  <nav class="links">
+   <a href="#services" data-en="Services" data-am="አገልግሎቶች">Services</a>
+   <a href="#about" data-en="About" data-am="ስለ እኛ">About</a>
+   <a href="#appointment" data-en="Appointment" data-am="ቀጠሮ">Appointment</a>
+   <a href="#location" data-en="Location" data-am="አድራሻ">Location</a>
+  </nav>
+  <div class="actions">
+   <button class="lang" id="language">አማ</button>
+   <a class="btn dark" href="tel:+251912400455" data-en="Call Clinic" data-am="ይደውሉ">Call Clinic</a>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="container hero-grid">
+  <div class="reveal">
+   <div class="eyebrow"><span class="dot"></span>
+    <span data-en="WELCOME TO EYU MEDICAL CLINIC" data-am="ወደ ኢዩ ሕክምና ክሊኒክ እንኳን በደህና መጡ">WELCOME TO EYU MEDICAL CLINIC</span>
+   </div>
+   <h1 data-en="Your Health,<br><span>Our Priority.</span>" data-am="ጤናዎ፣<br><span>ቅድሚያችን ነው።</span>">Your Health,<br><span>Our Priority.</span></h1>
+   <p data-en="Accessible medical services for adults and children, with laboratory and ultrasound services in Ayat, Addis Ababa." data-am="በአያት አዲስ አበባ ለአዋቂዎችና ለህጻናት የሕክምና፣ የላቦራቶሪ እና የአልትራሳውንድ አገልግሎቶች።">Accessible medical services for adults and children, with laboratory and ultrasound services in Ayat, Addis Ababa.</p>
+   <div class="hero-buttons">
+    <a href="tel:+251912400455" class="btn">☎ <span data-en="Call Now" data-am="አሁን ይደውሉ">Call Now</span></a>
+    <a href="#appointment" class="btn light">＋ <span data-en="Request Appointment" data-am="ቀጠሮ ይጠይቁ">Request Appointment</span></a>
+   </div>
+   <p class="hero-note" data-en="Ayat 49 · Site 2 · Block 38 · Addis Ababa" data-am="አያት 49 · ሳይት 2 · ብሎክ 38 · አዲስ አበባ">Ayat 49 · Site 2 · Block 38 · Addis Ababa</p>
+  </div>
+  <div class="visual reveal">
+   <div class="visual-icon">
+    <svg viewBox="0 0 100 100" fill="none">
+     <path d="M50 12v76M12 50h76" stroke="white" stroke-width="13" stroke-linecap="round"/>
+     <circle cx="50" cy="50" r="44" stroke="#a7dcff" stroke-width="2"/>
+    </svg>
+   </div>
+   <div class="visual-label">
+    <div><strong>Eyu Medical Clinic</strong><br><small>Ayat 49, Addis Ababa</small></div>
+    <span style="font-size:25px">✚</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="emergency">
+ <div class="container emergency-inner">
+  <div>
+   <strong>⚠ EMERGENCY? PLEASE CALL THE CLINIC.</strong>
+   <p>Do not use the appointment form for emergencies.</p>
+  </div>
+  <a href="tel:+251912400455" class="btn">☎ Call Emergency Contact</a>
+ </div>
+</div>
+
+<section id="services">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="kicker">WHAT WE OFFER</span>
+   <h2 data-en="Medical Services" data-am="የሕክምና አገልግሎቶች">Medical Services</h2>
+   <p>Explore the services listed by Eyu Medical Clinic.</p>
+  </div>
+  <div class="service-group">
+   <h3 class="group-title">01 · Care</h3>
+   <div class="cards">
+    <article class="service reveal"><div class="service-icon">♡</div><h3>General Medicine (Adult & Pediatric)</h3></article>
+    <article class="service reveal"><div class="service-icon">♧</div><h3>Maternal and Child Care</h3></article>
+    <article class="service reveal"><div class="service-icon">✚</div><h3>Internal Medicine</h3></article>
+    <article class="service reveal"><div class="service-icon">⌁</div><h3>Emergency & Communicable Disease Treatment</h3></article>
+   </div>
+  </div>
+  <div class="service-group">
+   <h3 class="group-title">02 · Procedures</h3>
+   <div class="cards">
+    <article class="service reveal"><div class="service-icon">✧</div><h3>Minor Surgery</h3></article>
+    <article class="service reveal"><div class="service-icon">＋</div><h3>Male Circumcision</h3></article>
+   </div>
+  </div>
+  <div class="service-group">
+   <h3 class="group-title">03 · Tests and Exams</h3>
+   <div class="cards">
+    <article class="service reveal"><div class="service-icon">⌕</div><h3>Full Laboratory Services</h3></article>
+    <article class="service reveal"><div class="service-icon">◉</div><h3>Ultrasound Examination</h3></article>
+    <article class="service reveal"><div class="service-icon">▤</div><h3>Medical Examination</h3></article>
+    <article class="service reveal"><div class="service-icon">▣</div><h3>Foreign-Country Medical Examination</h3></article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="why" id="about">
+ <div class="container why-grid">
+  <div class="reveal">
+   <span class="kicker">WHY EYU MEDICAL CLINIC</span>
+   <h2 data-en="Care that puts your health first." data-am="ጤናዎን ቅድሚያ የሚሰጥ እንክብካቤ።">Care that puts your health first.</h2>
+   <p style="color:var(--muted);font-size:14px">Find the clinic and explore the services available at its Ayat location.</p>
+   <div class="why-list">
+    <div class="why-item"><span class="check">✓</span><div><strong>Convenient Ayat Location</strong><p>Ayat 49, Site 2, Block 38, Addis Ababa.</p></div></div>
+    <div class="why-item"><span class="check">✓</span><div><strong>Adult & Child Care</strong><p>General medicine for adults and pediatric patients.</p></div></div>
+    <div class="why-item"><span class="check">✓</span><div><strong>Laboratory & Ultrasound</strong><p>Both services are listed in the clinic's service information.</p></div></div>
+    <div class="why-item"><span class="check">✓</span><div><strong>24-Hour Service — To Be Confirmed</strong><p>Please call to verify current operating hours.</p></div></div>
+   </div>
+  </div>
+  <div class="info-panel reveal">
+   <div style="font-size:32px;margin-bottom:20px">✚</div>
+   <h3>Your Health,<br>Our Priority.</h3>
+   <p>Contact Eyu Medical Clinic for information about its services and appointment availability.</p>
+   <div class="mini">
+    <p>CLINIC CONTACT</p>
+    <h3 style="font-size:19px;margin:5px 0">+251 91 240 0455</h3>
+    <a href="tel:+251912400455" style="font-size:12px;color:#9dd8ff">Call the clinic →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="appointment" id="appointment">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker">GET IN TOUCH</span>
+   <h2>Request an Appointment</h2>
+   <p>Send your preferred appointment details to the clinic.</p>
+  </div>
+  <div class="form-layout">
+   <div class="form-intro">
+    <h3>Let's arrange your visit.</h3>
+    <p>Complete the short form. The clinic can contact you to confirm availability.</p>
+    <div class="contact">
+     <p>Prefer to speak directly?</p>
+     <h3 style="font-size:19px;margin-top:8px">091 240 0455</h3>
+     <h3 style="font-size:19px">097 414 2222</h3>
+    </div>
+   </div>
+   <form class="form-card" id="appointmentForm">
+    <div class="form-row">
+     <div class="field">
+      <label for="name">Your Name</label>
+      <input id="name" name="name" required maxlength="80" autocomplete="name" placeholder="Full name">
+     </div>
+     <div class="field">
+      <label for="phone">Phone Number</label>
+      <input id="phone" name="phone" required maxlength="20" autocomplete="tel" placeholder="+251...">
+     </div>
+    </div>
+    <div class="field">
+     <label for="service">Select Service</label>
+     <select id="service" name="service" required>
+      <option value="">Choose a service</option>
+      <option>General Medicine (Adult & Pediatric)</option>
+      <option>Maternal and Child Care</option>
+      <option>Internal Medicine</option>
+      <option>Minor Surgery</option>
+      <option>Male Circumcision</option>
+      <option>Full Laboratory Services</option>
+      <option>Ultrasound Examination</option>
+      <option>Medical Examination</option>
+      <option>Foreign-Country Medical Examination</option>
+      <option>Emergency & Communicable Disease Treatment</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="time">Preferred Date / Time</label>
+     <input id="time" name="time" required maxlength="100" placeholder="e.g. Tomorrow morning">
+    </div>
+    <div style="position:absolute;left:-9999px" aria-hidden="true">
+     <label>Website</label><input name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <button class="btn" type="submit" id="submitBtn">Send Appointment Request →</button>
+    <p class="notice" id="formStatus" aria-live="polite">Please do not include symptoms, diagnoses or medical files. This form is not for emergencies.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="map-section" id="location">
+ <div class="container map-grid">
+  <div class="reveal">
+   <span class="kicker">FIND OUR CLINIC</span>
+   <h2>Visit Eyu Medical Clinic</h2>
+   <div class="address-box">
+    <div style="font-size:25px">⌖</div>
+    <h3>Ayat 49, Site 2, Block 38</h3>
+    <p>Addis Ababa, Ethiopia</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Eyu+Medical+Clinic+Ayat+49+Site+2+Block+38+Addis+Ababa">Get Directions ↗</a>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <p>Phone 1: <a href="tel:+251912400455"><strong>+251 91 240 0455</strong></a></p>
+    <p>Phone 2: <a href="tel:+251974142222"><strong>+251 97 414 2222</strong></a></p>
+   </div>
+  </div>
+  <iframe class="map-frame" title="Map showing Eyu Medical Clinic area" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Ayat%2049%2C%20Addis%20Ababa&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <h3>EYU MEDICAL CLINIC</h3>
+    <p>Your Health, Our Priority.</p>
+   </div>
+   <div>
+    <h3>Contact</h3>
+    <p><a href="tel:+251912400455">+251 91 240 0455</a></p>
+    <p><a href="tel:+251974142222">+251 97 414 2222</a></p>
+   </div>
+   <div>
+    <h3>Location</h3>
+    <p>Ayat 49, Site 2, Block 38</p>
+    <p>Addis Ababa, Ethiopia</p>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © <span id="year"></span> Eyu Medical Clinic. Demonstration website — pending clinic approval.
+   <br>Website concept by Zaytan Inspirations.
+  </div>
+ </div>
+</footer>
+
+<div class="mobile-bar">
+ <a href="tel:+251912400455" class="btn dark">☎ Call Eyu Medical Clinic</a>
+</div>
+
+<script>
+const translations = {
+  en: "አማ",
+  am: "EN"
+};
+let language = "en";
+document.getElementById("language").addEventListener("click", () => {
+ language = language === "en" ? "am" : "en";
+ document.documentElement.lang = language;
+ document.querySelectorAll("[data-" + language + "]").forEach(el => {
+   el.innerHTML = el.getAttribute("data-" + language);
+ });
+ document.getElementById("language").textContent = translations[language];
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+document.getElementById("appointmentForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const form=e.currentTarget;
+ const status=document.getElementById("formStatus");
+ const btn=document.getElementById("submitBtn");
+ const data=Object.fromEntries(new FormData(form));
+ btn.disabled=true;
+ btn.textContent="Sending...";
+ status.textContent="Submitting your request...";
+ try{
+  const response=await fetch("/api/appointment",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(data)
+  });
+  const result=await response.json();
+  if(!response.ok) throw new Error(result.message||"Unable to send.");
+  status.textContent="Your request was sent. The clinic will contact you.";
+  form.reset();
+ }catch(err){
+  status.textContent=err.message+" Please call the clinic directly.";
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Send Appointment Request →";
+ }
+});
+</script>
+</body>
+</html>
